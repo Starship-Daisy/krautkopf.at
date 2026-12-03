@@ -1526,5 +1526,15 @@
         "Gold (ZGLD)": 250.0,
         "Silber (ZSIL)": 1000.0,
         "Total": 6995.52
+    },
+    {
+        "date": "2026-12-03",
+        "Cash": 2000.0,
+        "MSCI World (EUNL)": 1309.6,
+        "Clean Energy (INRG)": 1080.0,
+        "Vanguard All-World (VWCE)": 1366.24,
+        "Gold (ZGLD)": 250.0,
+        "Silber (ZSIL)": 1000.0,
+        "Total": 7005.84
     }
 ]
