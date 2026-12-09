@@ -50,7 +50,7 @@ h1, h2, h3, h4 {
   padding-left: 1px;
 }
 .text-index:hover {
-  color: rgb(100.9864864865, 118.1351351351, 93.3648648649);
+  color: rgb(39.6025437202%, 46.3275039746%, 36.613672496%);
   text-decoration: underline;
 }
 
@@ -1105,7 +1105,7 @@ body .calendar-sheet #calendar-grid .calendar-day .day-number {
     grid-row: auto;
     align-self: flex-end;
     background-color: transparent;
-    color: rgb(129.75, 135.1025641026, 124.3974358974);
+    color: rgb(50.8823529412%, 52.9813976873%, 48.7833081951%);
     width: auto;
     height: auto;
     font-size: 0.9rem;
