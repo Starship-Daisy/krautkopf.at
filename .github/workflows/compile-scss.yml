@@ -24,18 +24,21 @@ jobs:
       - name: 🛠️ Sass installieren
         run: sudo npm install -g sass
 
-      - name: ✨ Bestehendes Website-SCSS kompilieren
+      # Bestehende Website
+      - name: ✨ Website-SCSS kompilieren
         run: |
           mkdir -p css
           sass scss/style.scss css/style.css --style=expanded --no-source-map
 
+      # Eigenständiger Web-CV
       - name: ✨ CV-SCSS kompilieren
         run: |
           mkdir -p css
-          sass scss_cv/cv.scss css/cv.css --style=expanded --no-source-map
+          sass scss_cv/cv.scss css/Style_CV.css --style=expanded --no-source-map
 
+      # Beide CSS-Dateien speichern
       - name: 💾 CSS-Dateien committen
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "🤖 CSS automatisch generiert"
-          file_pattern: 'css/style.css css/cv.css'
+          file_pattern: 'css/style.css css/Style_CV.css'
