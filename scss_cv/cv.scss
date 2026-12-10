@@ -1,8 +1,11 @@
 
+@charset "UTF-8";
+
 /* =========================================
    CV – GRUNDLAGEN
    Kapitel 01: Einstieg / TYPO
    ========================================= */
+
 
 /* Bunny Fonts */
 
@@ -211,7 +214,7 @@ $font-condensed: 'Oswald', sans-serif;
 
 
 /* =========================================
-   RESPONSIVE
+   RESPONSIVE – KAPITEL 01
    ========================================= */
 
 @media (max-width: 800px) {
@@ -291,4 +294,422 @@ $font-condensed: 'Oswald', sans-serif;
     padding: 25mm 0;
   }
 
+}
+
+
+/* =========================================
+   KAPITEL 02 – BERUFLICHER WEG / ZEIT
+   ========================================= */
+
+.cv-career {
+  --career-black: #252823;
+  --career-white: #eee8dc;
+  --career-accent: #ad4f39;
+  --career-grey: #85857e;
+
+  padding: clamp(5rem, 10vw, 10rem) 0;
+  background: var(--career-white);
+  color: var(--career-black);
+  overflow: hidden;
+
+  &__intro {
+    max-width: 1000px;
+    margin-bottom: 5rem;
+    padding: 0 clamp(1.25rem, 5vw, 5rem);
+  }
+
+  &__chapter {
+    display: block;
+    margin-bottom: 1.5rem;
+
+    font-family: $font-sans;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+  }
+
+  &__intro h2 {
+    margin: 0 0 1.5rem;
+
+    font-family: $font-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 400;
+    line-height: 0.95;
+  }
+
+  &__intro p {
+    max-width: 520px;
+
+    font-family: $font-editorial;
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+
+    margin: 4rem clamp(1.25rem, 5vw, 5rem) 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--career-black);
+
+    font-family: $font-sans;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+}
+
+
+/* =========================================
+   HORIZONTALES ZEITLINEAL
+   ========================================= */
+
+.cv-timeline-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding: 0 clamp(1.25rem, 5vw, 5rem) 2rem;
+
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--career-accent) transparent;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &::-webkit-scrollbar {
+    height: 5px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--career-accent);
+    border-radius: 10px;
+  }
+}
+
+
+.cv-timeline {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 0.85fr 1.8fr 1.1fr 0.9fr;
+  gap: 2rem;
+
+  min-width: 1120px;
+
+  &::before {
+    content: "";
+
+    position: absolute;
+    top: 6.8rem;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+    background: var(--career-black);
+  }
+
+
+  /* Einzelne Station */
+
+  &__item {
+    position: relative;
+    min-width: 0;
+  }
+
+
+  /* Kopfbereich einer Station */
+
+  &__header {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding-bottom: 1.5rem;
+  }
+
+
+  /* Nummer */
+
+  &__number {
+    margin-bottom: 0.5rem;
+
+    font-family: $font-sans;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+
+  /* Jahreszahlen */
+
+  &__year {
+    margin: 0;
+
+    font-family: $font-condensed;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+
+
+  /* Zeitstrahl-Markierung */
+
+  &__marker {
+    position: relative;
+    z-index: 1;
+
+    display: block;
+    width: 14px;
+    height: 14px;
+
+    margin: 1.1rem 0 1.5rem;
+
+    border: 2px solid var(--career-black);
+    border-radius: 50%;
+    background: var(--career-white);
+
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+
+  /* Arbeitgeber */
+
+  &__name {
+    margin: 0 0 0.5rem;
+
+    font-family: $font-serif;
+    font-size: clamp(1.5rem, 2.3vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+
+  /* Position */
+
+  &__role {
+    margin: 0;
+
+    font-family: $font-sans;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+
+  /* Aufklappbare Details */
+
+  &__details {
+    border-top: 1px solid var(--career-black);
+
+    summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+
+      padding: 1rem 0;
+
+      cursor: pointer;
+      list-style: none;
+
+      font-family: $font-sans;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--career-accent);
+        outline-offset: 4px;
+      }
+    }
+
+    &[open] summary {
+      color: var(--career-accent);
+    }
+
+    &[open] summary span:last-child {
+      transform: rotate(45deg);
+    }
+  }
+
+
+  /* Inhalt der Details */
+
+  &__content {
+    padding: 0.5rem 0 1.5rem;
+
+    font-family: $font-editorial;
+    font-size: 0.9rem;
+    line-height: 1.7;
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    ul {
+      margin: 1rem 0;
+      padding-left: 1.1rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+  }
+
+
+  /* Agenturnamen */
+
+  &__agencies {
+    font-family: $font-sans;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.8;
+  }
+
+
+  /* Hervorgehobene Information */
+
+  &__note {
+    display: inline-block;
+
+    padding: 0.4rem 0.7rem;
+
+    background: var(--career-black);
+    color: var(--career-white);
+
+    font-family: $font-sans;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+
+  /* Markierung bei Hover und geöffneten Details */
+
+  &__item:hover &__marker,
+  &__item:has(details[open]) &__marker {
+    background: var(--career-accent);
+    border-color: var(--career-accent);
+    transform: scale(1.2);
+  }
+
+
+  /* Die lange Agenturzeit wird hervorgehoben */
+
+  &__item--agency {
+
+    .cv-timeline__year {
+      color: var(--career-accent);
+      font-size: clamp(4.5rem, 7vw, 6.5rem);
+    }
+
+    .cv-timeline__marker {
+      width: 19px;
+      height: 19px;
+      margin-top: 1rem;
+      border-color: var(--career-accent);
+    }
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE – VERTIKALE TIMELINE
+   ========================================= */
+
+@media (max-width: 760px) {
+
+  .cv-career {
+    padding: 5rem 0;
+
+    &__intro {
+      margin-bottom: 3.5rem;
+    }
+
+    &__footer {
+      font-size: 0.6rem;
+    }
+  }
+
+
+  .cv-timeline-scroll {
+    overflow: visible;
+    padding: 0 1.25rem;
+    cursor: auto;
+  }
+
+
+  .cv-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+
+    min-width: 0;
+    padding-left: 2rem;
+
+    &::before {
+      top: 0;
+      bottom: 0;
+      left: 7px;
+      right: auto;
+
+      width: 2px;
+      height: auto;
+    }
+
+    &__item {
+      width: 100%;
+    }
+
+    &__header {
+      padding-bottom: 1rem;
+    }
+
+    &__year {
+      font-size: clamp(3.5rem, 15vw, 5rem);
+    }
+
+    &__marker {
+      position: absolute;
+      top: 5.1rem;
+      left: -2rem;
+      margin: 0;
+    }
+
+    &__item--agency &__year {
+      font-size: clamp(4rem, 17vw, 5.5rem);
+    }
+
+    &__item--agency &__marker {
+      top: 5.1rem;
+      margin: 0;
+    }
+
+    &__name {
+      font-size: 2rem;
+    }
+
+    &__content {
+      font-size: 0.88rem;
+    }
+  }
 }
