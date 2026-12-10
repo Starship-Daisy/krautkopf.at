@@ -48,6 +48,79 @@
 
 </head>
 
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const timeline = document.querySelector(".cv-timeline-scroll");
+
+  if (!timeline) return;
+
+  let isDragging = false;
+  let hasMoved = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+  let suppressClick = false;
+
+  timeline.addEventListener("pointerdown", (event) => {
+
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+
+    isDragging = true;
+    hasMoved = false;
+
+    startX = event.clientX;
+    startScrollLeft = timeline.scrollLeft;
+
+  });
+
+  window.addEventListener("pointermove", (event) => {
+
+    if (!isDragging) return;
+
+    const distance = event.clientX - startX;
+
+    if (Math.abs(distance) > 4) {
+      hasMoved = true;
+      timeline.classList.add("is-dragging");
+      event.preventDefault();
+    }
+
+    if (hasMoved) {
+      timeline.scrollLeft = startScrollLeft - distance;
+    }
+
+  }, { passive: false });
+
+  window.addEventListener("pointerup", () => {
+
+    if (!isDragging) return;
+
+    isDragging = false;
+    timeline.classList.remove("is-dragging");
+
+    if (hasMoved) {
+      suppressClick = true;
+
+      window.setTimeout(() => {
+        suppressClick = false;
+      }, 0);
+    }
+
+  });
+
+  timeline.addEventListener("click", (event) => {
+
+    if (suppressClick) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    }
+
+  }, true);
+
+});
+</script>
+
 <body class="cv-page">
 
   <main>
@@ -131,7 +204,10 @@
 
       <!-- HORIZONTALES ZEITLINEAL -->
 
-      <div class="cv-timeline-scroll">
+        <div class="cv-timeline-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Beruflicher Zeitstrahl. Horizontal verschiebbar.">
 
         <div class="cv-timeline">
 
