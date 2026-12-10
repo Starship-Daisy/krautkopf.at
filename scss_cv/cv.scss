@@ -656,6 +656,20 @@ $font-condensed: 'Oswald', sans-serif;
     padding: 0 1.25rem;
     cursor: auto;
   }
+  
+  overscroll-behavior-x: contain;
+  scroll-behavior: auto;
+  touch-action: pan-x pan-y;
+
+  &.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--career-accent);
+    outline-offset: -2px;
+  }
 
 
   .cv-timeline {
