@@ -147,7 +147,7 @@
 }
 
 /* =========================================
-   RESPONSIVE
+   RESPONSIVE – KAPITEL 01
    ========================================= */
 @media (max-width: 800px) {
   .cv-intro {
@@ -204,5 +204,331 @@
   }
   .cv-intro__content {
     padding: 25mm 0;
+  }
+}
+/* =========================================
+   KAPITEL 02 – BERUFLICHER WEG / ZEIT
+   ========================================= */
+.cv-career {
+  --career-black: #252823;
+  --career-white: #eee8dc;
+  --career-accent: #ad4f39;
+  --career-grey: #85857e;
+  padding: clamp(5rem, 10vw, 10rem) 0;
+  background: var(--career-white);
+  color: var(--career-black);
+  overflow: hidden;
+}
+.cv-career__intro {
+  max-width: 1000px;
+  margin-bottom: 5rem;
+  padding: 0 clamp(1.25rem, 5vw, 5rem);
+}
+.cv-career__chapter {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.cv-career__intro h2 {
+  margin: 0 0 1.5rem;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+.cv-career__intro p {
+  max-width: 520px;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+.cv-career__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 4rem clamp(1.25rem, 5vw, 5rem) 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--career-black);
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+/* =========================================
+   HORIZONTALES ZEITLINEAL
+   ========================================= */
+.cv-timeline-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 clamp(1.25rem, 5vw, 5rem) 2rem;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--career-accent) transparent;
+}
+.cv-timeline-scroll:active {
+  cursor: grabbing;
+}
+.cv-timeline-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+.cv-timeline-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cv-timeline-scroll::-webkit-scrollbar-thumb {
+  background: var(--career-accent);
+  border-radius: 10px;
+}
+
+.cv-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.85fr 1.8fr 1.1fr 0.9fr;
+  gap: 2rem;
+  min-width: 1120px;
+}
+.cv-timeline::before {
+  content: "";
+  position: absolute;
+  top: 6.8rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--career-black);
+}
+.cv-timeline {
+  /* Einzelne Station */
+}
+.cv-timeline__item {
+  position: relative;
+  min-width: 0;
+}
+.cv-timeline {
+  /* Kopfbereich einer Station */
+}
+.cv-timeline__header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 1.5rem;
+}
+.cv-timeline {
+  /* Nummer */
+}
+.cv-timeline__number {
+  margin-bottom: 0.5rem;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.cv-timeline {
+  /* Jahreszahlen */
+}
+.cv-timeline__year {
+  margin: 0;
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.cv-timeline {
+  /* Zeitstrahl-Markierung */
+}
+.cv-timeline__marker {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 1.1rem 0 1.5rem;
+  border: 2px solid var(--career-black);
+  border-radius: 50%;
+  background: var(--career-white);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.cv-timeline {
+  /* Arbeitgeber */
+}
+.cv-timeline__name {
+  margin: 0 0 0.5rem;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(1.5rem, 2.3vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.cv-timeline {
+  /* Position */
+}
+.cv-timeline__role {
+  margin: 0;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.cv-timeline {
+  /* Aufklappbare Details */
+}
+.cv-timeline__details {
+  border-top: 1px solid var(--career-black);
+}
+.cv-timeline__details summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cv-timeline__details summary::-webkit-details-marker {
+  display: none;
+}
+.cv-timeline__details summary:focus-visible {
+  outline: 2px solid var(--career-accent);
+  outline-offset: 4px;
+}
+.cv-timeline__details[open] summary {
+  color: var(--career-accent);
+}
+.cv-timeline__details[open] summary span:last-child {
+  transform: rotate(45deg);
+}
+.cv-timeline {
+  /* Inhalt der Details */
+}
+.cv-timeline__content {
+  padding: 0.5rem 0 1.5rem;
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.cv-timeline__content p {
+  margin: 0 0 1rem;
+}
+.cv-timeline__content ul {
+  margin: 1rem 0;
+  padding-left: 1.1rem;
+}
+.cv-timeline__content li {
+  margin-bottom: 0.5rem;
+}
+.cv-timeline {
+  /* Agenturnamen */
+}
+.cv-timeline__agencies {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.8;
+}
+.cv-timeline {
+  /* Hervorgehobene Information */
+}
+.cv-timeline__note {
+  display: inline-block;
+  padding: 0.4rem 0.7rem;
+  background: var(--career-black);
+  color: var(--career-white);
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.cv-timeline {
+  /* Markierung bei Hover und geöffneten Details */
+}
+.cv-timeline__item:hover .cv-timeline__marker, .cv-timeline__item:has(details[open]) .cv-timeline__marker {
+  background: var(--career-accent);
+  border-color: var(--career-accent);
+  transform: scale(1.2);
+}
+.cv-timeline {
+  /* Die lange Agenturzeit wird hervorgehoben */
+}
+.cv-timeline__item--agency .cv-timeline__year {
+  color: var(--career-accent);
+  font-size: clamp(4.5rem, 7vw, 6.5rem);
+}
+.cv-timeline__item--agency .cv-timeline__marker {
+  width: 19px;
+  height: 19px;
+  margin-top: 1rem;
+  border-color: var(--career-accent);
+}
+
+/* =========================================
+   RESPONSIVE – VERTIKALE TIMELINE
+   ========================================= */
+@media (max-width: 760px) {
+  .cv-career {
+    padding: 5rem 0;
+  }
+  .cv-career__intro {
+    margin-bottom: 3.5rem;
+  }
+  .cv-career__footer {
+    font-size: 0.6rem;
+  }
+  .cv-timeline-scroll {
+    overflow: visible;
+    padding: 0 1.25rem;
+    cursor: auto;
+  }
+  .cv-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    min-width: 0;
+    padding-left: 2rem;
+  }
+  .cv-timeline::before {
+    top: 0;
+    bottom: 0;
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .cv-timeline__item {
+    width: 100%;
+  }
+  .cv-timeline__header {
+    padding-bottom: 1rem;
+  }
+  .cv-timeline__year {
+    font-size: clamp(3.5rem, 15vw, 5rem);
+  }
+  .cv-timeline__marker {
+    position: absolute;
+    top: 5.1rem;
+    left: -2rem;
+    margin: 0;
+  }
+  .cv-timeline__item--agency .cv-timeline__year {
+    font-size: clamp(4rem, 17vw, 5.5rem);
+  }
+  .cv-timeline__item--agency .cv-timeline__marker {
+    top: 5.1rem;
+    margin: 0;
+  }
+  .cv-timeline__name {
+    font-size: 2rem;
+  }
+  .cv-timeline__content {
+    font-size: 0.88rem;
   }
 }
