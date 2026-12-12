@@ -1,534 +1,293 @@
-@charset "UTF-8";
-/* =========================================
-   CV – GRUNDLAGEN
-   Kapitel 01: Einstieg / TYPO
-   ========================================= */
-/* Bunny Fonts */
-@import url("https://fonts.bunny.net/css?family=dm-serif-display:400|lora:400,500,700|space-grotesk:400,500,600,700|oswald:400,500,600&display=swap");
-/* Farbpalette */
-/* Grundvariablen */
-/* =========================================
-   SEITENGRUNDLAGE
-   ========================================= */
-.cv-page {
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
   margin: 0;
   background: #eee8dc;
   color: #252823;
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-.cv-page * {
-  box-sizing: border-box;
-}
-.cv-page main {
-  width: 100%;
 }
 
-/* =========================================
-   KAPITEL 01 – EINSTIEG
-   ========================================= */
-.cv-intro {
-  position: relative;
-  min-height: 100vh;
-  padding: 3rem 7vw 2.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
-/* Meta-Zeile */
-.cv-intro__meta {
+.wrap {
+  width: min(1320px, 100% - 64px);
+  margin-inline: auto;
+}
+
+.topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(37, 40, 35, 0.22);
+  font-size: 11px;
   text-transform: uppercase;
-  color: #77766e;
+  letter-spacing: 0.14em;
 }
 
-/* Hauptbereich */
-.cv-intro__content {
-  width: 100%;
-  max-width: 1250px;
-  margin: auto;
-  padding: 7rem 0;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 5vw;
-  align-items: center;
+.wordmark {
+  font-weight: 700;
+  letter-spacing: 0.18em;
 }
 
-/* Headline */
-.cv-intro__headline h1 {
-  margin: 0;
+.topbar nav {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 0.98;
-  letter-spacing: -0.055em;
+  gap: 24px;
 }
 
-/* Erste Zeile */
-.cv-intro__line--one {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(4rem, 9vw, 9rem);
-  font-weight: 400;
-  color: #252823;
+.topbar nav a {
+  text-decoration: none;
+  color: #6f7067;
 }
 
-/* Zweite Zeile */
-.cv-intro__line--two {
-  margin: 0.12em 0;
-  font-family: "Lora", Georgia, serif;
-  font-size: clamp(3.2rem, 7.5vw, 7.5rem);
-  font-style: italic;
-  font-weight: 400;
+.topbar nav a:hover {
   color: #ad4f39;
 }
 
-/* Dritte Zeile */
-.cv-intro__line--three {
-  font-family: "Oswald", sans-serif;
-  font-size: clamp(4rem, 8.5vw, 8.5rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-  color: #777a5a;
-}
-
-/* =========================================
-   EINLEITENDER TEXT
-   ========================================= */
-.cv-intro__statement {
-  max-width: 440px;
-  padding-top: 2rem;
-}
-
-.cv-intro__lead {
-  margin: 0 0 1.5rem;
-  font-family: "Lora", Georgia, serif;
-  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
-  line-height: 1.3;
-  font-weight: 500;
-  color: #252823;
-}
-
-.cv-intro__text {
-  margin: 0;
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: 1rem;
-  line-height: 1.85;
-  font-weight: 400;
-  color: #77766e;
-}
-
-/* =========================================
-   FUSSZEILE
-   ========================================= */
-.cv-intro__footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(37, 40, 35, 0.2);
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: #77766e;
-}
-
-/* =========================================
-   RESPONSIVE – KAPITEL 01
-   ========================================= */
-@media (max-width: 800px) {
-  .cv-intro {
-    min-height: auto;
-    padding: 2rem 6vw;
-  }
-  .cv-intro__content {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    padding: 6rem 0;
-  }
-  .cv-intro__statement {
-    max-width: 600px;
-    padding-top: 0;
-  }
-}
-@media (max-width: 520px) {
-  .cv-intro {
-    padding: 1.5rem 5vw;
-  }
-  .cv-intro__meta {
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-  }
-  .cv-intro__content {
-    padding: 5rem 0;
-    gap: 2.5rem;
-  }
-  .cv-intro__line--one {
-    font-size: clamp(3.5rem, 15vw, 5rem);
-  }
-  .cv-intro__line--two {
-    font-size: clamp(2.8rem, 12vw, 4rem);
-  }
-  .cv-intro__line--three {
-    font-size: clamp(3.2rem, 13vw, 4.5rem);
-  }
-  .cv-intro__footer {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 0.7rem 1.2rem;
-    font-size: 0.62rem;
-  }
-}
-/* =========================================
-   DRUCK
-   ========================================= */
-@media print {
-  .cv-intro {
-    min-height: 0;
-    height: 260mm;
-    padding: 15mm;
-    break-after: page;
-  }
-  .cv-intro__content {
-    padding: 25mm 0;
-  }
-}
-/* =========================================
-   KAPITEL 02 – BERUFLICHER WEG / ZEIT
-   ========================================= */
-.cv-career {
-  --career-black: #252823;
-  --career-white: #eee8dc;
-  --career-accent: #ad4f39;
-  --career-grey: #85857e;
-  padding: clamp(5rem, 10vw, 10rem) 0;
-  background: var(--career-white);
-  color: var(--career-black);
-  overflow: hidden;
-}
-.cv-career__intro {
-  max-width: 1000px;
-  margin-bottom: 5rem;
-  padding: 0 clamp(1.25rem, 5vw, 5rem);
-}
-.cv-career__chapter {
-  display: block;
-  margin-bottom: 1.5rem;
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-}
-.cv-career__intro h2 {
-  margin: 0 0 1.5rem;
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(3rem, 8vw, 7rem);
-  font-weight: 400;
-  line-height: 0.95;
-}
-.cv-career__intro p {
-  max-width: 520px;
-  font-family: "Lora", Georgia, serif;
-  font-size: 1.1rem;
-  line-height: 1.7;
-}
-.cv-career__footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 4rem clamp(1.25rem, 5vw, 5rem) 0;
-  padding-top: 2rem;
-  border-top: 1px solid var(--career-black);
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-/* =========================================
-   HORIZONTALES ZEITLINEAL
-   ========================================= */
-.cv-timeline-scroll {
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 0 clamp(1.25rem, 5vw, 5rem) 2rem;
-  cursor: grab;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--career-accent) transparent;
-}
-.cv-timeline-scroll:active {
-  cursor: grabbing;
-}
-.cv-timeline-scroll::-webkit-scrollbar {
-  height: 5px;
-}
-.cv-timeline-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.cv-timeline-scroll::-webkit-scrollbar-thumb {
-  background: var(--career-accent);
-  border-radius: 10px;
-}
-
-.cv-timeline {
-  position: relative;
+.hero {
+  min-height: 680px;
+  padding: 86px 0 70px;
   display: grid;
-  grid-template-columns: 0.85fr 1.8fr 1.1fr 0.9fr;
-  gap: 2rem;
-  min-width: 1120px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.7fr);
+  gap: 7vw;
+  align-items: end;
+  position: relative;
 }
-.cv-timeline::before {
-  content: "";
+
+.eyebrow, .kicker {
+  color: #ad4f39;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  font-size: clamp(72px, 11vw, 164px);
+  line-height: 0.83;
+  margin: 34px 0 30px;
+  max-width: 900px;
+}
+
+h1 em {
+  color: #ad4f39;
+  font-weight: 400;
+}
+
+.hero-intro {
+  max-width: 520px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.35;
+}
+
+.hero-side {
+  border-left: 1px solid rgba(37, 40, 35, 0.22);
+  padding: 10px 0 8px 26px;
+}
+
+.hero-side .big-number {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 76px;
+  line-height: 1;
+  color: #ad4f39;
+}
+
+.hero-side p {
+  color: #6f7067;
+  font-size: 13px;
+  max-width: 220px;
+}
+
+.hero-mark {
   position: absolute;
-  top: 6.8rem;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--career-black);
+  right: 3%;
+  top: 10%;
+  width: 120px;
+  height: 120px;
+  border: 1px solid #ad4f39;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ad4f39;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  text-align: center;
+  transform: rotate(12deg);
 }
-.cv-timeline {
-  /* Einzelne Station */
+
+.section {
+  padding: 100px 0;
+  border-top: 1px solid rgba(37, 40, 35, 0.22);
 }
-.cv-timeline__item {
-  position: relative;
-  min-width: 0;
+
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  margin-bottom: 58px;
 }
-.cv-timeline {
-  /* Kopfbereich einer Station */
+
+.section-index {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #ad4f39;
+  font-size: 18px;
 }
-.cv-timeline__header {
-  position: relative;
+
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 7vw, 92px);
+  line-height: 0.92;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+
+.section-lead {
+  max-width: 620px;
+  color: #6f7067;
+  font-size: 16px;
+  margin-top: 22px;
+}
+
+.timeline {
+  border-top: 1px solid rgba(37, 40, 35, 0.22);
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 220px;
+  gap: 32px;
+  padding: 30px 0;
+  border-bottom: 1px solid rgba(37, 40, 35, 0.22);
+}
+
+.date {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #ad4f39;
+  font-size: 22px;
+}
+
+.job h3, .project h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.05;
+  margin: 0 0 10px;
+}
+
+.job p, .project p {
+  margin: 0;
+  color: #6f7067;
+  max-width: 720px;
+}
+
+.job ul {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: #6f7067;
+  font-size: 14px;
+  columns: 2;
+  column-gap: 28px;
+}
+
+.job ul li {
+  break-inside: avoid;
+  margin: 0 0 5px;
+}
+
+.job-note {
+  align-self: start;
+  color: #777a5a;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-align: right;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.project {
+  min-height: 330px;
+  padding: 30px;
+  background: #e3dacb;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding-bottom: 1.5rem;
-}
-.cv-timeline {
-  /* Nummer */
-}
-.cv-timeline__number {
-  margin-bottom: 0.5rem;
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-}
-.cv-timeline {
-  /* Jahreszahlen */
-}
-.cv-timeline__year {
-  margin: 0;
-  font-family: "Oswald", sans-serif;
-  font-size: clamp(3.5rem, 6vw, 5.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-}
-.cv-timeline {
-  /* Zeitstrahl-Markierung */
-}
-.cv-timeline__marker {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 14px;
-  height: 14px;
-  margin: 1.1rem 0 1.5rem;
-  border: 2px solid var(--career-black);
-  border-radius: 50%;
-  background: var(--career-white);
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-.cv-timeline {
-  /* Arbeitgeber */
-}
-.cv-timeline__name {
-  margin: 0 0 0.5rem;
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(1.5rem, 2.3vw, 2.2rem);
-  font-weight: 400;
-  line-height: 1.1;
-}
-.cv-timeline {
-  /* Position */
-}
-.cv-timeline__role {
-  margin: 0;
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.5;
-}
-.cv-timeline {
-  /* Aufklappbare Details */
-}
-.cv-timeline__details {
-  border-top: 1px solid var(--career-black);
-}
-.cv-timeline__details summary {
-  display: flex;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 0;
-  cursor: pointer;
-  list-style: none;
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.cv-timeline__details summary::-webkit-details-marker {
-  display: none;
-}
-.cv-timeline__details summary:focus-visible {
-  outline: 2px solid var(--career-accent);
-  outline-offset: 4px;
-}
-.cv-timeline__details[open] summary {
-  color: var(--career-accent);
-}
-.cv-timeline__details[open] summary span:last-child {
-  transform: rotate(45deg);
-}
-.cv-timeline {
-  /* Inhalt der Details */
-}
-.cv-timeline__content {
-  padding: 0.5rem 0 1.5rem;
-  font-family: "Lora", Georgia, serif;
-  font-size: 0.9rem;
-  line-height: 1.7;
-}
-.cv-timeline__content p {
-  margin: 0 0 1rem;
-}
-.cv-timeline__content ul {
-  margin: 1rem 0;
-  padding-left: 1.1rem;
-}
-.cv-timeline__content li {
-  margin-bottom: 0.5rem;
-}
-.cv-timeline {
-  /* Agenturnamen */
-}
-.cv-timeline__agencies {
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.8;
-}
-.cv-timeline {
-  /* Hervorgehobene Information */
-}
-.cv-timeline__note {
-  display: inline-block;
-  padding: 0.4rem 0.7rem;
-  background: var(--career-black);
-  color: var(--career-white);
-  font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-.cv-timeline {
-  /* Markierung bei Hover und geöffneten Details */
-}
-.cv-timeline__item:hover .cv-timeline__marker, .cv-timeline__item:has(details[open]) .cv-timeline__marker {
-  background: var(--career-accent);
-  border-color: var(--career-accent);
-  transform: scale(1.2);
-}
-.cv-timeline {
-  /* Die lange Agenturzeit wird hervorgehoben */
-}
-.cv-timeline__item--agency .cv-timeline__year {
-  color: var(--career-accent);
-  font-size: clamp(4.5rem, 7vw, 6.5rem);
-}
-.cv-timeline__item--agency .cv-timeline__marker {
-  width: 19px;
-  height: 19px;
-  margin-top: 1rem;
-  border-color: var(--career-accent);
+  position: relative;
+  overflow: hidden;
 }
 
-/* =========================================
-   RESPONSIVE – VERTIKALE TIMELINE
-   ========================================= */
-@media (max-width: 760px) {
-  .cv-career {
-    padding: 5rem 0;
-  }
-  .cv-career__intro {
-    margin-bottom: 3.5rem;
-  }
-  .cv-career__footer {
-    font-size: 0.6rem;
-  }
-  .cv-timeline-scroll {
-    overflow: visible;
-    padding: 0 1.25rem;
-    cursor: auto;
-  }
-  .cv-timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 3.5rem;
-    min-width: 0;
-    padding-left: 2rem;
-  }
-  .cv-timeline::before {
-    top: 0;
-    bottom: 0;
-    left: 7px;
-    right: auto;
-    width: 2px;
-    height: auto;
-  }
-  .cv-timeline__item {
-    width: 100%;
-  }
-  .cv-timeline__header {
-    padding-bottom: 1rem;
-  }
-  .cv-timeline__year {
-    font-size: clamp(3.5rem, 15vw, 5rem);
-  }
-  .cv-timeline__marker {
-    position: absolute;
-    top: 5.1rem;
-    left: -2rem;
-    margin: 0;
-  }
-  .cv-timeline__item--agency .cv-timeline__year {
-    font-size: clamp(4rem, 17vw, 5.5rem);
-  }
-  .cv-timeline__item--agency .cv-timeline__marker {
-    top: 5.1rem;
-    margin: 0;
-  }
-  .cv-timeline__name {
-    font-size: 2rem;
-  }
-  .cv-timeline__content {
-    font-size: 0.88rem;
-  }
+.project:nth-child(2) {
+  background: #d9dfd9;
+}
+
+.project:nth-child(3) {
+  background: #e3d8c9;
+}
+
+.project:nth-child(4) {
+  background: #d9dfe0;
+}
+
+.project .num {
+  color: #ad4f39;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+}
+
+.project h3 {
+  font-size: clamp(34px, 4vw, 54px);
+  max-width: 440px;
+}
+
+.project p {
+  max-width: 470px;
+  font-size: 14px;
+}
+
+.project .tags {
+  margin-top: 20px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #6f7067;
+}
+
+.method {
+  background: #252823;
+  color: #eee8dc;
+  padding: 100px 0;
+}
+
+.method .kicker {
+  color: #d38a70;
+}
+
+.method h2 {
+  max-width: 900px;
+}
+
+.method-copy {
+  max-width: 760px;
+  margin: 40px 0 0 auto;
 }
