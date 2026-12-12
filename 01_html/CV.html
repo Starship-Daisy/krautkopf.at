@@ -1,460 +1,164 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Wolfgang – Druckvorstufe, Reinzeichnung & Reproduktion</title>
-
-  <meta name="description"
-    content="Berufliches Profil von Wolfgang: Über 30 Jahre Erfahrung in Reinzeichnung, Druckvorstufe, Reproduktion, Farbmanagement und Produktionskoordination.">
-
-  <meta name="robots" content="index, follow">
-
-  <link rel="canonical" href="https://krautkopf.at/01_html/cv.html">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="description" content="Wolfgang – berufliches Profil, Projekte und Arbeitsweise.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../css/cv.css">
-
-  <!-- Open Graph – Social Media -->
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Wolfgang – Berufliches Profil">
-  <meta property="og:description"
-    content="Erfahrung in Druckvorstufe, Reinzeichnung, Reproduktion und technischen Produktionsprozessen.">
-  <meta property="og:url" content="https://krautkopf.at/01_html/cv.html">
-  <meta property="og:site_name" content="krautkopf.at">
-  <meta property="og:locale" content="de_AT">
-
-  <!-- Strukturierte Daten – Person -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Wolfgang",
-    "url": "https://krautkopf.at/01_html/cv.html",
-    "jobTitle": "Senior Reinzeichner",
-    "knowsAbout": [
-      "Druckvorstufe",
-      "Reinzeichnung",
-      "Reproduktion",
-      "Farbmanagement",
-      "Druckdatenprüfung",
-      "Offsetdruck",
-      "Produktionskoordination"
-    ]
-  }
-  </script>
+  <title>Wolfgang — Verstehen. Herausfinden. Selber machen.</title>
 
 </head>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-  const timeline = document.querySelector(".cv-timeline-scroll");
-
-  if (!timeline) return;
-
-  let isDragging = false;
-  let hasMoved = false;
-  let startX = 0;
-  let startScrollLeft = 0;
-  let suppressClick = false;
-
-  timeline.addEventListener("pointerdown", (event) => {
-
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
-
-    isDragging = true;
-    hasMoved = false;
-
-    startX = event.clientX;
-    startScrollLeft = timeline.scrollLeft;
-
-  });
-
-  window.addEventListener("pointermove", (event) => {
-
-    if (!isDragging) return;
-
-    const distance = event.clientX - startX;
-
-    if (Math.abs(distance) > 4) {
-      hasMoved = true;
-      timeline.classList.add("is-dragging");
-      event.preventDefault();
-    }
-
-    if (hasMoved) {
-      timeline.scrollLeft = startScrollLeft - distance;
-    }
-
-  }, { passive: false });
-
-  window.addEventListener("pointerup", () => {
-
-    if (!isDragging) return;
-
-    isDragging = false;
-    timeline.classList.remove("is-dragging");
-
-    if (hasMoved) {
-      suppressClick = true;
-
-      window.setTimeout(() => {
-        suppressClick = false;
-      }, 0);
-    }
-
-  });
-
-  timeline.addEventListener("click", (event) => {
-
-    if (suppressClick) {
-      event.preventDefault();
-      event.stopPropagation();
-      suppressClick = false;
-    }
-
-  }, true);
-
-});
-</script>
-
-<body class="cv-page">
+<body>
+  <header class="wrap">
+    <div class="topbar">
+      <div class="wordmark">WOLFGANG / PROFIL</div>
+      <nav aria-label="Hauptnavigation">
+        <a href="#weg">Weg</a><a href="#projekte">Projekte</a><a href="#arbeitsweise">Arbeitsweise</a><a href="#profil">Profil</a>
+      </nav>
+      <button class="print-button" onclick="window.print()">Drucken / PDF</button>
+    </div>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Berufliches Profil · Druckvorstufe · Digitale Projekte</div>
+        <h1>Verstehen.<br>Herausfinden.<br><em>Selber machen.</em></h1>
+        <p class="hero-intro">Mich interessiert, wie Dinge funktionieren. Ich arbeite mich in Aufgaben hinein, suche nach Lösungen und bleibe dran, bis das Ergebnis stimmt.</p>
+      </div>
+      <aside class="hero-side">
+        <div class="big-number">30+</div>
+        <p>Jahre Berufserfahrung in Druckvorstufe, Reinzeichnung, Reproduktion und Produktionskoordination.</p>
+      </aside>
+      <div class="hero-mark">IDEEN<br>IN<br>UMSETZUNG</div>
+    </section>
+  </header>
 
   <main>
-
-    <!-- =========================================
-         KAPITEL 01 – EINSTIEG / TYPO
-         ========================================= -->
-
-    <section class="cv-intro" id="einstieg">
-
-      <div class="cv-intro__meta">
-        <span>WOLFGANG</span>
-        <span>BERUFLICHES PROFIL</span>
+    <section class="section wrap" id="weg">
+      <div class="section-head">
+        <div class="section-index">01 / ZEIT</div>
+        <div><h2>Ein Weg durch<br>die Produktion.</h2><p class="section-lead">Von der technischen Umsetzung einzelner Druckaufträge bis zur Koordination komplexer Produktionsabläufe. Dazu kamen neue Werkzeuge und digitale Projekte.</p></div>
       </div>
-
-      <div class="cv-intro__content">
-
-        <div class="cv-intro__headline">
-          <h1>
-            <span class="cv-intro__line cv-intro__line--one">
-              Verstehen.
-            </span>
-
-            <span class="cv-intro__line cv-intro__line--two">
-              Herausfinden.
-            </span>
-
-            <span class="cv-intro__line cv-intro__line--three">
-              Selber machen.
-            </span>
-          </h1>
-        </div>
-
-        <div class="cv-intro__statement">
-
-          <p class="cv-intro__lead">
-            Mich interessiert, wie Dinge funktionieren.
-          </p>
-
-          <p class="cv-intro__text">
-            Ich arbeite mich in neue Aufgaben hinein, suche nach
-            Lösungen und bleibe dran, bis das Ergebnis stimmt.
-            Ob Druckvorstufe, digitale Projekte oder technische
-            Systeme – entscheidend ist für mich, Zusammenhänge
-            zu verstehen und aus einer Idee etwas Funktionierendes
-            zu machen.
-          </p>
-
-        </div>
-
+      <div class="timeline">
+        <article class="job">
+          <div class="date">1991–1994</div>
+          <div>
+            <h3>S. Melzer Kopie</h3>
+            <p>Filialleitung, Kundenservice und Produktion.</p>
+            <ul><li>Kundenberatung und Auftragsannahme</li><li>Erstellung von Visitenkarten, Speisekarten und Geschäftsdrucksorten</li><li>Technische Umsetzung von Druck- und Kopieraufträgen</li><li>Koordination der Aufträge bis zur Fertigstellung</li></ul>
+          </div>
+          <div class="job-note">Kundenkontakt & Produktion</div>
+        </article>
+        <article class="job">
+          <div class="date">1996–2018</div>
+          <div>
+            <h3>Senior Reinzeichner<br>Wiener Werbeagenturen</h3>
+            <p>Unter anderem Chicago Advertising, GGK, Ogilvy &amp; Mather, TBWA\Wien und Wien Nord. 15 Jahre davon bei TBWA\Wien.</p>
+            <ul><li>Reinzeichnung und technische Umsetzung von Print- und Verpackungsprojekten</li><li>Druckdatenprüfung und Druckdatenerstellung</li><li>Farbmanagement, Reproduktion und Farbseparation</li><li>Umgang mit Sonderfarben wie Pantone und HKS</li><li>Abstimmung zwischen Kreation, Kundenberatung und Produktion</li><li>Produktionsüberwachung und Qualitätskontrolle</li><li>Koordination und Verteilung von Reinzeichnungsaufträgen</li><li>Auswahl und Beauftragung von Freelancern bei Auftragsspitzen</li></ul>
+          </div>
+          <div class="job-note">Fachliche & organisatorische Verantwortung</div>
+        </article>
+        <article class="job">
+          <div class="date">2019–2023</div>
+          <div>
+            <h3>Repro Busek</h3>
+            <p>Druckvorstufe und Reproduktion für Verpackungsetiketten im Offsetdruck.</p>
+            <ul><li>Technische Prüfung und Aufbereitung von Druckdaten</li><li>Prüfung und Bearbeitung von Stanzkonturen</li><li>Farbmanagement und Druckvorbereitung</li><li>Abstimmung mit der Produktion</li></ul>
+          </div>
+          <div class="job-note">Verpackung & Offsetdruck</div>
+        </article>
+        <article class="job">
+          <div class="date">06–09 / 2026</div>
+          <div>
+            <h3>Piacek</h3>
+            <p>Druckvorstufe und Mitarbeit in den nachgelagerten Produktionsbereichen.</p>
+            <ul><li>Druckdatenprüfung und technische Kontrolle</li><li>Ausschießen von Dokumenten und Druckbogen</li><li>Belichtung und Kontrolle von Druckplatten (CTP)</li><li>Endfertigung und Lettershop</li></ul>
+          </div>
+          <div class="job-note">Druckvorstufe bis Endfertigung</div>
+        </article>
       </div>
-
-      <div class="cv-intro__footer">
-        <span>DRUCKVORSTUFE</span>
-        <span>REPRODUKTION</span>
-        <span>DIGITALE PROJEKTE</span>
-      </div>
-
     </section>
 
-
-    <!-- =========================================
-         KAPITEL 02 – BERUFLICHER WEG / ZEIT
-         ========================================= -->
-
-    <section class="cv-career" id="beruflicher-weg">
-
-      <header class="cv-career__intro">
-
-        <span class="cv-career__chapter">02 / ZEIT</span>
-
-        <h2>Beruflicher Weg</h2>
-
-        <p>
-          Vom Kopierbetrieb über die Wiener Werbeagenturen
-          bis zur modernen Druckvorstufe.
-        </p>
-
-      </header>
-
-
-      <!-- HORIZONTALES ZEITLINEAL -->
-
-        <div class="cv-timeline-scroll"
-              tabindex="0"
-              role="region"
-              aria-label="Beruflicher Zeitstrahl. Horizontal verschiebbar.">
-
-        <div class="cv-timeline">
-
-
-          <!-- STATION 01 – S. MELZER KOPIE -->
-
-          <article class="cv-timeline__item cv-timeline__item--melzer">
-
-            <header class="cv-timeline__header">
-
-              <span class="cv-timeline__number">01</span>
-
-              <p class="cv-timeline__year">
-                1991<span>–94</span>
-              </p>
-
-              <span class="cv-timeline__marker"></span>
-
-              <h3 class="cv-timeline__name">
-                S. Melzer Kopie
-              </h3>
-
-              <p class="cv-timeline__role">
-                Filialleitung
-              </p>
-
-            </header>
-
-            <details class="cv-timeline__details">
-
-              <summary>
-                <span>Details öffnen</span>
-                <span>+</span>
-              </summary>
-
-              <div class="cv-timeline__content">
-
-                <p>
-                  Einstieg in die praktische Druck- und
-                  Produktionswelt. Verantwortung für Filiale,
-                  Kunden und Auftragsabwicklung.
-                </p>
-
-                <ul>
-                  <li>Filialleitung und Kundenberatung</li>
-                  <li>Annahme und Koordination von Aufträgen</li>
-                  <li>Erstellung und technische Umsetzung von Drucksorten</li>
-                  <li>Produktion und Fertigstellung von Druck- und Kopierarbeiten</li>
-                  <li>Arbeit am Mac</li>
-                </ul>
-
-              </div>
-
-            </details>
-
-          </article>
-
-
-          <!-- STATION 02 – WERBEAGENTUREN -->
-
-          <article class="cv-timeline__item cv-timeline__item--agency">
-
-            <header class="cv-timeline__header">
-
-              <span class="cv-timeline__number">02</span>
-
-              <p class="cv-timeline__year">
-                1996<span>–2018</span>
-              </p>
-
-              <span class="cv-timeline__marker"></span>
-
-              <h3 class="cv-timeline__name">
-                Werbeagenturen
-              </h3>
-
-              <p class="cv-timeline__role">
-                Senior Reinzeichner
-              </p>
-
-            </header>
-
-            <details class="cv-timeline__details">
-
-              <summary>
-                <span>Details öffnen</span>
-                <span>+</span>
-              </summary>
-
-              <div class="cv-timeline__content">
-
-                <p>
-                  Über zwei Jahrzehnte technische Umsetzung
-                  anspruchsvoller Print- und Verpackungsprojekte
-                  in Wiener Werbeagenturen. Zuletzt mit
-                  koordinierender Verantwortung.
-                </p>
-
-                <p class="cv-timeline__agencies">
-                  CHICAGO ADVERTISING · GGK · OGILVY & MATHER
-                  · TBWA\WIEN · WIEN NORD
-                </p>
-
-                <ul>
-                  <li>Reinzeichnung und technische Umsetzung</li>
-                  <li>Druckdatenprüfung und Druckdatenerstellung</li>
-                  <li>Farbmanagement, Reproduktion und Farbseparation</li>
-                  <li>Abstimmung mit Kreation, Kundenberatung und Druckereien</li>
-                  <li>Produktionsüberwachung und Qualitätskontrolle</li>
-                  <li>Koordination der Reinzeichnungsaufträge</li>
-                  <li>Kapazitätsplanung und Einsatz externer Reinzeichner</li>
-                </ul>
-
-                <p class="cv-timeline__note">
-                  15 Jahre bei TBWA\Wien
-                </p>
-
-              </div>
-
-            </details>
-
-          </article>
-
-
-          <!-- STATION 03 – REPRO BUSEK -->
-
-          <article class="cv-timeline__item cv-timeline__item--busek">
-
-            <header class="cv-timeline__header">
-
-              <span class="cv-timeline__number">03</span>
-
-              <p class="cv-timeline__year">
-                2019<span>–23</span>
-              </p>
-
-              <span class="cv-timeline__marker"></span>
-
-              <h3 class="cv-timeline__name">
-                Repro Busek
-              </h3>
-
-              <p class="cv-timeline__role">
-                Druckvorstufe / Reproduktion
-              </p>
-
-            </header>
-
-            <details class="cv-timeline__details">
-
-              <summary>
-                <span>Details öffnen</span>
-                <span>+</span>
-              </summary>
-
-              <div class="cv-timeline__content">
-
-                <p>
-                  Technische Druckvorbereitung und Reproduktion
-                  für Verpackungsetiketten im Offsetdruck.
-                </p>
-
-                <ul>
-                  <li>Druckdatenprüfung und -aufbereitung</li>
-                  <li>Kontrolle und Bearbeitung von Stanzkonturen</li>
-                  <li>Farbmanagement und Druckvorbereitung</li>
-                  <li>Abstimmung mit der Produktion</li>
-                </ul>
-
-              </div>
-
-            </details>
-
-          </article>
-
-
-          <!-- STATION 04 – PIACEK -->
-
-          <article class="cv-timeline__item cv-timeline__item--piacek">
-
-            <header class="cv-timeline__header">
-
-              <span class="cv-timeline__number">04</span>
-
-              <p class="cv-timeline__year">
-                2026
-              </p>
-
-              <span class="cv-timeline__marker"></span>
-
-              <h3 class="cv-timeline__name">
-                Piacek
-              </h3>
-
-              <p class="cv-timeline__role">
-                Druckvorstufe
-              </p>
-
-            </header>
-
-            <details class="cv-timeline__details">
-
-              <summary>
-                <span>Details öffnen</span>
-                <span>+</span>
-              </summary>
-
-              <div class="cv-timeline__content">
-
-                <p>
-                  Einblicke in weitere Produktionsbereiche
-                  und die Abläufe einer Druckerei.
-                </p>
-
-                <ul>
-                  <li>Druckdatenprüfung und technische Kontrolle</li>
-                  <li>Ausschießen von Dokumenten und Druckbogen</li>
-                  <li>Belichtung und Kontrolle von Druckplatten (CTP)</li>
-                  <li>Endfertigung</li>
-                  <li>Lettershop</li>
-                </ul>
-
-                <p class="cv-timeline__note">
-                  Juni – September 2026
-                </p>
-
-              </div>
-
-            </details>
-
-          </article>
-
-
-        </div>
+    <section class="section wrap" id="projekte">
+      <div class="section-head">
+        <div class="section-index">02 / PROJEKT</div>
+        <div><h2>Ideen werden<br>zu Lösungen.</h2><p class="section-lead">Neben der Druckproduktion beschäftige ich mich mit digitalen Werkzeugen und eigenen technischen Vorhaben. Ich entwickle die Idee, formuliere Anforderungen und setze sie KI-unterstützt praktisch um.</p></div>
       </div>
-
-
-      <!-- KAPITELABSCHLUSS -->
-
-      <footer class="cv-career__footer">
-        <span>BERUFSERFAHRUNG</span>
-        <span>1991 — HEUTE</span>
-      </footer>
-
+      <div class="project-grid">
+        <article class="project">
+          <div class="num">01 — WEB</div>
+          <div><h3>krautkopf.at</h3><p>Eigenes Website-Projekt: Konzept und Gestaltungsideen entwickelt, Anforderungen und Prompts formuliert, den erzeugten Code geprüft und weiterentwickelt.</p><div class="tags">HTML · CSS / SCSS · JavaScript · GitHub · Veröffentlichung</div></div>
+        </article>
+        <article class="project">
+          <div class="num">02 — INFRASTRUKTUR</div>
+          <div><h3>Proxmox &amp; Linux</h3><p>Einen Mac mini als Proxmox-Server eingerichtet und darauf virtuelle Linux-Server für eigene Anwendungen aufgebaut.</p><div class="tags">Virtualisierung · Linux · Serverbetrieb</div></div>
+        </article>
+        <article class="project">
+          <div class="num">03 — DOKUMENTE</div>
+          <div><h3>Paperless-ngx</h3><p>Ein digitales Dokumentenarchiv selbst gehostet, eingerichtet und an die eigenen Anforderungen angepasst.</p><div class="tags">Dokumentenmanagement · Docker · Linux</div></div>
+        </article>
+        <article class="project">
+          <div class="num">04 — ORGANISATION</div>
+          <div><h3>Vikunja &amp; NAS</h3><p>Eine eigene Aufgaben- und Projektverwaltung aufgesetzt. Dazu ein NAS mit sicherem Browserzugriff von unterwegs.</p><div class="tags">Self-hosting · Netzwerk · Webzugriff</div></div>
+        </article>
+      </div>
+      <p class="section-lead project-note">Die Projekte entstehen KI-unterstützt. Ich beschreibe das Ziel, lasse technische Ansätze prüfen, vergleiche bei Bedarf Lösungsvorschläge und teste die Umsetzung.</p>
     </section>
 
+    <section class="method" id="arbeitsweise">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-index method-index">03 / DENKWEISE</div>
+          <div><div class="kicker">Arbeitsweise</div><h2>Mich reizt der Weg<br>zur Lösung.</h2></div>
+        </div>
+        <div class="method-copy">
+          <p>Eine Idee verstehen. Ausprobieren. Dazulernen. Ein Problem knacken. Und am Ende etwas in den Händen haben, das funktioniert.</p>
+          <p class="small">Ich möchte die Zusammenhänge einer Aufgabe so weit verstehen, dass ich Entscheidungen nachvollziehen und Ergebnisse beurteilen kann. Wie lange das dauert, ist für mich zweitrangig. Entscheidend ist ein gutes Ergebnis.</p>
+        </div>
+        <div class="principles">
+          <div class="principle"><b>01</b><span>Zusammenhänge erkennen</span></div>
+          <div class="principle"><b>02</b><span>Ansätze prüfen</span></div>
+          <div class="principle"><b>03</b><span>Praktisch umsetzen</span></div>
+          <div class="principle"><b>04</b><span>Ergebnis testen</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="profil">
+      <div class="section-head">
+        <div class="section-index">04 / PROFIL</div>
+        <div><h2>Erfahrung trifft<br>Neugier.</h2></div>
+      </div>
+      <div class="profile-grid">
+        <p class="profile-text">Meine berufliche Basis liegt in der Druckvorstufe und Reinzeichnung. In digitalen Projekten erschließe ich mir neue technische Themen durch praktische Arbeit. HTML und CSS kann ich lesen und in ihrer Struktur nachvollziehen. Bei anderen Technologien hängt meine Sicherheit davon ab, wie intensiv ich mich bereits damit beschäftigt habe.</p>
+        <div>
+          <div class="facts">
+            <div class="fact"><span>Schwerpunkte</span><strong>Druckvorstufe · Reproduktion</strong></div>
+            <div class="fact"><span>Weitere Erfahrung</span><strong>Koordination · Produktion</strong></div>
+            <div class="fact"><span>Digitale Praxis</span><strong>Web · Linux · Self-hosting</strong></div>
+            <div class="fact"><span>Arbeitsweise</span><strong>Praxisorientiert · KI-unterstützt</strong></div>
+            <div class="fact"><span>Ausbildung</span><strong>Matura, künstlerischer Schwerpunkt</strong></div>
+          </div>
+          <p class="profile-note">Weitere fachliche Kenntnisse sind über langjährige Berufspraxis und eigenständiges Lernen entstanden.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="wrap">
+        <div class="kicker contact-kicker">05 / KONTAKT</div>
+        <h2>Was gibt's<br>zu tun?</h2>
+        <div class="contact-row">
+          <p class="contact-copy">Ich freue mich auf Aufgaben, bei denen Erfahrung, technisches Verständnis und die Bereitschaft, Neues zu lernen, gefragt sind.</p>
+          <div><!-- Kontaktangaben nach Freigabe ergänzen --><span class="contact-placeholder">Kontaktangaben folgen</span></div>
+        </div>
+      </div>
+    </section>
   </main>
-
+  <footer class="wrap footer">
+    <span>Wolfgang · Berufliches Profil</span>
+    <span>Web-CV · Entwurf</span>
+    <span>Stand: Dezember 2026</span>
+  </footer>
 </body>
 </html>
