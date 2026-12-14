@@ -78,12 +78,15 @@ a.blog-card,
     }
 
     // Bildbereich der Karte
-    .card-image-wrapper {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 16 / 10 !important; 
-        background-color: #eee;
-        z-index: 1;
+        .card-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9 !important;
+            overflow: hidden;
+            flex: 0 0 auto;
+            background-color: #eee;
+            z-index: 1;
 
         img {
             display: block;
@@ -94,8 +97,8 @@ a.blog-card,
             visibility: visible !important;
             transition: none !important;
             transform: none !important;
-        }
-    }
+            }
+}
 
     // Platzhalter für Entwürfe ohne Bild
     .card-image-placeholder {
