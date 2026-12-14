@@ -224,11 +224,14 @@ html body .blog-grid .blog-card.is-draft,
     background-color: #f5f5f5 !important;
 
     .card-content {
-        background-color: #f5f5f5 !important; // Dezent grauer Zettelton für Entwürfe
-        
-        // Graues Karo-Muster passend zum Draft-Status
-        background-image: 
-            linear-gradient(rgba(200, 200, 200, 0.2) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(200, 200, 200, 0.2) 1px, transparent 1px) !important;
+    background-color: $brand-paper !important;
+
+    background-image:
+        linear-gradient(rgba(173, 216, 230, 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(173, 216, 230, 0.4) 1px, transparent 1px);
+
+    background-size: 20px 20px;
+    background-position: 0 0;
+    background-repeat: repeat;
     }
 }
