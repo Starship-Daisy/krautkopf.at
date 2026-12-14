@@ -866,6 +866,13 @@ a.blog-card .card-content .card-link,
     transition: transform 0.3s ease;
   }*/
 }
+html body .blog-grid .blog-card .card-content .disabled-link,
+html body .blog-card .card-content .disabled-link,
+a.blog-card .card-content .disabled-link,
+.blog-card .card-content .disabled-link {
+  pointer-events: none;
+  cursor: default;
+}
 
 .card-date {
   margin-top: 0.25rem;
