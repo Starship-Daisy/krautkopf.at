@@ -179,6 +179,11 @@ a.blog-card,
         transition: transform 0.3s ease;
       }*/
     }
+      // Nicht anklickbare Karten-Links
+        .disabled-link {
+            pointer-events: none;
+        cursor: default;
+}
   }
 }
 
