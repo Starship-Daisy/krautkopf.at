@@ -763,7 +763,10 @@ a.blog-card .card-image-wrapper,
 .blog-card .card-image-wrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 16/10 !important;
+  height: auto;
+  aspect-ratio: 16/9 !important;
+  overflow: hidden;
+  flex: 0 0 auto;
   background-color: #eee;
   z-index: 1;
 }
