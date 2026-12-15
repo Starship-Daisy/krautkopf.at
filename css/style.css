@@ -1730,6 +1730,10 @@ body .calendar-sheet #calendar-grid .calendar-day.is-today .day-number {
   margin-bottom: 12px;
   letter-spacing: 0.5px;
 }
+.mission-item h4 {
+  margin-top: 1.8rem;
+  margin-bottom: 0.6rem;
+}
 .mission-item p {
   color: #757a70;
   line-height: 1.65;
