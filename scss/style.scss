@@ -25,14 +25,15 @@
 @use '03-calendar' as *; // Reitet jetzt sauber auf der Kaskaden-Welle
 
 // 6. Spezifische Unterseiten (Überschreiben im Bedarfsfall vorherige Styles)
+// 6. Spezifische Unterseiten
 @use '03-blog-details' as *;
 @use '03-availability-tag' as *;
 @use '03-werkstatt' as *;
 @use '03-kontakt' as *;
 @use '03-missiongrid' as *;
 @use '03-index' as *;
+@use '03-career-editorial' as *;
 @use '03-legal' as *;
 @use '03-legal-background' as *;
 @use '03-datenschutz' as *;
 @use '03-credits' as *;
-@use '03-career-editorial';
