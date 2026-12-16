@@ -9,8 +9,14 @@
     isolation: isolate;
     overflow: hidden;
 
-    margin: 3rem auto;
+
+    width: calc(100% - 48px);
+    max-width: 1150px;
+
+    margin: 4rem auto;
     padding: clamp(1.5rem, 5vw, 4.5rem);
+
+    box-sizing: border-box;
 
     background-color: #eee8dc;
     color: #252823;
