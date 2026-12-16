@@ -1,0 +1,238 @@
+// ==========================================
+// _CAREER-BRODY.SCSS
+// Editorial im Neville-Brody-Stil
+// ==========================================
+
+.brody {
+    --red: #ad4f39;
+    --ink: #111;
+    --paper: #eee8dc;
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto auto;
+
+    width: calc(100% - 48px);
+    max-width: 1250px;
+    margin: 4rem auto;
+    padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem);
+    box-sizing: border-box;
+
+    background: var(--ink);
+    color: var(--paper);
+
+    // Vertikale Kennzeile links
+    &__side {
+        position: absolute;
+        top: 1.5rem;
+        bottom: 4rem;
+        left: 1rem;
+        margin: 0;
+
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+
+        font-family: 'Space Mono', monospace;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: var(--red);
+    }
+
+    // Riesige Headline, bewusst angeschnitten
+    &__title {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        z-index: 1;
+
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+
+        font-family: 'Anton', sans-serif;
+        font-weight: 400;
+        font-size: clamp(5rem, 19vw, 17rem);
+        line-height: 0.8;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        color: var(--paper);
+    }
+
+    &__line {
+        display: block;
+        width: fit-content;
+
+        &--invert {
+            margin-left: -0.05em;
+            padding: 0.04em 0.12em 0;
+            background: var(--red);
+            color: var(--paper);
+            transform: rotate(-1.5deg);
+        }
+
+        &--shift {
+            margin-top: 0.06em;
+            transform: translateX(12%);
+        }
+
+        &--outline {
+            color: transparent;
+            -webkit-text-stroke: 2px var(--paper);
+            transform: translateX(22%); // läuft rechts aus dem Bild
+
+            &:hover {
+                color: var(--red);
+                -webkit-text-stroke-color: var(--red);
+            }
+        }
+    }
+
+    // Heller Block, überlappt die Headline
+    &__block {
+        grid-column: 7 / -1;
+        grid-row: 1;
+        align-self: end;
+        z-index: 2;
+
+        margin: 0 -1rem 2rem 0;
+        padding: clamp(1.2rem, 2.5vw, 2rem);
+
+        background: var(--paper);
+        color: var(--ink);
+        border: 3px solid var(--red);
+        transform: rotate(1deg);
+    }
+
+    &__kicker {
+        margin: 0 0 1rem;
+
+        font-family: 'Anton', sans-serif;
+        font-weight: 400;
+        font-size: clamp(1.6rem, 3vw, 2.6rem);
+        line-height: 1;
+        text-transform: uppercase;
+        color: var(--red);
+    }
+
+    &__info {
+        margin: 0;
+
+        font-family: 'Space Mono', monospace;
+        font-size: 0.78rem;
+        line-height: 1.6;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 1.5rem;
+
+        a {
+            padding: 0.6rem 1rem;
+
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+
+            background: var(--ink);
+            color: var(--paper);
+            box-shadow: 5px 5px 0 var(--red);
+
+            // harte Bewegung, kein weiches Easing
+            transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+
+            &:hover,
+            &:focus-visible {
+                transform: translate(5px, 5px);
+                box-shadow: 0 0 0 var(--red);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--ink);
+                outline-offset: 3px;
+            }
+        }
+    }
+
+    // Laufband
+    &__ticker {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        overflow: hidden;
+        margin: 0 calc(-1 * clamp(1.5rem, 4vw, 3rem)) 0 calc(-1 * clamp(3rem, 6vw, 5rem));
+        padding: 0.7rem 0;
+
+        background: var(--red);
+        color: var(--ink);
+    }
+
+    &__track {
+        display: flex;
+        width: max-content;
+        animation: brody-ticker 22s linear infinite;
+
+        span {
+            padding-right: 1rem;
+            white-space: pre;
+
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+        }
+    }
+}
+
+@keyframes brody-ticker {
+    to { transform: translateX(-50%); }
+}
+
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+@media (max-width: 760px) {
+    .brody {
+        grid-template-columns: 1fr;
+        padding-left: 2.8rem;
+
+        &__title {
+            font-size: clamp(4.2rem, 24vw, 8rem);
+        }
+
+        &__block {
+            grid-column: 1;
+            grid-row: 2;
+            margin: 1.5rem 0 2rem -0.5rem;
+            transform: rotate(-1deg);
+        }
+
+        &__ticker {
+            grid-row: 3;
+            margin-left: -2.8rem;
+        }
+
+        &__line--shift   { transform: translateX(6%); }
+        &__line--outline { transform: translateX(10%); }
+    }
+}
+
+
+// ==========================================
+// BEWEGUNG REDUZIEREN
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+    .brody__track {
+        animation: none;
+    }
+}
