@@ -1800,6 +1800,207 @@ body .calendar-sheet #calendar-grid .calendar-day.is-today .day-number {
   color: #4a5d4e;
 }
 
+.career-editorial {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 3rem auto;
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+  background-color: #eee8dc;
+  color: #252823;
+  border: 1px solid rgba(37, 40, 35, 0.18);
+  background-image: linear-gradient(rgba(173, 79, 57, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(173, 79, 57, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.career-editorial__topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(37, 40, 35, 0.3);
+  font-family: "Inter", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.career-editorial__composition {
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(3rem, 7vw, 6rem) 0;
+}
+.career-editorial__headline {
+  position: relative;
+  min-width: 0;
+}
+.career-editorial__eyebrow {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #ad4f39;
+}
+.career-editorial h2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+.career-editorial .career-word-experience {
+  font-family: "Lora", serif;
+  font-size: clamp(2.8rem, 7.5vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+}
+.career-editorial .career-word-meets {
+  margin: 0.5rem 0 0.7rem 0.5rem;
+  font-family: "Comforter Brush", cursive;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  text-transform: none;
+  color: #ad4f39;
+  transform: rotate(-5deg);
+}
+.career-editorial .career-word-curiosity {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3.2rem, 9vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -0.09em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #252823;
+}
+.career-editorial__scribble {
+  display: block;
+  margin: 1.5rem 0 0 3rem;
+  font-family: "Praise", cursive;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: #ad4f39;
+  transform: rotate(-3deg);
+}
+.career-editorial__text {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px solid #ad4f39;
+  font-family: "Open Sans", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+.career-editorial__index {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #ad4f39;
+}
+.career-editorial__statement {
+  font-family: "Lora", serif;
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.career-editorial__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.career-editorial__fields span {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgba(37, 40, 35, 0.4);
+  font-family: "Inter", sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.career-editorial__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-top: 2.5rem;
+}
+.career-editorial__actions a {
+  color: #252823;
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid #ad4f39;
+  padding-bottom: 0.3rem;
+  transition: color 0.2s ease;
+}
+.career-editorial__actions a span {
+  color: #ad4f39;
+  margin-left: 0.5rem;
+}
+.career-editorial__actions a:hover {
+  color: #ad4f39;
+}
+.career-editorial__actions a:focus-visible {
+  outline: 2px solid #ad4f39;
+  outline-offset: 4px;
+}
+.career-editorial__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(37, 40, 35, 0.3);
+  font-family: "Inter", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 760px) {
+  .career-editorial {
+    margin: 2rem 0;
+    padding: 1.5rem;
+  }
+  .career-editorial__composition {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+  }
+  .career-editorial .career-word-experience {
+    font-size: clamp(2.8rem, 12vw, 5rem);
+  }
+  .career-editorial .career-word-curiosity {
+    font-size: clamp(3.3rem, 14vw, 6rem);
+  }
+  .career-editorial .career-word-meets {
+    font-size: 3rem;
+  }
+  .career-editorial__text {
+    margin-left: 0.5rem;
+  }
+  .career-editorial__footer {
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.58rem;
+  }
+}
+@media (max-width: 380px) {
+  .career-editorial {
+    padding: 1.1rem;
+  }
+  .career-editorial__topline {
+    font-size: 0.55rem;
+  }
+  .career-editorial .career-word-experience {
+    font-size: 2.55rem;
+  }
+  .career-editorial .career-word-curiosity {
+    font-size: 3.1rem;
+  }
+}
 .legal-section, .danke-section {
   padding: 80px 20px;
   width: 100%;
