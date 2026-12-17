@@ -1,5 +1,5 @@
 @charset "UTF-8";
-@import url("https://fonts.bunny.net/css?family=inter:400,700|lora:400,700|comforter-brush:400|praise:400|Alice:400|open-sans:300,400,500,600,700,800|Shalimar:400|courier-prime:400,700|anton:400|space-mono:400,700|bebas-neue:400|big-shoulders-display:900|archivo-black:400|syne:800|oswald:700|ibm-plex-mono:400,700");
+@import url("https://fonts.bunny.net/css?family=inter:200,400,700|lora:400,700|comforter-brush:400|praise:400|Alice:400|open-sans:300,400,500,600,700,800|Shalimar:400|courier-prime:400,700|anton:400|space-mono:400,700|big-shoulders-display:100,900|archivo-black:400|syne:800|ibm-plex-mono:400,700|playfair-display:900,900i|roboto-slab:900|fraunces:900,900i|bodoni-moda:900|bungee:400|pirata-one:400|dm-serif-display:400,400i");
 body {
   font-family: "Inter", sans-serif;
   font-size: 1rem;
