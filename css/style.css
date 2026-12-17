@@ -2504,6 +2504,35 @@ header.legal-header .back-to-home a:hover {
   border: 3px solid var(--red);
   transform: rotate(1deg);
 }
+@media (min-width: 761px) {
+  .brody__block--b {
+    align-self: center;
+    margin: 0 -1rem 0 0;
+    transform: rotate(-2deg);
+  }
+  .brody__block--c {
+    background: var(--red);
+    color: var(--paper);
+    border-color: var(--paper);
+    transform: rotate(2.5deg);
+  }
+  .brody__block--c .brody__kicker {
+    color: var(--ink);
+  }
+  .brody__block--c .brody__actions a {
+    box-shadow: 4px 4px 0 var(--paper);
+  }
+  .brody__block--c .brody__actions a:hover, .brody__block--c .brody__actions a:focus-visible {
+    box-shadow: 0 0 0 var(--paper);
+  }
+  .brody__block--d {
+    grid-column: 7 / -1;
+    margin: 1rem 0.5rem 0 0;
+    transform: none;
+    border-color: var(--ink);
+    box-shadow: 8px 8px 0 var(--red);
+  }
+}
 .brody__kicker {
   margin: 0 0 0.8rem;
   font-family: "Anton", sans-serif;
