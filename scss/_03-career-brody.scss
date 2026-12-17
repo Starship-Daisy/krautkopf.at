@@ -1,13 +1,20 @@
 // ==========================================
 // _03-CAREER-BRODY.SCSS
 // Editorial im Neville-Brody-Stil (kompakt)
-// mit Zufalls-Varianten für den Zettel
+// mit Zufalls-Varianten für Zettel und Schrift
 // ==========================================
 
 .brody {
     --red: #ad4f39;
     --ink: #111;
     --paper: #eee8dc;
+
+    // Standard-Schriftpaar (Variante 1)
+    --font-head: 'Anton', sans-serif;
+    --font-body: 'Space Mono', monospace;
+    --head-weight: 400;
+    --head-scale: 1;
+    --head-tracking: -0.01em;
 
     position: relative;
     overflow: hidden;
@@ -26,6 +33,45 @@
     background: var(--ink);
     color: var(--paper);
 
+    // ------------------------------------------
+    // Zufalls-Schriftpaare
+    // Variante 1 (Anton + Space Mono) braucht keine Klasse
+    // ------------------------------------------
+    &--f2 {
+        --font-head: 'Bebas Neue', sans-serif;
+        --font-body: 'Courier Prime', monospace;
+        --head-scale: 1.15;
+    }
+
+    &--f3 {
+        --font-head: 'Big Shoulders Display', sans-serif;
+        --font-body: 'Space Mono', monospace;
+        --head-weight: 900;
+        --head-scale: 1.05;
+    }
+
+    &--f4 {
+        --font-head: 'Archivo Black', sans-serif;
+        --font-body: 'IBM Plex Mono', monospace;
+        --head-scale: 0.8;
+        --head-tracking: -0.03em;
+    }
+
+    &--f5 {
+        --font-head: 'Syne', sans-serif;
+        --font-body: 'Space Mono', monospace;
+        --head-weight: 800;
+        --head-scale: 0.85;
+        --head-tracking: -0.03em;
+    }
+
+    &--f6 {
+        --font-head: 'Oswald', sans-serif;
+        --font-body: 'Courier Prime', monospace;
+        --head-weight: 700;
+        --head-scale: 0.95;
+    }
+
     // Vertikale Kennzeile links
     &__side {
         position: absolute;
@@ -37,7 +83,7 @@
         writing-mode: vertical-rl;
         transform: rotate(180deg);
 
-        font-family: 'Space Mono', monospace;
+        font-family: var(--font-body);
         font-size: 0.6rem;
         font-weight: 700;
         letter-spacing: 0.2em;
@@ -48,17 +94,16 @@
     &__title {
         grid-column: 1 / -1;
         grid-row: 1;
-        z-index: 1;
 
         display: flex;
         flex-direction: column;
         margin: 0;
 
-        font-family: 'Anton', sans-serif;
-        font-weight: 400;
-        font-size: clamp(3.5rem, 11vw, 9rem);
+        font-family: var(--font-head);
+        font-weight: var(--head-weight);
+        font-size: calc(clamp(3.5rem, 11vw, 9rem) * var(--head-scale));
         line-height: 0.8;
-        letter-spacing: -0.01em;
+        letter-spacing: var(--head-tracking);
         text-transform: uppercase;
         color: var(--paper);
     }
@@ -80,20 +125,21 @@
             transform: translateX(12%);
         }
 
+        // TRICKS. liegt über NEUE
         &--outline {
             position: relative;
-            z-index: 3;                       // liegt über NEUE und über dem Zettel
-            margin-top: -0.32em;              // rutscht nach oben in NEUE hinein
+            z-index: 3;
+            margin-top: -0.32em;
 
-            color: var(--ink);                // schwarze Füllung deckt NEUE ab
+            color: var(--ink);
             -webkit-text-stroke: 2px var(--paper);
             transform: translateX(22%) rotate(-2deg);
 
             &:hover {
                 color: var(--red);
                 -webkit-text-stroke-color: var(--red);
-                    }
-                }    
+            }
+        }
     }
 
     // Heller Zettel (Variante A = Standard, oben rechts)
@@ -159,8 +205,8 @@
     &__kicker {
         margin: 0 0 0.8rem;
 
-        font-family: 'Anton', sans-serif;
-        font-weight: 400;
+        font-family: var(--font-head);
+        font-weight: var(--head-weight);
         font-size: clamp(1.2rem, 2vw, 1.8rem);
         line-height: 1;
         text-transform: uppercase;
@@ -170,7 +216,7 @@
     &__info {
         margin: 0;
 
-        font-family: 'Space Mono', monospace;
+        font-family: var(--font-body);
         font-size: 0.72rem;
         line-height: 1.6;
     }
@@ -184,7 +230,7 @@
         a {
             padding: 0.5rem 0.9rem;
 
-            font-family: 'Space Mono', monospace;
+            font-family: var(--font-body);
             font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
@@ -232,7 +278,7 @@
             padding-right: 1rem;
             white-space: pre;
 
-            font-family: 'Space Mono', monospace;
+            font-family: var(--font-body);
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 0.15em;
@@ -263,7 +309,7 @@
 
         &__title {
             min-width: 0;
-            font-size: clamp(2.6rem, 14vw, 4.8rem);
+            font-size: calc(clamp(2.6rem, 14vw, 4.8rem) * var(--head-scale));
         }
 
         &__block {
