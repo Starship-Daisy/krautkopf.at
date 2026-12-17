@@ -81,15 +81,19 @@
         }
 
         &--outline {
-            color: transparent;
+            position: relative;
+            z-index: 3;                       // liegt über NEUE und über dem Zettel
+            margin-top: -0.32em;              // rutscht nach oben in NEUE hinein
+
+            color: var(--ink);                // schwarze Füllung deckt NEUE ab
             -webkit-text-stroke: 2px var(--paper);
-            transform: translateX(22%); // läuft rechts aus dem Bild
+            transform: translateX(22%) rotate(-2deg);
 
             &:hover {
                 color: var(--red);
                 -webkit-text-stroke-color: var(--red);
-            }
-        }
+                    }
+                }    
     }
 
     // Heller Zettel (Variante A = Standard, oben rechts)
