@@ -1,5 +1,5 @@
 @charset "UTF-8";
-@import url("https://fonts.bunny.net/css?family=inter:400,700|lora:400,700|comforter-brush:400|praise:400|Alice:400|open-sans:300,400,500,600,700,800|Shalimar:400|courier-prime:400|anton:400|space-mono:400,700");
+@import url("https://fonts.bunny.net/css?family=inter:400,700|lora:400,700|comforter-brush:400|praise:400|Alice:400|open-sans:300,400,500,600,700,800|Shalimar:400|courier-prime:400,700|anton:400|space-mono:400,700|bebas-neue:400|big-shoulders-display:900|archivo-black:400|syne:800|oswald:700|ibm-plex-mono:400,700");
 body {
   font-family: "Inter", sans-serif;
   font-size: 1rem;
@@ -2425,6 +2425,11 @@ header.legal-header .back-to-home a:hover {
   --red: #ad4f39;
   --ink: #111;
   --paper: #eee8dc;
+  --font-head: 'Anton', sans-serif;
+  --font-body: 'Space Mono', monospace;
+  --head-weight: 400;
+  --head-scale: 1;
+  --head-tracking: -0.01em;
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -2439,6 +2444,36 @@ header.legal-header .back-to-home a:hover {
   background: var(--ink);
   color: var(--paper);
 }
+.brody--f2 {
+  --font-head: 'Bebas Neue', sans-serif;
+  --font-body: 'Courier Prime', monospace;
+  --head-scale: 1.15;
+}
+.brody--f3 {
+  --font-head: 'Big Shoulders Display', sans-serif;
+  --font-body: 'Space Mono', monospace;
+  --head-weight: 900;
+  --head-scale: 1.05;
+}
+.brody--f4 {
+  --font-head: 'Archivo Black', sans-serif;
+  --font-body: 'IBM Plex Mono', monospace;
+  --head-scale: 0.8;
+  --head-tracking: -0.03em;
+}
+.brody--f5 {
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'Space Mono', monospace;
+  --head-weight: 800;
+  --head-scale: 0.85;
+  --head-tracking: -0.03em;
+}
+.brody--f6 {
+  --font-head: 'Oswald', sans-serif;
+  --font-body: 'Courier Prime', monospace;
+  --head-weight: 700;
+  --head-scale: 0.95;
+}
 .brody__side {
   position: absolute;
   top: 1.2rem;
@@ -2447,7 +2482,7 @@ header.legal-header .back-to-home a:hover {
   margin: 0;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-body);
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -2456,15 +2491,14 @@ header.legal-header .back-to-home a:hover {
 .brody__title {
   grid-column: 1 / -1;
   grid-row: 1;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   margin: 0;
-  font-family: "Anton", sans-serif;
-  font-weight: 400;
-  font-size: clamp(3.5rem, 11vw, 9rem);
+  font-family: var(--font-head);
+  font-weight: var(--head-weight);
+  font-size: calc(clamp(3.5rem, 11vw, 9rem) * var(--head-scale));
   line-height: 0.8;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--head-tracking);
   text-transform: uppercase;
   color: var(--paper);
 }
@@ -2538,8 +2572,8 @@ header.legal-header .back-to-home a:hover {
 }
 .brody__kicker {
   margin: 0 0 0.8rem;
-  font-family: "Anton", sans-serif;
-  font-weight: 400;
+  font-family: var(--font-head);
+  font-weight: var(--head-weight);
   font-size: clamp(1.2rem, 2vw, 1.8rem);
   line-height: 1;
   text-transform: uppercase;
@@ -2547,7 +2581,7 @@ header.legal-header .back-to-home a:hover {
 }
 .brody__info {
   margin: 0;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-body);
   font-size: 0.72rem;
   line-height: 1.6;
 }
@@ -2559,7 +2593,7 @@ header.legal-header .back-to-home a:hover {
 }
 .brody__actions a {
   padding: 0.5rem 0.9rem;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -2594,7 +2628,7 @@ header.legal-header .back-to-home a:hover {
 .brody__track span {
   padding-right: 1rem;
   white-space: pre;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.15em;
@@ -2618,7 +2652,7 @@ header.legal-header .back-to-home a:hover {
   }
   .brody__title {
     min-width: 0;
-    font-size: clamp(2.6rem, 14vw, 4.8rem);
+    font-size: calc(clamp(2.6rem, 14vw, 4.8rem) * var(--head-scale));
   }
   .brody__block {
     grid-column: 1;
