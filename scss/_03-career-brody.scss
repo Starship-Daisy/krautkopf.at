@@ -1,6 +1,7 @@
 // ==========================================
 // _03-CAREER-BRODY.SCSS
 // Editorial im Neville-Brody-Stil (kompakt)
+// mit Zufalls-Varianten für den Zettel
 // ==========================================
 
 .brody {
@@ -91,7 +92,7 @@
         }
     }
 
-    // Heller Zettel, oben rechts
+    // Heller Zettel (Variante A = Standard, oben rechts)
     &__block {
         grid-column: 8 / -1;
         grid-row: 1;
@@ -105,6 +106,50 @@
         color: var(--ink);
         border: 3px solid var(--red);
         transform: rotate(1deg);
+    }
+
+    // ------------------------------------------
+    // Zufalls-Varianten des Zettels (nur Desktop)
+    // Variante A braucht keine Klasse
+    // ------------------------------------------
+    @media (min-width: 761px) {
+
+        // B: mittig rechts, andersherum gekippt
+        &__block--b {
+            align-self: center;
+            margin: 0 -1rem 0 0;
+            transform: rotate(-2deg);
+        }
+
+        // C: invertiert, rote Fläche
+        &__block--c {
+            background: var(--red);
+            color: var(--paper);
+            border-color: var(--paper);
+            transform: rotate(2.5deg);
+
+            .brody__kicker {
+                color: var(--ink);
+            }
+
+            .brody__actions a {
+                box-shadow: 4px 4px 0 var(--paper);
+
+                &:hover,
+                &:focus-visible {
+                    box-shadow: 0 0 0 var(--paper);
+                }
+            }
+        }
+
+        // D: breiter, gerade, mit hartem Schlagschatten
+        &__block--d {
+            grid-column: 7 / -1;
+            margin: 1rem 0.5rem 0 0;
+            transform: none;
+            border-color: var(--ink);
+            box-shadow: 8px 8px 0 var(--red);
+        }
     }
 
     &__kicker {
