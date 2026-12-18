@@ -131,7 +131,7 @@
 
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto;
 
     width: calc(100% - 48px);
     max-width: 1000px;
@@ -183,86 +183,7 @@
     }
 
 
-    // ==========================================
-    // FARBSTEUERUNG
-    // ==========================================
-
-    &__controls {
-        grid-column: 1 / -1;
-        grid-row: 1;
-
-        display: flex;
-        align-items: center;
-        justify-self: end;
-
-        gap: 0.8rem;
-        margin-bottom: 1.2rem;
-
-        position: relative;
-        z-index: 5;
-    }
-
-    &__palette {
-        display: flex;
-        gap: 0.4rem;
-    }
-
-    &__swatch {
-        width: 1.5rem;
-        height: 1.5rem;
-
-        padding: 0;
-        border: 2px solid var(--ink);
-
-        cursor: pointer;
-
-        box-shadow: 2px 2px 0 var(--ink);
-
-        transition:
-            transform 0.08s steps(2),
-            box-shadow 0.08s steps(2);
-
-        &--yellow { background: #f2e500; }
-        &--cobalt { background: #1746d1; }
-        &--signal { background: #e52b38; }
-        &--acid { background: #b7f000; }
-        &--orange { background: #f47721; }
-        &--mono { background: #252525; }
-
-        &[aria-pressed="true"] {
-            transform: translate(-2px, -2px);
-            box-shadow: 4px 4px 0 var(--red);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--ink);
-            outline-offset: 4px;
-        }
-    }
-
-    &__random {
-        padding: 0.45rem 0.7rem;
-
-        border: 2px solid var(--ink);
-
-        background: var(--ink);
-        color: var(--paper);
-
-        font-family: var(--font-body);
-        font-size: 0.65rem;
-        font-weight: 700;
-        text-transform: uppercase;
-
-        cursor: pointer;
-
-            box-shadow: 4px 4px 0 var(--red);
-
-        &:hover,
-        &:focus-visible {
-            transform: translate(3px, 3px);
-            box-shadow: 0 0 0 var(--red);
-        }
-    }
+    // Die Farbauswahl liegt ausserhalb des Banners.
 
     // ==========================================
     // GROSSE HEADLINE
@@ -556,6 +477,87 @@
 
 
 // ==========================================
+// FARBSTEUERUNG AUSSERHALB DES BANNERS
+// ==========================================
+
+.brody__controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+
+    width: calc(100% - 48px);
+    max-width: 1000px;
+
+    margin: -2rem auto 3rem auto;
+
+    position: relative;
+    z-index: 5;
+}
+
+.brody__palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.brody__swatch {
+    width: 1.5rem;
+    height: 1.5rem;
+
+    padding: 0;
+    border: 2px solid var(--ink, #171717);
+
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--ink, #171717);
+
+    transition:
+        transform 0.08s steps(2),
+        box-shadow 0.08s steps(2);
+
+    &--yellow { background: #f2e500; }
+    &--cobalt { background: #1746d1; }
+    &--signal { background: #e52b38; }
+    &--acid { background: #b7f000; }
+    &--orange { background: #f47721; }
+    &--mono { background: #252525; }
+
+    &[aria-pressed="true"] {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0 #1746d1;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #171717;
+        outline-offset: 4px;
+    }
+}
+
+.brody__random {
+    padding: 0.45rem 0.7rem;
+    border: 2px solid #171717;
+
+    background: #171717;
+    color: #f2e500;
+
+    font-family: var(--font-body, sans-serif);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    box-shadow: 4px 4px 0 #1746d1;
+
+    &:hover,
+    &:focus-visible {
+        transform: translate(3px, 3px);
+        box-shadow: 0 0 0 #1746d1;
+    }
+}
+
+
+// ==========================================
 // LAUFBAND-ANIMATION
 // ==========================================
 
@@ -577,46 +579,11 @@
 
         // Grundlayout
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto auto auto;
+        grid-template-rows: auto auto auto;
 
         width: calc(100% - 24px);
         margin: 2rem auto;
         padding: 1.2rem 1rem 0 2.4rem;
-
-        // --------------------------------------
-        // FARBAUSWAHL
-        // --------------------------------------
-
-        &__controls {
-            grid-column: 1;
-            grid-row: 1;
-
-            display: flex;
-            align-items: center;
-            justify-self: end;
-            justify-content: flex-end;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-
-            max-width: 100%;
-            margin-bottom: 1.2rem;
-        }
-
-        &__palette {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-        }
-
-        &__swatch {
-            width: 1.4rem;
-            height: 1.4rem;
-        }
-
-        &__random {
-            font-size: 0.6rem;
-            padding: 0.4rem 0.55rem;
-        }
 
         // --------------------------------------
         // SEITLICHE BESCHRIFTUNG
@@ -633,7 +600,7 @@
 
         &__title {
             grid-column: 1;
-            grid-row: 2;
+            grid-row: 1;
 
             min-width: 0;
 
@@ -648,7 +615,7 @@
 
         &__block {
             grid-column: 1;
-            grid-row: 3;
+            grid-row: 2;
 
             align-self: auto;
             min-width: 0;
@@ -663,7 +630,7 @@
 
         &__ticker {
             grid-column: 1;
-            grid-row: 4;
+            grid-row: 3;
 
             margin-left: -2.4rem;
             margin-right: -1rem;
@@ -684,6 +651,29 @@
     }
 }
 
+@media (max-width: 760px) {
+
+    .brody__controls {
+        width: calc(100% - 24px);
+        margin: -1.5rem auto 2rem auto;
+        justify-content: flex-end;
+        gap: 0.6rem;
+    }
+
+    .brody__palette {
+        gap: 0.35rem;
+    }
+
+    .brody__swatch {
+        width: 1.4rem;
+        height: 1.4rem;
+    }
+
+    .brody__random {
+        font-size: 0.6rem;
+        padding: 0.4rem 0.55rem;
+    }
+}
 
 
 // ==========================================
