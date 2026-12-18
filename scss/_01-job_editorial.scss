@@ -1,25 +1,40 @@
+
 // ==========================================
-// JOB EDITORIAL – TYPOGRAPHY
+// JOB EDITORIAL
+// Typografie für den Stellenmarkt / Brody
 // ==========================================
 
-// FONT FAMILIES
 
+// ------------------------------------------
+// 1. FONT FAMILIES
+// ------------------------------------------
+
+// Markante Sans Serif
 $job-font-anton: 'Anton', sans-serif;
-$job-font-manrope: 'Manrope', sans-serif;
 $job-font-big-shoulders: 'Big Shoulders Display', sans-serif;
-$job-font-dm-sans: 'DM Sans', sans-serif;
-$job-font-bilbo: 'Bilbo', cursive;
-$job-font-source-sans: 'Source Sans 3', sans-serif;
-$job-font-abril: 'Abril Fatface', serif;
-$job-font-fira-sans: 'Fira Sans', sans-serif;
 $job-font-barlow: 'Barlow Condensed', sans-serif;
-$job-font-lora: 'Lora', serif;
 $job-font-syne: 'Syne', sans-serif;
+
+// Neutrale Sans Serif
+$job-font-manrope: 'Manrope', sans-serif;
+$job-font-dm-sans: 'DM Sans', sans-serif;
+$job-font-source-sans: 'Source Sans 3', sans-serif;
+$job-font-fira-sans: 'Fira Sans', sans-serif;
 $job-font-space-grotesk: 'Space Grotesk', sans-serif;
 
+// Serif
+$job-font-abril: 'Abril Fatface', serif;
+$job-font-lora: 'Lora', serif;
 
-// FONT WEIGHTS
+// Handschrift
+$job-font-bilbo: 'Bilbo', cursive;
 
+
+// ------------------------------------------
+// 2. FONT WEIGHTS
+// ------------------------------------------
+
+$job-weight-light: 300;
 $job-weight-regular: 400;
 $job-weight-medium: 500;
 $job-weight-semibold: 600;
@@ -28,69 +43,99 @@ $job-weight-extrabold: 800;
 $job-weight-black: 900;
 
 
-// FONT SIZES
+// ------------------------------------------
+// 3. FONT SIZES
+// ------------------------------------------
 
-$job-size-small: clamp(0.8rem, 0.75rem + 0.25vw, 0.95rem);
-$job-size-base: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem);
-$job-size-large: clamp(1.2rem, 1rem + 0.8vw, 1.8rem);
-$job-size-heading: clamp(3rem, 2rem + 5vw, 7rem);
+$job-size-xs: 0.7rem;
+$job-size-sm: 0.8rem;
+$job-size-base: 1rem;
+$job-size-lg: 1.25rem;
+$job-size-xl: 1.5rem;
+$job-size-2xl: 2rem;
+
+$job-size-heading: clamp(3.5rem, 11vw, 9rem);
+$job-size-heading-mobile: clamp(2.6rem, 14vw, 4.8rem);
 
 
-// LINE HEIGHTS
+// ------------------------------------------
+// 4. LINE HEIGHTS
+// ------------------------------------------
 
-$job-line-tight: 0.9;
-$job-line-heading: 1.05;
-$job-line-normal: 1.5;
-$job-line-relaxed: 1.7;
+$job-line-tight: 0.8;
+$job-line-heading: 1;
+$job-line-normal: 1.4;
+$job-line-relaxed: 1.6;
 
 
-// LETTER SPACING
+// ------------------------------------------
+// 5. LETTER SPACING
+// ------------------------------------------
 
 $job-tracking-tight: -0.04em;
+$job-tracking-compact: -0.02em;
 $job-tracking-normal: 0;
 $job-tracking-wide: 0.06em;
-$job-tracking-uppercase: 0.12em;
+$job-tracking-spaced: 0.12em;
 
 
-// ==========================================
-// FONT COMBINATIONS – BRODY
-// ==========================================
+// ------------------------------------------
+// 6. FONT COMBINATIONS
+// ------------------------------------------
 
 $job-font-sets: (
+
+    // f1 – Plakativ und direkt
     f1: (
         head: $job-font-anton,
         body: $job-font-manrope,
         weight: 400,
-        scale: 1
+        scale: 1,
+        tracking: -0.01em
     ),
+
+    // f2 – Editorial und urban
     f2: (
         head: $job-font-big-shoulders,
         body: $job-font-dm-sans,
         weight: 900,
-        scale: 1.05
+        scale: 1.05,
+        tracking: -0.02em
     ),
+
+    // f3 – Handschriftlich und persönlich
     f3: (
         head: $job-font-bilbo,
         body: $job-font-source-sans,
         weight: 400,
-        scale: 1.25
+        scale: 1.25,
+        tracking: 0
     ),
+
+    // f4 – Typografisch und charakterstark
     f4: (
         head: $job-font-abril,
         body: $job-font-fira-sans,
         weight: 400,
-        scale: 1.05
+        scale: 1.05,
+        tracking: 0
     ),
+
+    // f5 – Magazin und klassisch
     f5: (
         head: $job-font-barlow,
         body: $job-font-lora,
         weight: 800,
-        scale: 1.1
+        scale: 1.1,
+        tracking: -0.02em
     ),
+
+    // f6 – Experimentell und modern
     f6: (
         head: $job-font-syne,
         body: $job-font-space-grotesk,
         weight: 800,
-        scale: 1
+        scale: 1,
+        tracking: -0.03em
     )
 );

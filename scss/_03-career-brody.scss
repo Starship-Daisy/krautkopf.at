@@ -1,31 +1,60 @@
+
+@use 'sass:map';
+@use 'job_editorial' as *;
+
 // ==========================================
 // _03-CAREER-BRODY.SCSS
-// Editorial im Neville-Brody-Stil (kompakt)
-// mit Zufalls-Varianten für Zettel und Schrift
+// Editorial im Neville-Brody-Stil
+// Automatische Schriftvarianten
 // ==========================================
 
 .brody {
+
+    // ------------------------------------------
+    // FARBEN
+    // ------------------------------------------
+
     --red: #ad4f39;
     --ink: #111;
     --paper: #eee8dc;
     --line: #327fa8;
 
+    // ------------------------------------------
+    // STANDARD-SCHRIFT
+    // Entspricht f1 aus job_editorial.scss
+    // ------------------------------------------
 
-    background-color: var(--paper);
-
-    background-image:
-        linear-gradient(rgba(173, 79, 57, 0.12) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(173, 79, 57, 0.12) 1px, transparent 1px);
-
-    background-size: 20px 20px;
-    background-position: 0 0;
-
-    // Standard-Schriftpaar (Variante 1)
-    --font-head: 'Anton', sans-serif;
-    --font-body: 'Space Mono', monospace;
+    --font-head: #{$job-font-anton};
+    --font-body: #{$job-font-manrope};
     --head-weight: 400;
     --head-scale: 1;
     --head-tracking: -0.01em;
+
+    // ------------------------------------------
+    // AUTOMATISCHE SCHRIFTVARIANTEN
+    // Die Werte kommen aus job_editorial.scss
+    // ------------------------------------------
+
+    @each $variant, $settings in $job-font-sets {
+        &--#{$variant} {
+            --font-head: #{map.get($settings, head)};
+            --font-body: #{map.get($settings, body)};
+            --head-weight: #{map.get($settings, weight)};
+            --head-scale: #{map.get($settings, scale)};
+            --head-tracking: #{map.get($settings, tracking)};
+        }
+    }
+
+    // Bilbo benötigt etwas mehr Zeilenhöhe
+    &--f3 {
+        .brody__title {
+            line-height: 1;
+        }
+    }
+
+    // ------------------------------------------
+    // GRUNDGESTALTUNG
+    // ------------------------------------------
 
     position: relative;
     overflow: hidden;
@@ -37,84 +66,40 @@
 
     width: calc(100% - 48px);
     max-width: 1000px;
+
     margin: 3rem auto;
-    padding: clamp(1.2rem, 3vw, 2.2rem) clamp(1.2rem, 3vw, 2.2rem) 0 clamp(2.6rem, 5vw, 4rem);
+
+    padding:
+        clamp(1.2rem, 3vw, 2.2rem)
+        clamp(1.2rem, 3vw, 2.2rem)
+        0
+        clamp(2.6rem, 5vw, 4rem);
+
     box-sizing: border-box;
 
-  //background: var(--ink);
-  //color: var(--paper);
+    background-color: var(--paper);
 
-     background-color: var(--paper);
+    background-image:
+        linear-gradient(rgba(173, 79, 57, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(173, 79, 57, 0.12) 1px, transparent 1px);
+
+    background-size: 20px 20px;
+    background-position: 0 0;
+
     color: var(--ink);
 
-    // ------------------------------------------
-    // Zufalls-Schriftpaare
-    // Variante 1 (Anton + Space Mono) braucht keine Klasse
-    // ------------------------------------------
-    &--f2 {
-        --font-head: 'Anton', sans-serif;
-        --font-body: 'Courier Prime', monospace;
-        --head-scale: 1.15;
-    }
 
-&--f5 {
-    --font-head: 'Barlow Condensed', sans-serif;
-    --font-body: 'Lora', serif;
-    --head-weight: 800;
-    --head-scale: 1.1;
-}
+    // ==========================================
+    // VERTIKALE KENNZEILE LINKS
+    // ==========================================
 
-// 6 – Experimentell
-&--f6 {
-    --font-head: 'Syne', sans-serif;
-    --font-body: 'Space Grotesk', sans-serif;
-    --head-weight: 800;
-    --head-scale: 1;
-}
-
-// 3 – Handschriftlich
-&--f3 {
-    --font-head: 'Bilbo', cursive;
-    --font-body: 'Source Sans 3', sans-serif;
-    --head-weight: 400;
-    --head-scale: 1.25;
-}
-
-    &--f3 {
-        --font-head: 'Big Shoulders Display', sans-serif;
-        --font-body: 'Space Mono', monospace;
-        --head-weight: 900;
-        --head-scale: 1.05;
-    }
-
-    &--f4 {
-        --font-head: 'Archivo Black', sans-serif;
-        --font-body: 'IBM Plex Mono', monospace;
-        --head-scale: 0.8;
-        --head-tracking: -0.03em;
-    }
-
-    &--f5 {
-        --font-head: 'Syne', sans-serif;
-        --font-body: 'Space Mono', monospace;
-        --head-weight: 800;
-        --head-scale: 0.85;
-        --head-tracking: -0.03em;
-    }
-
-    &--f6 {
-        --font-head: 'Oswald', sans-serif;
-        --font-body: 'Courier Prime', monospace;
-        --head-weight: 700;
-        --head-scale: 0.95;
-    }
-
-    // Vertikale Kennzeile links
     &__side {
         position: absolute;
+
         top: 1.2rem;
         bottom: 3.5rem;
         left: 0.9rem;
+
         margin: 0;
 
         writing-mode: vertical-rl;
@@ -124,53 +109,77 @@
         font-size: 0.6rem;
         font-weight: 700;
         letter-spacing: 0.2em;
+
         color: var(--red);
     }
 
-    // Große Headline, bewusst angeschnitten
+
+    // ==========================================
+    // GROSSE HEADLINE
+    // ==========================================
+
     &__title {
         grid-column: 1 / -1;
         grid-row: 1;
 
         display: flex;
         flex-direction: column;
+
         margin: 0;
 
         font-family: var(--font-head);
         font-weight: var(--head-weight);
-        font-size: calc(clamp(3.5rem, 11vw, 9rem) * var(--head-scale));
+
+        font-size: calc(
+            clamp(3.5rem, 11vw, 9rem) * var(--head-scale)
+        );
+
         line-height: 0.8;
         letter-spacing: var(--head-tracking);
-        text-transform: uppercase;
-         color: var(--ink);
-     // -webkit-text-stroke: 1px var(--line);
+
+        // Keine erzwungene Grossschreibung.
+        // Die Schreibweise aus dem HTML bleibt erhalten.
+
+        color: var(--ink);
     }
+
+
+    // ==========================================
+    // EINZELNE HEADLINE-ZEILEN
+    // ==========================================
 
     &__line {
         display: block;
         width: fit-content;
 
+        // Zweite Zeile: roter Balken
         &--invert {
             margin-left: -0.05em;
             padding: 0.04em 0.12em 0;
+
             background: var(--red);
             color: var(--paper);
+
             transform: rotate(-1.5deg);
         }
 
+        // Dritte Zeile: seitlich versetzt
         &--shift {
             margin-top: 0.06em;
             transform: translateX(12%);
         }
 
-        // TRICKS. liegt über NEUE
+        // Optionale Outline-Zeile
         &--outline {
             position: relative;
             z-index: 3;
+
             margin-top: -0.32em;
 
             color: var(--ink);
+
             -webkit-text-stroke: 2px var(--paper);
+
             transform: translateX(22%) rotate(-2deg);
 
             &:hover {
@@ -180,40 +189,60 @@
         }
     }
 
-    // Heller Zettel (Variante A = Standard, oben rechts)
+
+    // ==========================================
+    // ZETTEL / INFOBLOCK
+    // STANDARDVARIANTE A
+    // ==========================================
+
     &__block {
         grid-column: 8 / -1;
         grid-row: 1;
+
         align-self: start;
         z-index: 2;
 
         margin: 1rem -1rem 0 0;
+
         padding: clamp(1rem, 2vw, 1.4rem);
 
         background: var(--paper);
         color: var(--ink);
+
         border: 3px solid var(--red);
+
         transform: rotate(1deg);
     }
 
-    // ------------------------------------------
-    // Zufalls-Varianten des Zettels (nur Desktop)
-    // Variante A braucht keine Klasse
-    // ------------------------------------------
+
+    // ==========================================
+    // ZETTEL-VARIANTEN
+    // NUR DESKTOP
+    // ==========================================
+
     @media (min-width: 761px) {
 
-        // B: mittig rechts, andersherum gekippt
+        // Variante B:
+        // Mittig rechts, entgegengesetzt gekippt
+
         &__block--b {
             align-self: center;
+
             margin: 0 -1rem 0 0;
+
             transform: rotate(-2deg);
         }
 
-        // C: invertiert, rote Fläche
+
+        // Variante C:
+        // Rote Fläche mit hellem Rahmen
+
         &__block--c {
             background: var(--red);
             color: var(--paper);
+
             border-color: var(--paper);
+
             transform: rotate(2.5deg);
 
             .brody__kicker {
@@ -230,39 +259,67 @@
             }
         }
 
-        // D: breiter, gerade, mit hartem Schlagschatten
+
+        // Variante D:
+        // Breiter, gerade und mit Schlagschatten
+
         &__block--d {
             grid-column: 7 / -1;
+
             margin: 1rem 0.5rem 0 0;
+
             transform: none;
+
             border-color: var(--ink);
+
             box-shadow: 8px 8px 0 var(--red);
         }
     }
+
+
+    // ==========================================
+    // ZETTEL-ÜBERSCHRIFT
+    // ==========================================
 
     &__kicker {
         margin: 0 0 0.8rem;
 
         font-family: var(--font-head);
         font-weight: var(--head-weight);
+
         font-size: clamp(1.2rem, 2vw, 1.8rem);
+
         line-height: 1;
         text-transform: uppercase;
+
         color: var(--red);
     }
+
+
+    // ==========================================
+    // ZETTEL-TEXT
+    // ==========================================
 
     &__info {
         margin: 0;
 
         font-family: var(--font-body);
+
         font-size: 0.72rem;
         line-height: 1.6;
     }
 
+
+    // ==========================================
+    // AKTIONS-BUTTONS
+    // ==========================================
+
     &__actions {
         display: flex;
         flex-wrap: wrap;
+
         gap: 0.7rem;
+
         margin-top: 1.2rem;
 
         a {
@@ -271,15 +328,19 @@
             font-family: var(--font-body);
             font-size: 0.75rem;
             font-weight: 700;
+
             text-transform: uppercase;
             text-decoration: none;
 
             background: var(--ink);
             color: var(--paper);
+
             box-shadow: 4px 4px 0 var(--red);
 
-            // harte Bewegung, kein weiches Easing
-            transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+            // Harte Bewegung ohne weiches Easing
+            transition:
+                transform 0.08s steps(2),
+                box-shadow 0.08s steps(2);
 
             &:hover,
             &:focus-visible {
@@ -294,38 +355,64 @@
         }
     }
 
-    // Laufband
+
+    // ==========================================
+    // LAUFBAND
+    // ==========================================
+
     &__ticker {
         grid-column: 1 / -1;
         grid-row: 2;
 
         overflow: hidden;
-        margin: 0 calc(-1 * clamp(1.2rem, 3vw, 2.2rem)) 0 calc(-1 * clamp(2.6rem, 5vw, 4rem));
+
+        margin:
+            0
+            calc(-1 * clamp(1.2rem, 3vw, 2.2rem))
+            0
+            calc(-1 * clamp(2.6rem, 5vw, 4rem));
+
         padding: 0.5rem 0;
 
         background: var(--red);
         color: var(--ink);
     }
 
+
+    // ==========================================
+    // LAUFBAND-INHALT
+    // ==========================================
+
     &__track {
         display: flex;
+
         width: max-content;
+
         animation: brody-ticker 22s linear infinite;
 
         span {
             padding-right: 1rem;
+
             white-space: pre;
 
             font-family: var(--font-body);
             font-size: 0.75rem;
             font-weight: 700;
+
             letter-spacing: 0.15em;
         }
     }
 }
 
+
+// ==========================================
+// LAUFBAND-ANIMATION
+// ==========================================
+
 @keyframes brody-ticker {
-    to { transform: translateX(-50%); }
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 
@@ -334,40 +421,71 @@
 // ==========================================
 
 @media (max-width: 760px) {
+
     .brody {
         grid-template-columns: minmax(0, 1fr);
+
         width: calc(100% - 24px);
+
         margin: 2rem auto;
+
         padding: 1.2rem 1rem 0 2.4rem;
+
+
+        // Vertikale Kennzeile
 
         &__side {
             left: 0.7rem;
             font-size: 0.55rem;
         }
 
+
+        // Headline
+
         &__title {
             min-width: 0;
-            font-size: calc(clamp(2.6rem, 14vw, 4.8rem) * var(--head-scale));
+
+            font-size: calc(
+                clamp(2.6rem, 14vw, 4.8rem) * var(--head-scale)
+            );
         }
+
+
+        // Infoblock
 
         &__block {
             grid-column: 1;
             grid-row: 2;
+
             align-self: auto;
+
             min-width: 0;
+
             margin: 1.5rem 0 2rem 0;
+
             transform: none;
         }
 
+
+        // Laufband
+
         &__ticker {
             grid-row: 3;
+
             margin-left: -2.4rem;
             margin-right: -1rem;
         }
 
-        &__line--shift   { transform: none; }
+
+        // Auf kleinen Bildschirmen keine Verschiebung
+
+        &__line--shift {
+            transform: none;
+        }
+
         &__line--outline {
             transform: none;
+
             -webkit-text-stroke-width: 1.5px;
         }
     }
@@ -379,6 +497,7 @@
 // ==========================================
 
 @media (prefers-reduced-motion: reduce) {
+
     .brody__track {
         animation: none;
     }
