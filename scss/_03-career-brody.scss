@@ -57,8 +57,31 @@
         --head-scale: 1.15;
     }
 
+&--f5 {
+    --font-head: 'Barlow Condensed', sans-serif;
+    --font-body: 'Lora', serif;
+    --head-weight: 800;
+    --head-scale: 1.1;
+}
+
+// 6 – Experimentell
+&--f6 {
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --head-weight: 800;
+    --head-scale: 1;
+}
+
+// 3 – Handschriftlich
+&--f3 {
+    --font-head: 'Bilbo', cursive;
+    --font-body: 'Source Sans 3', sans-serif;
+    --head-weight: 400;
+    --head-scale: 1.25;
+}
+
     &--f3 {
-        --font-head: 'Bilbo', sans-serif;
+        --font-head: 'Big Shoulders Display', sans-serif;
         --font-body: 'Space Mono', monospace;
         --head-weight: 900;
         --head-scale: 1.05;
