@@ -16,6 +16,12 @@
             <script defer src="../js/clicksound.js"></script>
 </head>
 
+<div id="jobsuche-container">
+    <p id="brody-status"
+       style="padding:10px;background:#fff3cd;color:#111;font:14px monospace;">
+        Jobsuche wird geladen ...
+    </p>
+</div>
 
 <script>
 fetch('01_html/jobsuche.html')
@@ -27,22 +33,33 @@ fetch('01_html/jobsuche.html')
     })
     .then(html => {
         const container = document.getElementById('jobsuche-container');
+        const status = document.getElementById('brody-status');
+
         container.innerHTML = html;
+        container.appendChild(status);
+
+        status.textContent = 'HTML geladen. Starte Brody.js ...';
 
         const script = document.createElement('script');
-        script.src = 'js/brody.js?v=2';
+        script.src = 'js/brody.js?v=3';
+
         script.onload = () => {
-            console.log('Brody.js wurde geladen.');
+            const root = container.querySelector('.brody');
+
+            status.textContent = root
+                ? 'Brody.js geladen. Klassen: ' + root.className
+                : 'FEHLER: Kein Element mit Klasse .brody gefunden!';
         };
+
         script.onerror = () => {
-            alert('FEHLER: brody.js konnte nicht geladen werden!');
+            status.textContent = 'FEHLER: brody.js konnte nicht geladen werden!';
         };
 
         document.body.appendChild(script);
     })
     .catch(error => {
-        console.error(error);
-        alert('Fehler beim Laden der Jobsuche!');
+        document.getElementById('brody-status').textContent =
+            'Fehler: ' + error.message;
     });
 </script>
 
