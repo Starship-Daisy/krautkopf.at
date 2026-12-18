@@ -10,7 +10,6 @@
     --paper: #eee8dc;
 
     background-color: var(--paper);
-    color: var(--ink);
 
     background-image:
         linear-gradient(rgba(173, 79, 57, 0.12) 1px, transparent 1px),
@@ -40,8 +39,11 @@
     padding: clamp(1.2rem, 3vw, 2.2rem) clamp(1.2rem, 3vw, 2.2rem) 0 clamp(2.6rem, 5vw, 4rem);
     box-sizing: border-box;
 
-    background: var(--ink);
-    color: var(--paper);
+  //background: var(--ink);
+  //color: var(--paper);
+
+     background-color: var(--paper);
+    color: var(--ink);
 
     // ------------------------------------------
     // Zufalls-Schriftpaare
