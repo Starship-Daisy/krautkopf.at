@@ -15,6 +15,21 @@
             <script defer src="../js/blog-search.js"></script>
             <script defer src="../js/clicksound.js"></script>
 </head>
+
+<script>
+fetch('01_html/jobsuche.html')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Jobsuche konnte nicht geladen werden.');
+        }
+        return response.text();
+    })
+    .then(html => {
+        document.getElementById('jobsuche-container').innerHTML = html;
+    })
+    .catch(error => console.error(error));
+</script>
+
 <body>
 
 <header class="main-header">
@@ -55,7 +70,7 @@
         </div>
     </section>
 
-
+<!---
 <section class="brody" aria-labelledby="brody-title">
 
     <p class="brody__side" aria-hidden="true">
@@ -89,9 +104,9 @@
         </div>
     </div>
 
-</section>
+</section> --->
 
-
+<div id="jobsuche-container"></div>
 
     <section class="site-intro">
         <div class="container">
