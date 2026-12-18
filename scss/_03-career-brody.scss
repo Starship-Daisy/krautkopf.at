@@ -10,14 +10,83 @@
 
 .brody {
 
-    // ------------------------------------------
-    // FARBEN
-    // ------------------------------------------
+// ------------------------------------------
+// FARBWELTEN
+// ------------------------------------------
 
-    --red: #ad4f39;
-    --ink: #111;
-    --paper: #eee8dc;
-    --line: #327fa8;
+// Standard: Yellow
+
+--paper: #f2e500;
+--ink: #171717;
+--red: #1746d1;
+--line: #171717;
+--grid-color: rgba(23, 23, 23, 0.16);
+
+
+// 01 – YELLOW
+
+&--theme-yellow {
+    --paper: #f2e500;
+    --ink: #171717;
+    --red: #1746d1;
+    --line: #171717;
+    --grid-color: rgba(23, 23, 23, 0.16);
+}
+
+
+// 02 – COBALT
+
+&--theme-cobalt {
+    --paper: #1746d1;
+    --ink: #ffffff;
+    --red: #ff6534;
+    --line: #ffffff;
+    --grid-color: rgba(255, 255, 255, 0.18);
+}
+
+
+// 03 – SIGNAL
+
+&--theme-signal {
+    --paper: #e52b38;
+    --ink: #ffffff;
+    --red: #ffe66d;
+    --line: #ffffff;
+    --grid-color: rgba(255, 255, 255, 0.18);
+}
+
+
+// 04 – ACID
+
+&--theme-acid {
+    --paper: #b7f000;
+    --ink: #171717;
+    --red: #e52b38;
+    --line: #171717;
+    --grid-color: rgba(23, 23, 23, 0.16);
+}
+
+
+// 05 – ORANGE
+
+&--theme-orange {
+    --paper: #f47721;
+    --ink: #202020;
+    --red: #f2e500;
+    --line: #202020;
+    --grid-color: rgba(32, 32, 32, 0.16);
+}
+
+
+// 06 – MONO
+
+&--theme-mono {
+    --paper: #252525;
+    --ink: #f5ebdd;
+    --red: #f2e500;
+    --line: #f5ebdd;
+    --grid-color: rgba(245, 235, 221, 0.16);
+}
 
     // ------------------------------------------
     // STANDARD-SCHRIFT
@@ -62,7 +131,7 @@
 
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-rows: auto auto auto;
 
     width: calc(100% - 48px);
     max-width: 1000px;
@@ -80,8 +149,8 @@
     background-color: var(--paper);
 
     background-image:
-        linear-gradient(rgba(173, 79, 57, 0.12) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(173, 79, 57, 0.12) 1px, transparent 1px);
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
 
     background-size: 20px 20px;
     background-position: 0 0;
@@ -113,6 +182,87 @@
         color: var(--red);
     }
 
+
+    // ==========================================
+    // FARBSTEUERUNG
+    // ==========================================
+
+    &__controls {
+        grid-column: 1 / -1;
+        grid-row: 1;
+
+        display: flex;
+        align-items: center;
+        justify-self: end;
+
+        gap: 0.8rem;
+        margin-bottom: 1.2rem;
+
+        position: relative;
+        z-index: 5;
+    }
+
+    &__palette {
+        display: flex;
+        gap: 0.4rem;
+    }
+
+    &__swatch {
+        width: 1.5rem;
+        height: 1.5rem;
+
+        padding: 0;
+        border: 2px solid var(--ink);
+
+        cursor: pointer;
+
+        box-shadow: 2px 2px 0 var(--ink);
+
+        transition:
+            transform 0.08s steps(2),
+            box-shadow 0.08s steps(2);
+
+        &--yellow { background: #f2e500; }
+        &--cobalt { background: #1746d1; }
+        &--signal { background: #e52b38; }
+        &--acid { background: #b7f000; }
+        &--orange { background: #f47721; }
+        &--mono { background: #252525; }
+
+        &[aria-pressed="true"] {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 var(--red);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--ink);
+            outline-offset: 4px;
+        }
+    }
+
+    &__random {
+        padding: 0.45rem 0.7rem;
+
+        border: 2px solid var(--ink);
+
+        background: var(--ink);
+        color: var(--paper);
+
+        font-family: var(--font-body);
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+
+        cursor: pointer;
+
+            box-shadow: 4px 4px 0 var(--red);
+
+        &:hover,
+        &:focus-visible {
+            transform: translate(3px, 3px);
+            box-shadow: 0 0 0 var(--red);
+        }
+    }
 
     // ==========================================
     // GROSSE HEADLINE
@@ -420,29 +570,71 @@
 // RESPONSIVE
 // ==========================================
 
+
 @media (max-width: 760px) {
 
     .brody {
+
+        // Grundlayout
         grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto auto;
 
         width: calc(100% - 24px);
-
         margin: 2rem auto;
-
         padding: 1.2rem 1rem 0 2.4rem;
 
+        // --------------------------------------
+        // FARBAUSWAHL
+        // --------------------------------------
 
-        // Vertikale Kennzeile
+        &__controls {
+            grid-column: 1;
+            grid-row: 1;
+
+            display: flex;
+            align-items: center;
+            justify-self: end;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+
+            max-width: 100%;
+            margin-bottom: 1.2rem;
+        }
+
+        &__palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        &__swatch {
+            width: 1.4rem;
+            height: 1.4rem;
+        }
+
+        &__random {
+            font-size: 0.6rem;
+            padding: 0.4rem 0.55rem;
+        }
+
+        // --------------------------------------
+        // SEITLICHE BESCHRIFTUNG
+        // --------------------------------------
 
         &__side {
             left: 0.7rem;
             font-size: 0.55rem;
         }
 
-
-        // Headline
+        // --------------------------------------
+        // ÜBERSCHRIFT
+        // --------------------------------------
 
         &__title {
+            grid-column: 1;
+            grid-row: 2;
+
             min-width: 0;
 
             font-size: calc(
@@ -450,34 +642,36 @@
             );
         }
 
-
-        // Infoblock
+        // --------------------------------------
+        // TEXTBLOCK
+        // --------------------------------------
 
         &__block {
             grid-column: 1;
-            grid-row: 2;
+            grid-row: 3;
 
             align-self: auto;
-
             min-width: 0;
 
             margin: 1.5rem 0 2rem 0;
-
             transform: none;
         }
 
-
-        // Laufband
+        // --------------------------------------
+        // LAUFBAND
+        // --------------------------------------
 
         &__ticker {
-            grid-row: 3;
+            grid-column: 1;
+            grid-row: 4;
 
             margin-left: -2.4rem;
             margin-right: -1rem;
         }
 
-
-        // Auf kleinen Bildschirmen keine Verschiebung
+        // --------------------------------------
+        // SCHRIFT-EFFEKTE
+        // --------------------------------------
 
         &__line--shift {
             transform: none;
@@ -485,11 +679,11 @@
 
         &__line--outline {
             transform: none;
-
             -webkit-text-stroke-width: 1.5px;
         }
     }
 }
+
 
 
 // ==========================================
