@@ -26,14 +26,24 @@ fetch('01_html/jobsuche.html')
         return response.text();
     })
     .then(html => {
-        document.getElementById('jobsuche-container').innerHTML = html;
+        const container = document.getElementById('jobsuche-container');
+        container.innerHTML = html;
 
-        // Erst nach dem Einfügen des HTML das Design-Script laden
         const script = document.createElement('script');
-        script.src = 'js/brody.js';
+        script.src = 'js/brody.js?v=2';
+        script.onload = () => {
+            console.log('Brody.js wurde geladen.');
+        };
+        script.onerror = () => {
+            alert('FEHLER: brody.js konnte nicht geladen werden!');
+        };
+
         document.body.appendChild(script);
     })
-    .catch(error => console.error(error));
+    .catch(error => {
+        console.error(error);
+        alert('Fehler beim Laden der Jobsuche!');
+    });
 </script>
 
 
