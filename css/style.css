@@ -1,5 +1,17 @@
 @charset "UTF-8";
 @import url("https://fonts.bunny.net/css?family=inter:200,400,700|lora:400,700|comforter-brush:400|praise:400|Alice:400|open-sans:300,400,500,600,700,800|Shalimar:400|courier-prime:400,700|anton:400|space-mono:400,700|big-shoulders-display:100,900|archivo-black:400|syne:800|ibm-plex-mono:400,700|playfair-display:900,900i|roboto-slab:900|fraunces:900,900i|bodoni-moda:900|bungee:400|pirata-one:400|dm-serif-display:400,400i");
+@import url("https://fonts.bunny.net/css?family=anton:400");
+@import url("https://fonts.bunny.net/css?family=manrope:400,500,600,700,800");
+@import url("https://fonts.bunny.net/css?family=big-shoulders-display:400,600,700,800,900");
+@import url("https://fonts.bunny.net/css?family=dm-sans:400,500,600,700");
+@import url("https://fonts.bunny.net/css?family=bilbo:400");
+@import url("https://fonts.bunny.net/css?family=source-sans-3:400,600,700");
+@import url("https://fonts.bunny.net/css?family=abril-fatface:400");
+@import url("https://fonts.bunny.net/css?family=fira-sans:400,500,600,700");
+@import url("https://fonts.bunny.net/css?family=barlow-condensed:400,600,700,800");
+@import url("https://fonts.bunny.net/css?family=lora:400,500,600,700");
+@import url("https://fonts.bunny.net/css?family=syne:400,500,600,700,800");
+@import url("https://fonts.bunny.net/css?family=space-grotesk:400,500,600,700");
 body {
   font-family: "Inter", sans-serif;
   font-size: 1rem;
@@ -2454,8 +2466,26 @@ header.legal-header .back-to-home a:hover {
   --font-body: 'Courier Prime', monospace;
   --head-scale: 1.15;
 }
+.brody--f5 {
+  --font-head: 'Barlow Condensed', sans-serif;
+  --font-body: 'Lora', serif;
+  --head-weight: 800;
+  --head-scale: 1.1;
+}
+.brody--f6 {
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --head-weight: 800;
+  --head-scale: 1;
+}
 .brody--f3 {
-  --font-head: 'Bilbo', sans-serif;
+  --font-head: 'Bilbo', cursive;
+  --font-body: 'Source Sans 3', sans-serif;
+  --head-weight: 400;
+  --head-scale: 1.25;
+}
+.brody--f3 {
+  --font-head: 'Big Shoulders Display', sans-serif;
   --font-body: 'Space Mono', monospace;
   --head-weight: 900;
   --head-scale: 1.05;
