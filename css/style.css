@@ -2504,7 +2504,8 @@ header.legal-header .back-to-home a:hover {
   line-height: 0.8;
   letter-spacing: var(--head-tracking);
   text-transform: uppercase;
-  color: var(--paper);
+  color: var(--ink);
+  -webkit-text-stroke: 2px var(--paper);
 }
 .brody__line {
   display: block;
