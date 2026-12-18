@@ -16,6 +16,7 @@
             <script defer src="../js/clicksound.js"></script>
 </head>
 
+
 <script>
 fetch('01_html/jobsuche.html')
     .then(response => {
@@ -26,9 +27,15 @@ fetch('01_html/jobsuche.html')
     })
     .then(html => {
         document.getElementById('jobsuche-container').innerHTML = html;
+
+        // Erst nach dem Einfügen des HTML das Design-Script laden
+        const script = document.createElement('script');
+        script.src = 'js/brody.js';
+        document.body.appendChild(script);
     })
     .catch(error => console.error(error));
 </script>
+
 
 <body>
 
