@@ -9,6 +9,15 @@
     --ink: #111;
     --paper: #eee8dc;
 
+    background-color: var(--paper);
+
+    background-image:
+        linear-gradient(rgba(173, 79, 57, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(173, 79, 57, 0.12) 1px, transparent 1px);
+
+    background-size: 20px 20px;
+    background-position: 0 0;
+
     // Standard-Schriftpaar (Variante 1)
     --font-head: 'Anton', sans-serif;
     --font-body: 'Space Mono', monospace;
