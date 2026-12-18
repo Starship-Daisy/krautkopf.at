@@ -2449,7 +2449,7 @@ header.legal-header .back-to-home a:hover {
   color: var(--ink);
 }
 .brody--f2 {
-  --font-head: 'Bebas Neue', sans-serif;
+  --font-head: 'Anton', sans-serif;
   --font-body: 'Courier Prime', monospace;
   --head-scale: 1.15;
 }
