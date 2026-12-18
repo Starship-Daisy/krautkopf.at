@@ -1,17 +1,5 @@
 @charset "UTF-8";
-@import url("https://fonts.bunny.net/css?family=inter:200,400,700|lora:400,700|comforter-brush:400|praise:400|Alice:400|open-sans:300,400,500,600,700,800|Shalimar:400|courier-prime:400,700|anton:400|space-mono:400,700|big-shoulders-display:100,900|archivo-black:400|syne:800|ibm-plex-mono:400,700|playfair-display:900,900i|roboto-slab:900|fraunces:900,900i|bodoni-moda:900|bungee:400|pirata-one:400|dm-serif-display:400,400i");
-@import url("https://fonts.bunny.net/css?family=anton:400");
-@import url("https://fonts.bunny.net/css?family=manrope:400,500,600,700,800");
-@import url("https://fonts.bunny.net/css?family=big-shoulders-display:400,600,700,800,900");
-@import url("https://fonts.bunny.net/css?family=dm-sans:400,500,600,700");
-@import url("https://fonts.bunny.net/css?family=bilbo:400");
-@import url("https://fonts.bunny.net/css?family=source-sans-3:400,600,700");
-@import url("https://fonts.bunny.net/css?family=abril-fatface:400");
-@import url("https://fonts.bunny.net/css?family=fira-sans:400,500,600,700");
-@import url("https://fonts.bunny.net/css?family=barlow-condensed:400,600,700,800");
-@import url("https://fonts.bunny.net/css?family=lora:400,500,600,700");
-@import url("https://fonts.bunny.net/css?family=syne:400,500,600,700,800");
-@import url("https://fonts.bunny.net/css?family=space-grotesk:400,500,600,700");
+@import url("https://fonts.bunny.net/css?family=anton:400|manrope:400,500,600,700,800|big-shoulders-display:400,600,700,800,900|dm-sans:400,500,600,700|bilbo:400|source-sans-3:400,600,700|abril-fatface:400|fira-sans:400,500,600,700|barlow-condensed:400,600,700,800|lora:400,500,600,700|syne:400,500,600,700,800|space-grotesk:400,500,600,700");
 body {
   font-family: "Inter", sans-serif;
   font-size: 1rem;
@@ -2438,15 +2426,58 @@ header.legal-header .back-to-home a:hover {
   --ink: #111;
   --paper: #eee8dc;
   --line: #327fa8;
-  background-color: var(--paper);
-  background-image: linear-gradient(rgba(173, 79, 57, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(173, 79, 57, 0.12) 1px, transparent 1px);
-  background-size: 20px 20px;
-  background-position: 0 0;
-  --font-head: 'Anton', sans-serif;
-  --font-body: 'Space Mono', monospace;
+  --font-head: Anton, sans-serif;
+  --font-body: Manrope, sans-serif;
   --head-weight: 400;
   --head-scale: 1;
   --head-tracking: -0.01em;
+}
+.brody--f1 {
+  --font-head: Anton, sans-serif;
+  --font-body: Manrope, sans-serif;
+  --head-weight: 400;
+  --head-scale: 1;
+  --head-tracking: -0.01em;
+}
+.brody--f2 {
+  --font-head: Big Shoulders Display, sans-serif;
+  --font-body: DM Sans, sans-serif;
+  --head-weight: 900;
+  --head-scale: 1.05;
+  --head-tracking: -0.02em;
+}
+.brody--f3 {
+  --font-head: Bilbo, cursive;
+  --font-body: Source Sans 3, sans-serif;
+  --head-weight: 400;
+  --head-scale: 1.25;
+  --head-tracking: 0;
+}
+.brody--f4 {
+  --font-head: Abril Fatface, serif;
+  --font-body: Fira Sans, sans-serif;
+  --head-weight: 400;
+  --head-scale: 1.05;
+  --head-tracking: 0;
+}
+.brody--f5 {
+  --font-head: Barlow Condensed, sans-serif;
+  --font-body: Lora, serif;
+  --head-weight: 800;
+  --head-scale: 1.1;
+  --head-tracking: -0.02em;
+}
+.brody--f6 {
+  --font-head: Syne, sans-serif;
+  --font-body: Space Grotesk, sans-serif;
+  --head-weight: 800;
+  --head-scale: 1;
+  --head-tracking: -0.03em;
+}
+.brody--f3 .brody__title {
+  line-height: 1;
+}
+.brody {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -2459,55 +2490,10 @@ header.legal-header .back-to-home a:hover {
   padding: clamp(1.2rem, 3vw, 2.2rem) clamp(1.2rem, 3vw, 2.2rem) 0 clamp(2.6rem, 5vw, 4rem);
   box-sizing: border-box;
   background-color: var(--paper);
+  background-image: linear-gradient(rgba(173, 79, 57, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(173, 79, 57, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0;
   color: var(--ink);
-}
-.brody--f2 {
-  --font-head: 'Anton', sans-serif;
-  --font-body: 'Courier Prime', monospace;
-  --head-scale: 1.15;
-}
-.brody--f5 {
-  --font-head: 'Barlow Condensed', sans-serif;
-  --font-body: 'Lora', serif;
-  --head-weight: 800;
-  --head-scale: 1.1;
-}
-.brody--f6 {
-  --font-head: 'Syne', sans-serif;
-  --font-body: 'Space Grotesk', sans-serif;
-  --head-weight: 800;
-  --head-scale: 1;
-}
-.brody--f3 {
-  --font-head: 'Bilbo', cursive;
-  --font-body: 'Source Sans 3', sans-serif;
-  --head-weight: 400;
-  --head-scale: 1.25;
-}
-.brody--f3 {
-  --font-head: 'Big Shoulders Display', sans-serif;
-  --font-body: 'Space Mono', monospace;
-  --head-weight: 900;
-  --head-scale: 1.05;
-}
-.brody--f4 {
-  --font-head: 'Archivo Black', sans-serif;
-  --font-body: 'IBM Plex Mono', monospace;
-  --head-scale: 0.8;
-  --head-tracking: -0.03em;
-}
-.brody--f5 {
-  --font-head: 'Syne', sans-serif;
-  --font-body: 'Space Mono', monospace;
-  --head-weight: 800;
-  --head-scale: 0.85;
-  --head-tracking: -0.03em;
-}
-.brody--f6 {
-  --font-head: 'Oswald', sans-serif;
-  --font-body: 'Courier Prime', monospace;
-  --head-weight: 700;
-  --head-scale: 0.95;
 }
 .brody__side {
   position: absolute;
@@ -2534,7 +2520,6 @@ header.legal-header .back-to-home a:hover {
   font-size: calc(clamp(3.5rem, 11vw, 9rem) * var(--head-scale));
   line-height: 0.8;
   letter-spacing: var(--head-tracking);
-  text-transform: uppercase;
   color: var(--ink);
 }
 .brody__line {
