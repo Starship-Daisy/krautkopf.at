@@ -2426,7 +2426,6 @@ header.legal-header .back-to-home a:hover {
   --ink: #111;
   --paper: #eee8dc;
   background-color: var(--paper);
-  color: var(--ink);
   background-image: linear-gradient(rgba(173, 79, 57, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(173, 79, 57, 0.12) 1px, transparent 1px);
   background-size: 20px 20px;
   background-position: 0 0;
@@ -2446,8 +2445,8 @@ header.legal-header .back-to-home a:hover {
   margin: 3rem auto;
   padding: clamp(1.2rem, 3vw, 2.2rem) clamp(1.2rem, 3vw, 2.2rem) 0 clamp(2.6rem, 5vw, 4rem);
   box-sizing: border-box;
-  background: var(--ink);
-  color: var(--paper);
+  background-color: var(--paper);
+  color: var(--ink);
 }
 .brody--f2 {
   --font-head: 'Bebas Neue', sans-serif;
