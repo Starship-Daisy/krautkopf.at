@@ -1,0 +1,308 @@
+
+// ==========================================
+// 03-XMAS.SCSS
+// KRAUTKOPF / SEASONAL INSERT 2026-2027
+// ==========================================
+
+.xmas {
+    --x-red: #ed5945;
+    --x-green: #9dcf72;
+    --x-blue: #70b9db;
+    --x-gold: #f3cf68;
+    --x-paper: #eee8dc;
+    --x-ink: #171b1b;
+
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: clamp(18px, 3vw, 38px);
+    background: var(--x-ink);
+    color: var(--x-paper);
+    font-family: 'Manrope', sans-serif;
+    box-sizing: border-box;
+
+    &,
+    * {
+        box-sizing: border-box;
+    }
+
+    // --------------------------------------
+    // KOPF- UND FUSSZEILE
+    // --------------------------------------
+
+    &__topline,
+    &__bottomline {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        font-family: monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        color: var(--x-blue);
+    }
+
+    &__topline {
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(238, 232, 220, 0.25);
+    }
+
+    &__bottomline {
+        padding-top: 16px;
+        margin-top: 20px;
+        border-top: 1px solid rgba(238, 232, 220, 0.25);
+        color: var(--x-gold);
+    }
+
+    // --------------------------------------
+    // HAUPTBEREICH
+    // --------------------------------------
+
+    &__main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 5vw, 70px);
+        align-items: center;
+        padding: clamp(28px, 5vw, 65px) 0;
+    }
+
+    // --------------------------------------
+    // ASCII-ILLUSTRATION
+    // --------------------------------------
+
+    &__visual {
+        min-width: 0;
+        padding: clamp(14px, 2vw, 25px);
+        background:
+            linear-gradient(rgba(112, 185, 219, 0.055) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(112, 185, 219, 0.055) 1px, transparent 1px);
+        background-size: 20px 20px;
+        border: 1px solid rgba(112, 185, 219, 0.3);
+    }
+
+    &__visual-label,
+    &__visual-footer {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-family: monospace;
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        color: var(--x-blue);
+    }
+
+    &__visual-label {
+        padding-bottom: 12px;
+        border-bottom: 1px dashed rgba(112, 185, 219, 0.35);
+    }
+
+    &__art {
+        margin: 20px 0;
+        overflow-x: auto;
+        text-align: center;
+        font-family: 'Courier New', monospace;
+        font-size: clamp(8px, 1.15vw, 14px);
+        font-weight: 700;
+        line-height: 1.35;
+        white-space: pre;
+        color: var(--x-paper);
+        text-shadow: 0 0 8px rgba(157, 207, 114, 0.2);
+    }
+
+    &__visual-footer {
+        padding-top: 12px;
+        border-top: 1px dashed rgba(112, 185, 219, 0.35);
+        color: var(--x-gold);
+    }
+
+    // ASCII-FARBEN
+
+    .art-star {
+        color: var(--x-gold);
+    }
+
+    .art-fire {
+        color: var(--x-red);
+    }
+
+    .art-green {
+        color: var(--x-green);
+    }
+
+    .art-red {
+        color: var(--x-red);
+    }
+
+    .art-blue {
+        color: var(--x-blue);
+    }
+
+    .art-gold {
+        color: var(--x-gold);
+    }
+
+    // --------------------------------------
+    // WEIHNACHTSBOTSCHAFT
+    // --------------------------------------
+
+    &__message {
+        min-width: 0;
+    }
+
+    &__eyebrow {
+        margin: 0 0 20px;
+        font-family: monospace;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        line-height: 1.6;
+        color: var(--x-green);
+    }
+
+    h1 {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin: 0;
+        font-family: 'Anton', sans-serif;
+        font-size: clamp(48px, 8vw, 108px);
+        font-weight: 400;
+        line-height: 0.88;
+        letter-spacing: -0.035em;
+    }
+
+    &__headline-accent {
+        color: var(--x-red);
+    }
+
+    &__year {
+        color: var(--x-blue);
+    }
+
+    &__dot {
+        color: var(--x-gold);
+    }
+
+    &__divider {
+        width: 70px;
+        height: 5px;
+        margin: 26px 0;
+        background: var(--x-red);
+    }
+
+    &__copy {
+        max-width: 440px;
+        margin: 0 0 14px;
+        font-size: clamp(13px, 1.2vw, 15px);
+        line-height: 1.8;
+        color: rgba(238, 232, 220, 0.85);
+    }
+
+    &__signature {
+        margin: 25px 0;
+        font-family: monospace;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        line-height: 1.6;
+        color: var(--x-gold);
+    }
+
+    // --------------------------------------
+    // TERMINAL
+    // --------------------------------------
+
+    &__terminal {
+        padding: 14px 16px;
+        border-left: 3px solid var(--x-green);
+        background: rgba(157, 207, 114, 0.07);
+        font-family: monospace;
+        font-size: 11px;
+        line-height: 1.9;
+        color: var(--x-green);
+    }
+
+    .terminal__prompt {
+        color: var(--x-red);
+        font-weight: 700;
+    }
+
+    .terminal__cursor {
+        display: inline-block;
+        color: var(--x-gold);
+        animation: xmas-blink 1s steps(2, start) infinite;
+    }
+
+    // --------------------------------------
+    // ANIMATION
+    // --------------------------------------
+
+    @keyframes xmas-blink {
+        to {
+            visibility: hidden;
+        }
+    }
+
+    // --------------------------------------
+    // TABLET
+    // --------------------------------------
+
+    @media (max-width: 760px) {
+        &__main {
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+
+        &__visual {
+            max-width: 520px;
+            width: 100%;
+            margin-inline: auto;
+        }
+
+        h1 {
+            font-size: clamp(58px, 14vw, 96px);
+        }
+
+        &__message {
+            max-width: 520px;
+            margin-inline: auto;
+        }
+    }
+
+    // --------------------------------------
+    // KLEINE MOBILGERÄTE
+    // --------------------------------------
+
+    @media (max-width: 420px) {
+        padding: 16px;
+
+        &__topline,
+        &__bottomline {
+            font-size: 8px;
+        }
+
+        &__art {
+            font-size: 8px;
+        }
+
+        &__visual {
+            padding: 10px;
+        }
+
+        &__visual-label,
+        &__visual-footer {
+            font-size: 8px;
+        }
+    }
+
+    // --------------------------------------
+    // REDUZIERTE BEWEGUNG
+    // --------------------------------------
+
+    @media (prefers-reduced-motion: reduce) {
+        .terminal__cursor {
+            animation: none;
+        }
+    }
+}
