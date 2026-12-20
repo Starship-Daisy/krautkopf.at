@@ -23,44 +23,66 @@
     </p>
 </div> --->
 
+
 <script>
-fetch('01_html/jobsuche.html')
-    .then(response => {
-        if (!response.ok) {
-            throw new Error('Jobsuche konnte nicht geladen werden.');
-        }
-        return response.text();
-    })
-    .then(html => {
-        const container = document.getElementById('jobsuche-container');
-        const status = document.getElementById('brody-status');
+(() => {
+    const container = document.getElementById('jobsuche-container');
+    const status = document.getElementById('brody-status');
 
-        container.innerHTML = html;
-        container.appendChild(status);
+    // Aktuelles Datum in österreichischer Lokalzeit
+    const now = new Date();
+    const date = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Vienna',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).format(now);
 
-        status.textContent = 'HTML geladen. Starte Brody.js ...';
+    // Zeitraum für das Weihnachts-Insert
+    const isXmas = date >= '2026-12-23' && date <= '2027-01-01';
 
-        const script = document.createElement('script');
-        script.src = 'js/brody.js?v=3';
+    // Passende HTML-Datei auswählen
+    const file = isXmas
+        ? '01_html/xmas.html'
+        : '01_html/jobsuche.html';
 
-        script.onload = () => {
-            const root = container.querySelector('.brody');
+    fetch(file)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(file + ' konnte nicht geladen werden.');
+            }
+            return response.text();
+        })
+        .then(html => {
+            container.innerHTML = html;
 
-            status.textContent = root
-                ? 'Brody.js geladen. Klassen: ' + root.className
-                : 'FEHLER: Kein Element mit Klasse .brody gefunden!';
-        };
+            // Jobsuche benötigt Brody.js
+            if (!isXmas) {
+                const script = document.createElement('script');
+                script.src = 'js/brody.js?v=3';
 
-        script.onerror = () => {
-            status.textContent = 'FEHLER: brody.js konnte nicht geladen werden!';
-        };
+                script.onload = () => {
+                    const root = container.querySelector('.brody');
 
-        document.body.appendChild(script);
-    })
-    .catch(error => {
-        document.getElementById('brody-status').textContent =
-            'Fehler: ' + error.message;
-    });
+                    status.textContent = root
+                        ? 'Brody.js geladen. Klassen: ' + root.className
+                        : 'FEHLER: Kein Element mit Klasse .brody gefunden!';
+                };
+
+                script.onerror = () => {
+                    status.textContent =
+                        'FEHLER: brody.js konnte nicht geladen werden!';
+                };
+
+                document.body.appendChild(script);
+            } else {
+                status.textContent = 'X-MAS / NEW YEAR INSERT geladen.';
+            }
+        })
+        .catch(error => {
+            status.textContent = 'Fehler: ' + error.message;
+        });
+})();
 </script>
 
 
