@@ -2488,22 +2488,22 @@ header.legal-header .back-to-home a:hover {
   --font-line-height: 1.1;
 }
 .brody .brody--f2 {
-  --font-line-height: 1.0;
+  --font-line-height: 0.5;
 }
 .brody .brody--f3 {
   --font-line-height: 0.5;
 }
 .brody .brody--f4 {
-  --font-line-height: 1.1;
+  --font-line-height: 0.5;
 }
 .brody .brody--f5 {
-  --font-line-height: 1.0;
+  --font-line-height: 0.5;
 }
 .brody .brody--f6 {
-  --font-line-height: 1.15;
+  --font-line-height: 0.5;
 }
 .brody .brody .brody__headline {
-  line-height: var(--font-line-height, 1.1);
+  line-height: var(--font-line-height, 0.5);
 }
 .brody {
   position: relative;
