@@ -53,8 +53,10 @@
             }
             return response.text();
         })
-        .then(html => {
-            container.innerHTML = html;
+        
+.then(html => {
+    container.innerHTML = html;
+    container.appendChild(status);
 
             // Jobsuche benötigt Brody.js
             if (!isXmas) {
