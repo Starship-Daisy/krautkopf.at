@@ -639,3 +639,130 @@
         animation: none;
     }
 }
+
+
+
+/* ==========================================
+   NEUE GESTALTUNGSSTEUERUNG
+   ========================================== */
+
+.brody {
+
+    // Kontrastfarbe für die Akzentfläche
+    --red-ink: #ffffff;
+
+    // Überschrift auf Akzentfläche
+    &__line--invert {
+        color: var(--red-ink);
+    }
+
+    // Zettelvariante C
+    &__block--c {
+
+        .brody__kicker {
+            color: var(--red-ink);
+        }
+    }
+
+    // ======================================
+    // NEUER MISCH-BUTTON AUF DEM ZETTEL
+    // ======================================
+
+    &__shuffle {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+
+        margin-top: 1.2rem;
+    }
+
+    &__shuffle-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 2.5rem;
+        height: 2.5rem;
+
+        padding: 0;
+
+        border: 2px solid var(--ink);
+
+        background: var(--ink);
+        color: var(--paper);
+
+        font-family: var(--font-body);
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1;
+
+        cursor: pointer;
+
+        box-shadow: 4px 4px 0 var(--red);
+
+        transition:
+            transform 0.08s steps(2),
+            box-shadow 0.08s steps(2);
+
+        &:hover,
+        &:focus-visible {
+            transform: translate(4px, 4px);
+            box-shadow: 0 0 0 var(--red);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--ink);
+            outline-offset: 4px;
+        }
+    }
+
+    &__shuffle-hint {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    // ======================================
+    // LAUFBAND
+    // ======================================
+
+    &__ticker {
+        color: var(--red-ink);
+    }
+
+    &__track {
+        display: flex;
+        width: max-content;
+
+        animation: brody-ticker 22s linear infinite;
+        will-change: transform;
+
+        span {
+            display: block;
+            flex: 0 0 auto;
+            white-space: pre;
+        }
+    }
+}
+
+
+/* ==========================================
+   MOBIL
+   ========================================== */
+
+@media (max-width: 760px) {
+
+    .brody {
+
+        &__shuffle {
+            margin-top: 1rem;
+        }
+
+        &__shuffle-button {
+            width: 2.3rem;
+            height: 2.3rem;
+        }
+    }
+}

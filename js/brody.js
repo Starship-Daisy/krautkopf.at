@@ -4,79 +4,106 @@
     function initBrody() {
 
         var root = document.querySelector('.brody');
-        var block = document.querySelector('.brody__block');
-
         if (!root) return;
 
+        var block = root.querySelector('.brody__block');
+        var shuffleButton = root.querySelector('[data-brody-shuffle]');
+
+        if (!block || !shuffleButton) return;
 
         // ==========================================
         // ZUFALLSAUSWAHL
         // ==========================================
 
-        function pickDifferent(list, storageKey) {
+        function pickDifferent(list, current) {
 
-            var last = null;
-
-            try {
-                last = localStorage.getItem(storageKey);
-            } catch (e) {}
-
-            var pool = list.filter(function (v) {
-                return v !== last;
+            var pool = list.filter(function (value) {
+                return value !== current;
             });
 
             if (pool.length === 0) pool = list;
 
-            var pick = pool[Math.floor(Math.random() * pool.length)];
-
-            try {
-                localStorage.setItem(storageKey, pick);
-            } catch (e) {}
-
-            return pick;
+            return pool[Math.floor(Math.random() * pool.length)];
         }
 
 
         // ==========================================
-        // SCHRIFTVARIANTEN
+        // AKTUELLE SCHRIFTVARIANTE ERMITTELN
         // ==========================================
 
-        var font = pickDifferent(
-            ['1', '2', '3', '4', '5', '6'],
-            'brodyFont'
-        );
+        function getCurrentFont() {
 
-        if (font !== '1') {
-            root.classList.add('brody--f' + font);
+            for (var i = 1; i <= 6; i++) {
+                if (root.classList.contains('brody--f' + i)) {
+                    return String(i);
+                }
+            }
+
+            return '1';
         }
 
 
         // ==========================================
-        // ZETTELVARIANTEN
+        // AKTUELLE ZETTELVARIANTE ERMITTELN
         // ==========================================
 
-        if (block) {
+        function getCurrentBlockVariant() {
 
-            var variant = pickDifferent(
-                ['a', 'b', 'c', 'd'],
-                'brodyVariant'
-            );
+            var variants = ['a', 'b', 'c', 'd'];
 
-            if (variant !== 'a') {
-                block.classList.add('brody__block--' + variant);
+            for (var i = 0; i < variants.length; i++) {
+                if (block.classList.contains('brody__block--' + variants[i])) {
+                    return variants[i];
+                }
+            }
+
+            return 'a';
+        }
+
+
+        // ==========================================
+        // SCHRIFT NEU MISCHEN
+        // ==========================================
+
+        function randomizeFont() {
+
+            var fonts = ['1', '2', '3', '4', '5', '6'];
+            var current = getCurrentFont();
+            var next = pickDifferent(fonts, current);
+
+            fonts.forEach(function (font) {
+                root.classList.remove('brody--f' + font);
+            });
+
+            if (next !== '1') {
+                root.classList.add('brody--f' + next);
             }
         }
 
 
         // ==========================================
-        // FARBSTEUERUNG
+        // ZETTEL NEU MISCHEN
         // ==========================================
 
-        var controls = document.querySelector('.brody__controls');
+        function randomizeBlock() {
 
-        if (!controls) return;
+            var variants = ['a', 'b', 'c', 'd'];
+            var current = getCurrentBlockVariant();
+            var next = pickDifferent(variants, current);
 
-        var swatches = controls.querySelectorAll('[data-brody-random]');
+            variants.forEach(function (variant) {
+                block.classList.remove('brody__block--' + variant);
+            });
+
+            if (next !== 'a') {
+                block.classList.add('brody__block--' + next);
+            }
+        }
+
+
+        // ==========================================
+        // FARBEN
+        // ==========================================
 
         var colors = [
             '#f2e500',
@@ -93,8 +120,6 @@
             '#7651a8'
         ];
 
-
-        // Helligkeit einer Farbe berechnen
 
         function luminance(hex) {
 
@@ -116,8 +141,6 @@
         }
 
 
-        // Passende Schriftfarbe auswählen
-
         function contrastColor(background) {
 
             var light = luminance(background);
@@ -132,46 +155,55 @@
 
 
         // ==========================================
-        // NEUE FARBKOMBINATION ERZEUGEN
+        // NEUE FARBKOMBINATION
         // ==========================================
 
         function randomizeColors() {
 
-            var background;
-            var accent;
+            var pairs = [];
 
+            colors.forEach(function (background) {
+                colors.forEach(function (accent) {
+
+                    if (background === accent) return;
+
+                    var difference = Math.abs(
+                        luminance(background) - luminance(accent)
+                    );
+
+                    if (difference >= 0.30) {
+                        pairs.push({
+                            background: background,
+                            accent: accent
+                        });
+                    }
+                });
+            });
+
+            var previous = root.dataset.brodyColors || '';
+            var choice;
             var attempts = 0;
 
             do {
-
-                background = colors[
-                    Math.floor(Math.random() * colors.length)
-                ];
-
-                accent = colors[
-                    Math.floor(Math.random() * colors.length)
-                ];
+                choice = pairs[Math.floor(Math.random() * pairs.length)];
 
                 attempts++;
 
             } while (
-                (
-                    background === accent ||
-                    Math.abs(luminance(background) - luminance(accent)) < 0.30
-                ) &&
-                attempts < 100
+                choice.background + '|' + choice.accent === previous &&
+                attempts < 30
             );
 
+            var background = choice.background;
+            var accent = choice.accent;
 
             var textColor = contrastColor(background);
             var accentTextColor = contrastColor(accent);
 
             root.style.setProperty('--paper', background);
             root.style.setProperty('--ink', textColor);
-
             root.style.setProperty('--red', accent);
             root.style.setProperty('--red-ink', accentTextColor);
-
             root.style.setProperty('--line', textColor);
 
             root.style.setProperty(
@@ -181,48 +213,33 @@
                     : 'rgba(23,23,23,0.16)'
             );
 
-
-            // Aktiven Farbpunkt markieren
-
-            swatches.forEach(function (button) {
-                button.setAttribute('aria-pressed', 'false');
-            });
-
-            var activeIndex = Math.floor(Math.random() * swatches.length);
-
-            if (swatches[activeIndex]) {
-                swatches[activeIndex].setAttribute('aria-pressed', 'true');
-            }
+            root.dataset.brodyColors = background + '|' + accent;
+        }
 
 
-            // Kombination für den nächsten Besuch speichern
+        // ==========================================
+        // GESAMTES ERSCHEINUNGSBILD NEU MISCHEN
+        // ==========================================
 
-            try {
-                localStorage.setItem(
-                    'brodyColors',
-                    background + '|' + accent
-                );
-            } catch (e) {}
+        function shuffleDesign() {
+
+            randomizeColors();
+            randomizeFont();
+            randomizeBlock();
 
         }
 
 
         // ==========================================
-        // FARB-PUNKTE
+        // BUTTON
         // ==========================================
 
-        swatches.forEach(function (button) {
-
-            button.addEventListener('click', function () {
-                randomizeColors();
-            });
-
-        });
+        shuffleButton.addEventListener('click', shuffleDesign);
 
 
-        // Beim Laden eine neue Farbwelt erzeugen
+        // Beim Laden einmal zufällig starten
 
-        randomizeColors();
+        shuffleDesign();
 
     }
 
