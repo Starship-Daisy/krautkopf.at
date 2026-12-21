@@ -2477,7 +2477,31 @@ header.legal-header .back-to-home a:hover {
   --head-tracking: -0.03em;
 }
 .brody--f3 .brody__title {
-  line-height: 1;
+  line-height: 0, 7;
+}
+.brody {
+  /* ZEILENABSTAND DER FONT-VARIANTEN */
+}
+.brody .brody--f1 {
+  --font-line-height: 1.1;
+}
+.brody .brody--f2 {
+  --font-line-height: 1.0;
+}
+.brody .brody--f3 {
+  --font-line-height: 1.2;
+}
+.brody .brody--f4 {
+  --font-line-height: 1.1;
+}
+.brody .brody--f5 {
+  --font-line-height: 1.0;
+}
+.brody .brody--f6 {
+  --font-line-height: 1.15;
+}
+.brody .brody .brody__headline {
+  line-height: var(--font-line-height, 1.1);
 }
 .brody {
   position: relative;
