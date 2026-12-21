@@ -56,9 +56,42 @@
 
     &--f3 {
         .brody__title {
-            line-height: 1;
+            line-height: 0,7;
         }
     }
+
+    /* ZEILENABSTAND DER FONT-VARIANTEN */
+
+.brody {
+
+    &--f1 {
+        --font-line-height: 1.1;
+    }
+
+    &--f2 {
+        --font-line-height: 1.0;
+    }
+
+    &--f3 {
+        --font-line-height: 1.2;
+    }
+
+    &--f4 {
+        --font-line-height: 1.1;
+    }
+
+    &--f5 {
+        --font-line-height: 1.0;
+    }
+
+    &--f6 {
+        --font-line-height: 1.15;
+    }
+
+    .brody__headline {
+        line-height: var(--font-line-height, 1.1);
+    }
+}
 
 
     // ------------------------------------------
