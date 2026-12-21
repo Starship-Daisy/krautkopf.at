@@ -6,87 +6,23 @@
 // _03-CAREER-BRODY.SCSS
 // Editorial im Neville-Brody-Stil
 // Automatische Schriftvarianten
+// Zufällige Farbkombinationen
 // ==========================================
 
 .brody {
 
-// ------------------------------------------
-// FARBWELTEN
-// ------------------------------------------
+    // ------------------------------------------
+    // FARBEN
+    // Werden von brody.js zufällig gesetzt
+    // ------------------------------------------
 
-// Standard: Yellow
-
---paper: #f2e500;
---ink: #171717;
---red: #1746d1;
---line: #171717;
---grid-color: rgba(23, 23, 23, 0.16);
-
-
-// 01 – YELLOW
-
-&--theme-yellow {
     --paper: #f2e500;
     --ink: #171717;
     --red: #1746d1;
+    --red-ink: #171717;
     --line: #171717;
     --grid-color: rgba(23, 23, 23, 0.16);
-}
 
-
-// 02 – COBALT
-
-&--theme-cobalt {
-    --paper: #1746d1;
-    --ink: #ffffff;
-    --red: #ff6534;
-    --line: #ffffff;
-    --grid-color: rgba(255, 255, 255, 0.18);
-}
-
-
-// 03 – SIGNAL
-
-&--theme-signal {
-    --paper: #e52b38;
-    --ink: #ffffff;
-    --red: #ffe66d;
-    --line: #ffffff;
-    --grid-color: rgba(255, 255, 255, 0.18);
-}
-
-
-// 04 – ACID
-
-&--theme-acid {
-    --paper: #b7f000;
-    --ink: #171717;
-    --red: #e52b38;
-    --line: #171717;
-    --grid-color: rgba(23, 23, 23, 0.16);
-}
-
-
-// 05 – ORANGE
-
-&--theme-orange {
-    --paper: #f47721;
-    --ink: #202020;
-    --red: #f2e500;
-    --line: #202020;
-    --grid-color: rgba(32, 32, 32, 0.16);
-}
-
-
-// 06 – MONO
-
-&--theme-mono {
-    --paper: #252525;
-    --ink: #f5ebdd;
-    --red: #f2e500;
-    --line: #f5ebdd;
-    --grid-color: rgba(245, 235, 221, 0.16);
-}
 
     // ------------------------------------------
     // STANDARD-SCHRIFT
@@ -98,6 +34,7 @@
     --head-weight: 400;
     --head-scale: 1;
     --head-tracking: -0.01em;
+
 
     // ------------------------------------------
     // AUTOMATISCHE SCHRIFTVARIANTEN
@@ -114,12 +51,15 @@
         }
     }
 
+
     // Bilbo benötigt etwas mehr Zeilenhöhe
+
     &--f3 {
         .brody__title {
             line-height: 1;
         }
     }
+
 
     // ------------------------------------------
     // GRUNDGESTALTUNG
@@ -183,8 +123,6 @@
     }
 
 
-    // Die Farbauswahl liegt ausserhalb des Banners.
-
     // ==========================================
     // GROSSE HEADLINE
     // ==========================================
@@ -208,7 +146,6 @@
         line-height: 0.8;
         letter-spacing: var(--head-tracking);
 
-        // Keine erzwungene Grossschreibung.
         // Die Schreibweise aus dem HTML bleibt erhalten.
 
         color: var(--ink);
@@ -223,24 +160,27 @@
         display: block;
         width: fit-content;
 
-        // Zweite Zeile: roter Balken
+        // Zweite Zeile: farbiger Balken
+
         &--invert {
             margin-left: -0.05em;
             padding: 0.04em 0.12em 0;
 
             background: var(--red);
-            color: var(--paper);
+            color: var(--red-ink);
 
             transform: rotate(-1.5deg);
         }
 
         // Dritte Zeile: seitlich versetzt
+
         &--shift {
             margin-top: 0.06em;
             transform: translateX(12%);
         }
 
         // Optionale Outline-Zeile
+
         &--outline {
             position: relative;
             z-index: 3;
@@ -306,18 +246,18 @@
 
 
         // Variante C:
-        // Rote Fläche mit hellem Rahmen
+        // Farbige Fläche mit hellem Rahmen
 
         &__block--c {
             background: var(--red);
-            color: var(--paper);
+            color: var(--red-ink);
 
             border-color: var(--paper);
 
             transform: rotate(2.5deg);
 
             .brody__kicker {
-                color: var(--ink);
+                color: var(--red-ink);
             }
 
             .brody__actions a {
@@ -409,6 +349,7 @@
             box-shadow: 4px 4px 0 var(--red);
 
             // Harte Bewegung ohne weiches Easing
+
             transition:
                 transform 0.08s steps(2),
                 box-shadow 0.08s steps(2);
@@ -446,7 +387,7 @@
         padding: 0.5rem 0;
 
         background: var(--red);
-        color: var(--ink);
+        color: var(--red-ink);
     }
 
 
@@ -477,15 +418,13 @@
 
 
 // ==========================================
-// FARBSTEUERUNG AUSSERHALB DES BANNERS
+// FARBSTEUERUNG
 // ==========================================
 
 .brody__controls {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 0.8rem;
 
     width: calc(100% - 48px);
     max-width: 1000px;
@@ -496,63 +435,76 @@
     z-index: 5;
 }
 
+
 .brody__palette {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+
+    gap: 0.45rem;
 }
 
+
 .brody__swatch {
+    display: block;
+    flex: 0 0 auto;
+
     width: 1.5rem;
     height: 1.5rem;
 
     padding: 0;
-    border: 2px solid var(--ink, #171717);
+
+    border: 2px solid #171717;
 
     cursor: pointer;
-    box-shadow: 2px 2px 0 var(--ink, #171717);
+
+    box-shadow: 2px 2px 0 #171717;
 
     transition:
         transform 0.08s steps(2),
         box-shadow 0.08s steps(2);
 
-    &--yellow { background: #f2e500; }
-    &--cobalt { background: #1746d1; }
-    &--signal { background: #e52b38; }
-    &--acid { background: #b7f000; }
-    &--orange { background: #f47721; }
-    &--mono { background: #252525; }
+    // Farben der sechs Auslöser
 
-    &[aria-pressed="true"] {
+    &--yellow {
+        background: #f2e500;
+    }
+
+    &--cobalt {
+        background: #1746d1;
+    }
+
+    &--signal {
+        background: #e52b38;
+    }
+
+    &--acid {
+        background: #b7f000;
+    }
+
+    &--orange {
+        background: #f47721;
+    }
+
+    &--mono {
+        background: #252525;
+    }
+
+    &:hover,
+    &:focus-visible {
         transform: translate(-2px, -2px);
-        box-shadow: 4px 4px 0 #1746d1;
+        box-shadow: 4px 4px 0 #171717;
     }
 
     &:focus-visible {
         outline: 2px solid #171717;
         outline-offset: 4px;
     }
-}
 
-.brody__random {
-    padding: 0.45rem 0.7rem;
-    border: 2px solid #171717;
-
-    background: #171717;
-    color: #f2e500;
-
-    font-family: var(--font-body, sans-serif);
-    font-size: 0.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-
-    cursor: pointer;
-    box-shadow: 4px 4px 0 #1746d1;
-
-    &:hover,
-    &:focus-visible {
-        transform: translate(3px, 3px);
-        box-shadow: 0 0 0 #1746d1;
+    &:active {
+        transform: translate(2px, 2px);
+        box-shadow: none;
     }
 }
 
@@ -572,18 +524,19 @@
 // RESPONSIVE
 // ==========================================
 
-
 @media (max-width: 760px) {
 
     .brody {
 
         // Grundlayout
+
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto auto;
 
         width: calc(100% - 24px);
         margin: 2rem auto;
         padding: 1.2rem 1rem 0 2.4rem;
+
 
         // --------------------------------------
         // SEITLICHE BESCHRIFTUNG
@@ -593,6 +546,7 @@
             left: 0.7rem;
             font-size: 0.55rem;
         }
+
 
         // --------------------------------------
         // ÜBERSCHRIFT
@@ -609,6 +563,7 @@
             );
         }
 
+
         // --------------------------------------
         // TEXTBLOCK
         // --------------------------------------
@@ -624,6 +579,7 @@
             transform: none;
         }
 
+
         // --------------------------------------
         // LAUFBAND
         // --------------------------------------
@@ -635,6 +591,7 @@
             margin-left: -2.4rem;
             margin-right: -1rem;
         }
+
 
         // --------------------------------------
         // SCHRIFT-EFFEKTE
@@ -649,15 +606,16 @@
             -webkit-text-stroke-width: 1.5px;
         }
     }
-}
 
-@media (max-width: 760px) {
+
+    // ------------------------------------------
+    // FARBSTEUERUNG AUF MOBILEN GERÄTEN
+    // ------------------------------------------
 
     .brody__controls {
         width: calc(100% - 24px);
         margin: -1.5rem auto 2rem auto;
         justify-content: flex-end;
-        gap: 0.6rem;
     }
 
     .brody__palette {
@@ -665,13 +623,8 @@
     }
 
     .brody__swatch {
-        width: 1.4rem;
-        height: 1.4rem;
-    }
-
-    .brody__random {
-        font-size: 0.6rem;
-        padding: 0.4rem 0.55rem;
+        width: 1.35rem;
+        height: 1.35rem;
     }
 }
 
