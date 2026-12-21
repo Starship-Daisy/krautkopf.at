@@ -2476,10 +2476,12 @@ header.legal-header .back-to-home a:hover {
   --head-scale: 1;
   --head-tracking: -0.03em;
 }
-.brody--f3 .brody__title {
-  line-height: 0, 4;
-}
 .brody {
+  /*    &--f3 {
+          .brody__title {
+              line-height: 0,4;
+          }
+      }*/
   /* ZEILENABSTAND DER FONT-VARIANTEN */
 }
 .brody .brody--f1 {
@@ -2489,7 +2491,7 @@ header.legal-header .back-to-home a:hover {
   --font-line-height: 1.0;
 }
 .brody .brody--f3 {
-  --font-line-height: 1.2;
+  --font-line-height: 0,7;
 }
 .brody .brody--f4 {
   --font-line-height: 1.1;
