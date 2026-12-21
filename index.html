@@ -24,68 +24,111 @@
 </div> --->
 
 
+
 <script>
 (() => {
-    const container = document.getElementById('jobsuche-container');
-    const status = document.getElementById('brody-status');
 
-    // Aktuelles Datum in österreichischer Lokalzeit
-    const now = new Date();
-    const date = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Europe/Vienna',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-    }).format(now);
+    function loadInsert() {
 
-    // Zeitraum für das Weihnachts-Insert
-    const isXmas = date >= '2026-12-23' && date <= '2027-01-01';
+        const container = document.getElementById('jobsuche-container');
+        const status = document.getElementById('brody-status');
 
-    // Passende HTML-Datei auswählen
-    const file = isXmas
-        ? '01_html/xmas26.html'
-        : '01_html/jobsuche.html';
+        // Container prüfen
+        if (!container) {
+            console.error('FEHLER: jobsuche-container nicht gefunden!');
+            return;
+        }
 
-    fetch(file)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(file + ' konnte nicht geladen werden.');
-            }
-            return response.text();
-        })
-        
-.then(html => {
-    container.innerHTML = html;
-    container.appendChild(status);
+        // Datum in österreichischer Lokalzeit ermitteln
+        const date = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Europe/Vienna',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).format(new Date());
 
-            // Jobsuche benötigt Brody.js
-            if (!isXmas) {
-                const script = document.createElement('script');
-                script.src = 'js/brody.js?v=3';
+        // Weihnachtszeitraum
+        const isXmas = date >= '2026-12-23' && date <= '2027-01-01';
 
-                script.onload = () => {
-                    const root = container.querySelector('.brody');
+        // HTML-Datei auswählen
+        const file = isXmas
+            ? '01_html/xmas26.html'
+            : '01_html/jobsuche.html';
 
-                    status.textContent = root
-                        ? 'Brody.js geladen. Klassen: ' + root.className
-                        : 'FEHLER: Kein Element mit Klasse .brody gefunden!';
-                };
+        // HTML laden
+        fetch(file)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(file + ' konnte nicht geladen werden.');
+                }
+                return response.text();
+            })
 
-                script.onerror = () => {
-                    status.textContent =
-                        'FEHLER: brody.js konnte nicht geladen werden!';
-                };
+            .then(html => {
 
-                document.body.appendChild(script);
-            } else {
-                status.textContent = 'X-MAS / NEW YEAR INSERT geladen.';
-            }
-        })
-        .catch(error => {
-            status.textContent = 'Fehler: ' + error.message;
-        });
+                container.innerHTML = html;
+
+                // Statusanzeige wieder anhängen
+                if (status) {
+                    container.appendChild(status);
+                }
+
+                // Brody.js nur bei der Jobsuche laden
+                if (!isXmas) {
+
+                    const script = document.createElement('script');
+                    script.src = 'js/brody.js?v=3';
+
+                    script.onload = () => {
+
+                        const root = container.querySelector('.brody');
+
+                        if (status) {
+                            status.textContent = root
+                                ? 'Brody.js geladen. Klassen: ' + root.className
+                                : 'FEHLER: Kein Element mit Klasse .brody gefunden!';
+                        }
+                    };
+
+                    script.onerror = () => {
+
+                        if (status) {
+                            status.textContent =
+                                'FEHLER: brody.js konnte nicht geladen werden!';
+                        }
+                    };
+
+                    document.body.appendChild(script);
+
+                } else {
+
+                    if (status) {
+                        status.textContent =
+                            'X-MAS / NEW YEAR INSERT geladen.';
+                    }
+                }
+            })
+
+            .catch(error => {
+
+                console.error(error);
+
+                if (status) {
+                    status.textContent = 'Fehler: ' + error.message;
+                }
+            });
+    }
+
+    // Warten, bis das HTML bereit ist
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadInsert);
+    } else {
+        loadInsert();
+    }
+
 })();
 </script>
+
 
 
 <body>
