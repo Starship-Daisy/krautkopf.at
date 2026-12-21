@@ -69,7 +69,7 @@
     }
 
     &--f2 {
-        --font-line-height: 1.0;
+        --font-line-height: 0.5;
     }
 
     &--f3 {
@@ -77,19 +77,19 @@
     }
 
     &--f4 {
-        --font-line-height: 1.1;
+        --font-line-height: 0.5;
     }
 
     &--f5 {
-        --font-line-height: 1.0;
+        --font-line-height: 0.5;
     }
 
     &--f6 {
-        --font-line-height: 1.15;
+        --font-line-height: 0.5;
     }
 
     .brody__headline {
-        line-height: var(--font-line-height, 1.1);
+        line-height: var(--font-line-height, 0.5);
     }
 }
 
