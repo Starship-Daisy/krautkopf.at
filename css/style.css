@@ -2779,6 +2779,84 @@ header.legal-header .back-to-home a:hover {
     animation: none;
   }
 }
+/* ==========================================
+   NEUE GESTALTUNGSSTEUERUNG
+   ========================================== */
+.brody {
+  --red-ink: #ffffff;
+}
+.brody__line--invert {
+  color: var(--red-ink);
+}
+.brody__block--c .brody__kicker {
+  color: var(--red-ink);
+}
+.brody__shuffle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+.brody__shuffle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--red);
+  transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+}
+.brody__shuffle-button:hover, .brody__shuffle-button:focus-visible {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--red);
+}
+.brody__shuffle-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.brody__shuffle-hint {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.brody__ticker {
+  color: var(--red-ink);
+}
+.brody__track {
+  display: flex;
+  width: max-content;
+  animation: brody-ticker 22s linear infinite;
+  will-change: transform;
+}
+.brody__track span {
+  display: block;
+  flex: 0 0 auto;
+  white-space: pre;
+}
+
+/* ==========================================
+   MOBIL
+   ========================================== */
+@media (max-width: 760px) {
+  .brody__shuffle {
+    margin-top: 1rem;
+  }
+  .brody__shuffle-button {
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+}
 .xmas {
   --x-red: #ed5945;
   --x-green: #9dcf72;
