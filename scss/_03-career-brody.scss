@@ -54,11 +54,11 @@
 
     // Bilbo benötigt etwas mehr Zeilenhöhe
 
-    &--f3 {
+/*    &--f3 {
         .brody__title {
             line-height: 0,4;
         }
-    }
+    }*/
 
     /* ZEILENABSTAND DER FONT-VARIANTEN */
 
@@ -73,7 +73,7 @@
     }
 
     &--f3 {
-        --font-line-height: 1.2;
+        --font-line-height: 0,7;
     }
 
     &--f4 {
