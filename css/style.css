@@ -2884,6 +2884,335 @@ header.legal-header .back-to-home a:hover {
     height: 2.3rem;
   }
 }
+.jobad {
+  --paper: #eee8dc;
+  --ink: #252823;
+  --accent: #ad4f39;
+  --accent-ink: #ffffff;
+  --line: #252823;
+  --font-head: Syne, sans-serif;
+  --font-body: Manrope, sans-serif;
+  --head-weight: 800;
+  --head-tracking: -0.04em;
+}
+.jobad--paper {
+  --paper: #eee8dc;
+  --ink: #252823;
+  --accent: #ad4f39;
+  --accent-ink: #ffffff;
+  --line: #252823;
+}
+.jobad--cobalt {
+  --paper: #e9e9e4;
+  --ink: #171717;
+  --accent: #327fa8;
+  --accent-ink: #ffffff;
+  --line: #171717;
+}
+.jobad--signal {
+  --paper: #f0e9df;
+  --ink: #171717;
+  --accent: #d92e35;
+  --accent-ink: #ffffff;
+  --line: #171717;
+}
+.jobad--yellow {
+  --paper: #f2e500;
+  --ink: #171717;
+  --accent: #1746d1;
+  --accent-ink: #ffffff;
+  --line: #171717;
+}
+.jobad--orange {
+  --paper: #f47721;
+  --ink: #171717;
+  --accent: #f2e9dc;
+  --accent-ink: #171717;
+  --line: #171717;
+}
+.jobad--mono {
+  --paper: #e8e8e8;
+  --ink: #171717;
+  --accent: #252525;
+  --accent-ink: #ffffff;
+  --line: #171717;
+}
+.jobad--f1 {
+  --font-head: Syne, sans-serif;
+  --font-body: Manrope, sans-serif;
+  --head-weight: 800;
+  --head-tracking: -0.04em;
+}
+.jobad--f2 {
+  --font-head: Big Shoulders Display, sans-serif;
+  --font-body: DM Sans, sans-serif;
+  --head-weight: 700;
+  --head-tracking: -0.02em;
+}
+.jobad--f3 {
+  --font-head: Bilbo, cursive;
+  --font-body: Space Grotesk, sans-serif;
+  --head-weight: 400;
+  --head-tracking: 0;
+}
+.jobad--f4 {
+  --font-head: Abril Fatface, serif;
+  --font-body: Manrope, sans-serif;
+  --head-weight: 400;
+  --head-tracking: -0.02em;
+}
+.jobad--f5 {
+  --font-head: Barlow Condensed, sans-serif;
+  --font-body: Lora, serif;
+  --head-weight: 800;
+  --head-tracking: -0.03em;
+}
+.jobad--f6 {
+  --font-head: Comforter Brush, cursive;
+  --font-body: Space Grotesk, sans-serif;
+  --head-weight: 400;
+  --head-tracking: 0;
+}
+.jobad {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: calc(100% - 48px);
+  max-width: 1000px;
+  margin: 3rem auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  box-sizing: border-box;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-family: var(--font-body);
+}
+.jobad__header {
+  position: relative;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--line);
+}
+.jobad__side {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.jobad__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+.jobad__meta span:last-child {
+  color: var(--accent);
+}
+.jobad__category {
+  margin: 1.5rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.jobad__headline {
+  padding: clamp(2rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+.jobad__title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: var(--head-weight);
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.85;
+  letter-spacing: var(--head-tracking);
+  text-transform: uppercase;
+}
+.jobad__line {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.jobad__line--invert {
+  margin-top: 0.08em;
+  padding: 0.04em 0.14em 0.08em;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.jobad__subtitle {
+  max-width: 650px;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.jobad__content {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 2px solid var(--line);
+}
+.jobad__intro {
+  grid-column: 1;
+}
+.jobad__label {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.jobad__kicker {
+  max-width: 320px;
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.4rem, 3vw, 2.3rem);
+  font-weight: var(--head-weight);
+  line-height: 1.05;
+  letter-spacing: var(--head-tracking);
+}
+.jobad__info {
+  grid-column: 2;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.jobad__info p {
+  margin: 0 0 1rem;
+}
+.jobad__info p:last-child {
+  margin-bottom: 0;
+}
+.jobad__search {
+  grid-column: 2;
+  margin-top: 1rem;
+  padding: 1.2rem;
+  border: 2px solid var(--accent);
+}
+.jobad__search p {
+  margin: 0 0 0.8rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.jobad__search ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.jobad__footer {
+  padding-top: 1.5rem;
+}
+.jobad__contact p {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  font-weight: var(--head-weight);
+  letter-spacing: var(--head-tracking);
+}
+.jobad__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+.jobad__actions a {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--accent);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.jobad__actions a:hover, .jobad__actions a:focus-visible {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+.jobad__actions a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.jobad__availability {
+  margin: 2rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.jobad__shuffle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.jobad__shuffle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.jobad__shuffle-hint {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .jobad {
+    width: calc(100% - 24px);
+    margin: 2rem auto;
+    padding: 1.2rem;
+  }
+  .jobad__side {
+    position: static;
+    margin-top: 0.8rem;
+  }
+  .jobad__meta {
+    gap: 0.6rem;
+    font-size: 0.6rem;
+  }
+  .jobad__headline {
+    padding: 2rem 0;
+  }
+  .jobad__title {
+    font-size: clamp(2.8rem, 13vw, 4.5rem);
+  }
+  .jobad__content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .jobad__intro, .jobad__info, .jobad__search {
+    grid-column: 1;
+  }
+  .jobad__search {
+    margin-top: 0;
+  }
+  .jobad__availability {
+    line-height: 1.6;
+  }
+}
 .xmas {
   --x-red: #ed5945;
   --x-green: #9dcf72;
