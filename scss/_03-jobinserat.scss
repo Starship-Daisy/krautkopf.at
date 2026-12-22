@@ -1,0 +1,428 @@
+
+@use 'sass:map';
+@use '01-jobinserat-editorial' as *;
+
+// ==========================================
+// JOBINSERAT – EDITORIAL LAYOUT
+// ==========================================
+
+.jobad {
+
+    // --------------------------------------
+    // 1. STANDARDWERTE
+    // --------------------------------------
+
+    --paper: #eee8dc;
+    --ink: #252823;
+    --accent: #ad4f39;
+    --accent-ink: #ffffff;
+    --line: #252823;
+
+    --font-head: #{$jobad-font-syne};
+    --font-body: #{$jobad-font-manrope};
+
+    --head-weight: 800;
+    --head-tracking: -0.04em;
+
+
+    // --------------------------------------
+    // 2. FARBVARIANTEN
+    // --------------------------------------
+
+    @each $name, $colors in $jobad-palettes {
+
+        &--#{$name} {
+            --paper: #{map.get($colors, paper)};
+            --ink: #{map.get($colors, ink)};
+            --accent: #{map.get($colors, accent)};
+            --accent-ink: #{map.get($colors, accent-ink)};
+            --line: #{map.get($colors, line)};
+        }
+    }
+
+
+    // --------------------------------------
+    // 3. SCHRIFTVARIANTEN
+    // --------------------------------------
+
+    @each $name, $settings in $jobad-font-sets {
+
+        &--#{$name} {
+            --font-head: #{map.get($settings, head)};
+            --font-body: #{map.get($settings, body)};
+            --head-weight: #{map.get($settings, weight)};
+            --head-tracking: #{map.get($settings, tracking)};
+        }
+    }
+
+
+    // --------------------------------------
+    // 4. GRUNDLAYOUT
+    // --------------------------------------
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    width: calc(100% - 48px);
+    max-width: 1000px;
+
+    margin: 3rem auto;
+
+    padding: clamp(1.5rem, 4vw, 3rem);
+
+    box-sizing: border-box;
+
+    background: var(--paper);
+    color: var(--ink);
+
+    border: 1px solid var(--line);
+
+    font-family: var(--font-body);
+
+
+    // --------------------------------------
+    // 5. ANZEIGENKOPF
+    // --------------------------------------
+
+    &__header {
+        position: relative;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--line);
+    }
+
+    &__side {
+        position: absolute;
+        top: 0;
+        right: 0;
+
+        margin: 0;
+
+        font-size: $jobad-size-xs;
+        font-weight: 700;
+        letter-spacing: $jobad-tracking-wide;
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+
+        font-size: $jobad-size-xs;
+        font-weight: 800;
+        letter-spacing: $jobad-tracking-spaced;
+    }
+
+    &__meta span:last-child {
+        color: var(--accent);
+    }
+
+    &__category {
+        margin: 1.5rem 0 0;
+
+        font-size: $jobad-size-sm;
+        font-weight: 800;
+        letter-spacing: $jobad-tracking-wide;
+        color: var(--accent);
+    }
+
+
+    // --------------------------------------
+    // 6. ANZEIGENTITEL
+    // --------------------------------------
+
+    &__headline {
+        padding: clamp(2rem, 5vw, 4rem) 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    &__title {
+        margin: 0;
+
+        font-family: var(--font-head);
+        font-weight: var(--head-weight);
+
+        font-size: $jobad-size-heading;
+        line-height: $jobad-line-tight;
+        letter-spacing: var(--head-tracking);
+
+        text-transform: uppercase;
+    }
+
+    &__line {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+
+        overflow-wrap: anywhere;
+
+        &--invert {
+            margin-top: 0.08em;
+            padding: 0.04em 0.14em 0.08em;
+
+            background: var(--accent);
+            color: var(--accent-ink);
+        }
+    }
+
+    &__subtitle {
+        max-width: 650px;
+
+        margin: 1.5rem 0 0;
+
+        font-size: clamp(1rem, 2vw, 1.4rem);
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+
+    // --------------------------------------
+    // 7. ANZEIGENTEXT
+    // --------------------------------------
+
+    &__content {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 2rem;
+
+        padding: 2rem 0;
+
+        border-bottom: 2px solid var(--line);
+    }
+
+    &__intro {
+        grid-column: 1;
+    }
+
+    &__label {
+        display: block;
+
+        margin-bottom: 0.8rem;
+
+        font-size: $jobad-size-xs;
+        font-weight: 800;
+        letter-spacing: $jobad-tracking-spaced;
+        text-transform: uppercase;
+
+        color: var(--accent);
+    }
+
+    &__kicker {
+        max-width: 320px;
+
+        margin: 0;
+
+        font-family: var(--font-head);
+        font-size: clamp(1.4rem, 3vw, 2.3rem);
+        font-weight: var(--head-weight);
+        line-height: 1.05;
+        letter-spacing: var(--head-tracking);
+    }
+
+    &__info {
+        grid-column: 2;
+
+        font-size: $jobad-size-base;
+        line-height: $jobad-line-normal;
+
+        p {
+            margin: 0 0 1rem;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+
+    // --------------------------------------
+    // 8. DAS GESUCH
+    // --------------------------------------
+
+    &__search {
+        grid-column: 2;
+
+        margin-top: 1rem;
+        padding: 1.2rem;
+
+        border: 2px solid var(--accent);
+
+        p {
+            margin: 0 0 0.8rem;
+
+            font-size: $jobad-size-lg;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        ul {
+            display: grid;
+            gap: 0.4rem;
+
+            margin: 0;
+            padding-left: 1.2rem;
+
+            font-size: $jobad-size-sm;
+            line-height: $jobad-line-normal;
+        }
+    }
+
+
+    // --------------------------------------
+    // 9. ABSCHLUSS UND KONTAKT
+    // --------------------------------------
+
+    &__footer {
+        padding-top: 1.5rem;
+    }
+
+    &__contact p {
+        margin: 0;
+
+        font-family: var(--font-head);
+        font-size: $jobad-size-xl;
+        font-weight: var(--head-weight);
+        letter-spacing: var(--head-tracking);
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+
+        margin-top: 1.2rem;
+
+        a {
+            display: inline-block;
+
+            padding: 0.65rem 1rem;
+
+            background: var(--ink);
+            color: var(--paper);
+
+            font-size: $jobad-size-sm;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+
+            box-shadow: 4px 4px 0 var(--accent);
+
+            transition: transform 0.1s, box-shadow 0.1s;
+
+            &:hover,
+            &:focus-visible {
+                transform: translate(4px, 4px);
+                box-shadow: none;
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--ink);
+                outline-offset: 4px;
+            }
+        }
+    }
+
+    &__availability {
+        margin: 2rem 0 0;
+        padding-top: 0.8rem;
+
+        border-top: 1px solid var(--line);
+
+        font-size: $jobad-size-xs;
+        font-weight: 800;
+        letter-spacing: $jobad-tracking-wide;
+    }
+
+
+    // --------------------------------------
+    // 10. SHUFFLE
+    // --------------------------------------
+
+    &__shuffle {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+
+        margin-top: 1.5rem;
+    }
+
+    &__shuffle-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 2.5rem;
+        height: 2.5rem;
+
+        border: 2px solid var(--ink);
+
+        background: var(--ink);
+        color: var(--paper);
+
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    &__shuffle-hint {
+        font-size: $jobad-size-xs;
+        font-weight: 700;
+        letter-spacing: $jobad-tracking-wide;
+        text-transform: uppercase;
+    }
+
+}
+
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+@media (max-width: 760px) {
+
+    .jobad {
+
+        width: calc(100% - 24px);
+        margin: 2rem auto;
+
+        padding: 1.2rem;
+
+        &__side {
+            position: static;
+            margin-top: 0.8rem;
+        }
+
+        &__meta {
+            gap: 0.6rem;
+            font-size: 0.6rem;
+        }
+
+        &__headline {
+            padding: 2rem 0;
+        }
+
+        &__title {
+            font-size: $jobad-size-heading-mobile;
+        }
+
+        &__content {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        &__intro,
+        &__info,
+        &__search {
+            grid-column: 1;
+        }
+
+        &__search {
+            margin-top: 0;
+        }
+
+        &__availability {
+            line-height: 1.6;
+        }
+
+    }
+
+}

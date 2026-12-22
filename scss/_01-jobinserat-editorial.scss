@@ -1,0 +1,180 @@
+
+@use 'sass:map';
+
+// ==========================================
+// JOBINSERAT – EDITORIAL DESIGN SYSTEM
+// ==========================================
+
+
+// ------------------------------------------
+// 1. FARBWELTEN
+// ------------------------------------------
+
+$jobad-palettes: (
+
+    paper: (
+        paper: #eee8dc,
+        ink: #252823,
+        accent: #ad4f39,
+        accent-ink: #ffffff,
+        line: #252823
+    ),
+
+    cobalt: (
+        paper: #e9e9e4,
+        ink: #171717,
+        accent: #327fa8,
+        accent-ink: #ffffff,
+        line: #171717
+    ),
+
+    signal: (
+        paper: #f0e9df,
+        ink: #171717,
+        accent: #d92e35,
+        accent-ink: #ffffff,
+        line: #171717
+    ),
+
+    yellow: (
+        paper: #f2e500,
+        ink: #171717,
+        accent: #1746d1,
+        accent-ink: #ffffff,
+        line: #171717
+    ),
+
+    orange: (
+        paper: #f47721,
+        ink: #171717,
+        accent: #f2e9dc,
+        accent-ink: #171717,
+        line: #171717
+    ),
+
+    mono: (
+        paper: #e8e8e8,
+        ink: #171717,
+        accent: #252525,
+        accent-ink: #ffffff,
+        line: #171717
+    )
+
+);
+
+
+// ------------------------------------------
+// 2. SCHRIFTFAMILIEN
+// ------------------------------------------
+
+$jobad-font-syne: 'Syne', sans-serif;
+$jobad-font-barlow: 'Barlow Condensed', sans-serif;
+$jobad-font-big-shoulders: 'Big Shoulders Display', sans-serif;
+$jobad-font-manrope: 'Manrope', sans-serif;
+$jobad-font-dm-sans: 'DM Sans', sans-serif;
+$jobad-font-space: 'Space Grotesk', sans-serif;
+$jobad-font-abril: 'Abril Fatface', serif;
+$jobad-font-lora: 'Lora', serif;
+$jobad-font-bilbo: 'Bilbo', cursive;
+$jobad-font-comforter: 'Comforter Brush', cursive;
+
+
+// ------------------------------------------
+// 3. SCHRIFTKOMBINATIONEN
+// ------------------------------------------
+
+$jobad-font-sets: (
+
+    // f1 – Direkt und plakativ
+    f1: (
+        head: $jobad-font-syne,
+        body: $jobad-font-manrope,
+        weight: 800,
+        tracking: -0.04em
+    ),
+
+    // f2 – Editorial und schmal
+    f2: (
+        head: $jobad-font-big-shoulders,
+        body: $jobad-font-dm-sans,
+        weight: 700,
+        tracking: -0.02em
+    ),
+
+    // f3 – Persönlich und handschriftlich
+    f3: (
+        head: $jobad-font-bilbo,
+        body: $jobad-font-space,
+        weight: 400,
+        tracking: 0
+    ),
+
+    // f4 – Charakterstark
+    f4: (
+        head: $jobad-font-abril,
+        body: $jobad-font-manrope,
+        weight: 400,
+        tracking: -0.02em
+    ),
+
+    // f5 – Magazin und klassisch
+    f5: (
+        head: $jobad-font-barlow,
+        body: $jobad-font-lora,
+        weight: 800,
+        tracking: -0.03em
+    ),
+
+    // f6 – Experimentell
+    f6: (
+        head: $jobad-font-comforter,
+        body: $jobad-font-space,
+        weight: 400,
+        tracking: 0
+    )
+
+);
+
+
+// ------------------------------------------
+// 4. SCHRIFTGRÖSSEN
+// ------------------------------------------
+
+$jobad-size-xs: 0.65rem;
+$jobad-size-sm: 0.8rem;
+$jobad-size-base: 1rem;
+$jobad-size-lg: 1.25rem;
+$jobad-size-xl: 1.6rem;
+
+$jobad-size-heading: clamp(3rem, 8vw, 7rem);
+$jobad-size-heading-mobile: clamp(2.8rem, 13vw, 4.5rem);
+
+
+// ------------------------------------------
+// 5. SCHRIFTGEWICHTE
+// ------------------------------------------
+
+$jobad-weight-regular: 400;
+$jobad-weight-medium: 500;
+$jobad-weight-bold: 700;
+$jobad-weight-black: 900;
+
+
+// ------------------------------------------
+// 6. ZEILENHÖHEN
+// ------------------------------------------
+
+$jobad-line-tight: 0.85;
+$jobad-line-heading: 0.95;
+$jobad-line-normal: 1.5;
+$jobad-line-relaxed: 1.7;
+
+
+// ------------------------------------------
+// 7. LAUFWEITEN
+// ------------------------------------------
+
+$jobad-tracking-tight: -0.04em;
+$jobad-tracking-normal: 0;
+$jobad-tracking-wide: 0.08em;
+$jobad-tracking-spaced: 0.15em;
