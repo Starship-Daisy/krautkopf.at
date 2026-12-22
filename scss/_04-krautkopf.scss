@@ -1,0 +1,538 @@
+
+// ==========================================
+// _04-KRAUTKOPF.SCSS
+// KRAUTKOPF – Eine persönliche digitale Werkstatt
+// Eigenständiges Editorial-Layout
+// ==========================================
+
+.krautkopf-page {
+
+    --kk-paper: #eee8dc;
+    --kk-ink: #252823;
+    --kk-rust: #ad4f39;
+    --kk-blue: #327fa8;
+    --kk-line: rgba(37, 40, 35, 0.2);
+
+    color: var(--kk-ink);
+    overflow: hidden;
+}
+
+
+// ------------------------------------------
+// GEMEINSAME ELEMENTE
+// ------------------------------------------
+
+.krautkopf-section-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--kk-line);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+
+// ------------------------------------------
+// 01 HERO
+// ------------------------------------------
+
+.krautkopf-hero {
+    position: relative;
+    padding: clamp(45px, 8vw, 110px) 5%;
+    background: var(--kk-ink);
+    color: var(--kk-paper);
+}
+
+.krautkopf-hero__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(238, 232, 220, 0.65);
+}
+
+.krautkopf-hero__title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    margin: 65px 0 55px;
+
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(4.5rem, 14vw, 13rem);
+    font-weight: 400;
+    line-height: 0.78;
+    letter-spacing: -0.035em;
+
+    span {
+        display: block;
+    }
+}
+
+.krautkopf-hero__outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--kk-paper);
+    margin-left: 8%;
+}
+
+.krautkopf-hero__accent {
+    color: var(--kk-rust);
+    margin-left: 18%;
+}
+
+.krautkopf-hero__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+
+    padding-top: 25px;
+    border-top: 1px solid rgba(238, 232, 220, 0.3);
+
+    p {
+        max-width: 430px;
+        margin: 0;
+
+        font-family: 'Lora', serif;
+        font-size: clamp(1.3rem, 3vw, 2rem);
+        line-height: 1.35;
+    }
+}
+
+.krautkopf-scroll {
+    color: var(--kk-paper);
+    text-decoration: none;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+
+    span {
+        display: inline-block;
+        margin-left: 10px;
+        font-size: 1.3rem;
+    }
+
+    &:hover {
+        color: var(--kk-rust);
+    }
+}
+
+
+// ------------------------------------------
+// 02 NAMENSGESCHICHTE
+// ------------------------------------------
+
+.krautkopf-story {
+    padding: clamp(60px, 9vw, 120px) 7%;
+    background: var(--kk-paper);
+}
+
+.krautkopf-story__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(35px, 8vw, 110px);
+
+    margin-top: 65px;
+}
+
+.krautkopf-story__headline {
+    position: relative;
+
+    h2 {
+        position: relative;
+        z-index: 1;
+
+        margin: 35px 0 0;
+
+        font-family: 'Anton', sans-serif;
+        font-size: clamp(3rem, 6vw, 6rem);
+        font-weight: 400;
+        line-height: 0.95;
+
+        span {
+            display: block;
+            color: var(--kk-rust);
+        }
+    }
+}
+
+.krautkopf-big-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--kk-rust);
+}
+
+.krautkopf-story__text {
+    max-width: 620px;
+    align-self: center;
+
+    p {
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        line-height: 1.85;
+        margin: 0 0 22px;
+    }
+
+    .krautkopf-lead {
+        font-family: 'Lora', serif;
+        font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+        line-height: 1.4;
+        color: var(--kk-rust);
+    }
+}
+
+
+// ------------------------------------------
+// 03 GRUNDIDEE
+// ------------------------------------------
+
+.krautkopf-idea {
+    padding: clamp(65px, 10vw, 140px) 7%;
+    background: var(--kk-rust);
+    color: var(--kk-paper);
+}
+
+.krautkopf-idea__inner {
+    max-width: 1000px;
+    margin: 0 auto;
+
+    h2 {
+        max-width: 950px;
+        margin: 55px 0 45px;
+
+        font-family: 'Anton', sans-serif;
+        font-size: clamp(3.2rem, 8vw, 8rem);
+        font-weight: 400;
+        line-height: 0.98;
+
+        span {
+            display: block;
+            color: var(--kk-ink);
+        }
+    }
+
+    p {
+        max-width: 750px;
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        line-height: 1.85;
+        margin-bottom: 20px;
+    }
+
+    .krautkopf-section-label {
+        border-color: rgba(238, 232, 220, 0.4);
+    }
+}
+
+
+// ------------------------------------------
+// 04 WERKSTÄTTEN
+// ------------------------------------------
+
+.krautkopf-workshops {
+    padding: clamp(60px, 9vw, 120px) 7%;
+    background: var(--kk-paper);
+}
+
+.krautkopf-workshop {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr) minmax(180px, 0.65fr);
+    gap: clamp(20px, 4vw, 60px);
+    align-items: center;
+
+    padding: 75px 0;
+    border-bottom: 1px solid var(--kk-line);
+
+    &:first-of-type {
+        margin-top: 35px;
+    }
+}
+
+.krautkopf-workshop__number {
+    align-self: start;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--kk-rust);
+}
+
+.krautkopf-workshop__content {
+    max-width: 650px;
+
+    h2 {
+        margin: 30px 0;
+
+        font-family: 'Anton', sans-serif;
+        font-size: clamp(3.5rem, 7vw, 7rem);
+        font-weight: 400;
+        line-height: 0.88;
+        letter-spacing: -0.02em;
+    }
+
+    h3 {
+        margin: 0 0 25px;
+
+        font-family: 'Lora', serif;
+        font-size: clamp(1.2rem, 2vw, 1.7rem);
+        line-height: 1.4;
+    }
+
+    p {
+        font-size: 0.95rem;
+        line-height: 1.8;
+        margin-bottom: 18px;
+    }
+}
+
+.krautkopf-workshop__type {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--kk-rust);
+}
+
+.krautkopf-workshop__link {
+    display: inline-block;
+    margin-top: 20px;
+    padding-bottom: 7px;
+
+    color: var(--kk-ink);
+    border-bottom: 2px solid var(--kk-rust);
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+
+    span {
+        margin-left: 12px;
+        font-size: 1rem;
+    }
+
+    &:hover {
+        color: var(--kk-rust);
+    }
+}
+
+
+// ------------------------------------------
+// WERKSTATT-VISUALS
+// ------------------------------------------
+
+.krautkopf-workshop__visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 270px;
+    padding: 20px;
+
+    background: var(--kk-ink);
+    color: var(--kk-paper);
+
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 4vw, 4rem);
+    line-height: 1.05;
+    text-align: center;
+
+    span:nth-child(2) {
+        color: var(--kk-rust);
+    }
+}
+
+.krautkopf-workshop--brain {
+
+    .krautkopf-workshop__visual {
+        background: var(--kk-blue);
+        color: white;
+
+        span:nth-child(2) {
+            color: var(--kk-ink);
+        }
+    }
+
+    .krautkopf-workshop__number {
+        color: var(--kk-blue);
+    }
+
+    .krautkopf-workshop__type {
+        color: var(--kk-blue);
+    }
+
+    .krautkopf-workshop__link {
+        border-color: var(--kk-blue);
+
+        &:hover {
+            color: var(--kk-blue);
+        }
+    }
+}
+
+
+// ------------------------------------------
+// 05 ABSCHLUSS
+// ------------------------------------------
+
+.krautkopf-outro {
+    padding: clamp(70px, 11vw, 150px) 7%;
+    background: var(--kk-ink);
+    color: var(--kk-paper);
+}
+
+.krautkopf-outro__inner {
+    max-width: 1000px;
+    margin: 0 auto;
+
+    > span {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: var(--kk-rust);
+    }
+
+    h2 {
+        margin: 55px 0;
+
+        font-family: 'Anton', sans-serif;
+        font-size: clamp(3.5rem, 9vw, 9rem);
+        font-weight: 400;
+        line-height: 0.92;
+
+        span {
+            display: block;
+            color: var(--kk-rust);
+        }
+    }
+
+    p {
+        max-width: 650px;
+        font-size: 1rem;
+        line-height: 1.85;
+        margin-bottom: 20px;
+    }
+}
+
+.krautkopf-outro__link {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 20px;
+
+    border: 1px solid var(--kk-paper);
+    color: var(--kk-paper);
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+
+    span {
+        margin-left: 15px;
+    }
+
+    &:hover {
+        background: var(--kk-rust);
+        border-color: var(--kk-rust);
+    }
+}
+
+
+// ------------------------------------------
+// RESPONSIVE
+// ------------------------------------------
+
+@media (max-width: 850px) {
+
+    .krautkopf-story__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .krautkopf-workshop {
+        grid-template-columns: 45px 1fr;
+    }
+
+    .krautkopf-workshop__visual {
+        grid-column: 2;
+        min-height: 180px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .krautkopf-hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .krautkopf-hero__meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .krautkopf-hero__title {
+        font-size: clamp(4rem, 17vw, 7rem);
+        margin: 55px 0 45px;
+    }
+
+    .krautkopf-hero__outline {
+        -webkit-text-stroke-width: 1px;
+        margin-left: 3%;
+    }
+
+    .krautkopf-hero__accent {
+        margin-left: 8%;
+    }
+
+    .krautkopf-hero__bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .krautkopf-section-label {
+        font-size: 0.6rem;
+    }
+
+    .krautkopf-story__grid {
+        margin-top: 40px;
+    }
+
+    .krautkopf-story__headline h2 {
+        font-size: 3.5rem;
+    }
+
+    .krautkopf-idea__inner h2 {
+        font-size: clamp(3rem, 12vw, 5rem);
+    }
+
+    .krautkopf-workshop {
+        grid-template-columns: 30px 1fr;
+        gap: 15px;
+        padding: 50px 0;
+    }
+
+    .krautkopf-workshop__content h2 {
+        font-size: clamp(3rem, 12vw, 5rem);
+    }
+
+    .krautkopf-workshop__visual {
+        min-height: 150px;
+    }
+
+    .krautkopf-outro__inner h2 {
+        font-size: clamp(3rem, 13vw, 5.5rem);
+    }
+}
