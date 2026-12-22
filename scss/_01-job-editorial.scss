@@ -9,29 +9,64 @@
 // 1. FONT FAMILIES
 // ------------------------------------------
 
-// Markante Sans Serif
-// $job-font-comforter: 'Comforter Brush', cursive;
-// $job-font-big-shoulders: 'Big Shoulders Display', sans-serif;
-// $job-font-barlow: 'Barlow Condensed', sans-serif;
+$job-font-comforter: 'Comforter Brush', cursive;
+$job-font-big-shoulders: 'Big Shoulders Display', sans-serif;
+$job-font-barlow: 'Barlow Condensed', sans-serif;
 $job-font-syne: 'Syne', sans-serif;
 
-// Neutrale Sans Serif
 $job-font-manrope: 'Manrope', sans-serif;
 $job-font-dm-sans: 'DM Sans', sans-serif;
 $job-font-source-sans: 'Source Sans 3', sans-serif;
 $job-font-fira-sans: 'Fira Sans', sans-serif;
 $job-font-space-grotesk: 'Space Grotesk', sans-serif;
 
-// Serif
 $job-font-abril: 'Abril Fatface', serif;
 $job-font-lora: 'Lora', serif;
 
-// Handschrift
 $job-font-bilbo: 'Bilbo', cursive;
 
 
 // ------------------------------------------
-// 2. FONT WEIGHTS
+// 2. FONT-SCHALTER
+// true  = verwenden
+// false = Ersatzschrift verwenden
+// ------------------------------------------
+
+$font-comforter: false;
+$font-big-shoulders: true;
+$font-barlow: true;
+$font-syne: true;
+
+$font-manrope: true;
+$font-dm-sans: true;
+$font-source-sans: true;
+$font-fira-sans: true;
+$font-space-grotesk: true;
+
+$font-abril: true;
+$font-lora: true;
+$font-bilbo: true;
+
+
+// ------------------------------------------
+// 3. FONT-AUSWAHL MIT ERSATZSCHRIFT
+// ------------------------------------------
+
+@function job-font($enabled, $font, $fallback) {
+    @if $enabled {
+        @return $font;
+    }
+
+    @return $fallback;
+}
+
+
+// Kompatibilität mit älteren SCSS-Verweisen
+$job-font-anton: $job-font-syne;
+
+
+// ------------------------------------------
+// 4. FONT WEIGHTS
 // ------------------------------------------
 
 $job-weight-light: 300;
@@ -44,7 +79,7 @@ $job-weight-black: 900;
 
 
 // ------------------------------------------
-// 3. FONT SIZES
+// 5. FONT SIZES
 // ------------------------------------------
 
 $job-size-xs: 0.7rem;
@@ -59,7 +94,7 @@ $job-size-heading-mobile: clamp(2.6rem, 14vw, 4.8rem);
 
 
 // ------------------------------------------
-// 4. LINE HEIGHTS
+// 6. LINE HEIGHTS
 // ------------------------------------------
 
 $job-line-tight: 0.8;
@@ -69,7 +104,7 @@ $job-line-relaxed: 1.6;
 
 
 // ------------------------------------------
-// 5. LETTER SPACING
+// 7. LETTER SPACING
 // ------------------------------------------
 
 $job-tracking-tight: -0.04em;
@@ -80,15 +115,15 @@ $job-tracking-spaced: 0.12em;
 
 
 // ------------------------------------------
-// 6. FONT COMBINATIONS
+// 8. FONT COMBINATIONS
 // ------------------------------------------
 
 $job-font-sets: (
 
-/*    // f1 – Plakativ und direkt
+    // f1 – Plakativ und direkt
     f1: (
-        head: $job-font-anton,
-        body: $job-font-manrope,
+        head: job-font($font-comforter, $job-font-comforter, $job-font-syne),
+        body: job-font($font-manrope, $job-font-manrope, Arial, sans-serif),
         weight: 400,
         scale: 1,
         tracking: -0.01em
@@ -96,17 +131,17 @@ $job-font-sets: (
 
     // f2 – Editorial und urban
     f2: (
-        head: $job-font-big-shoulders,
-        body: $job-font-dm-sans,
-        weight: 100,
+        head: job-font($font-big-shoulders, $job-font-big-shoulders, $job-font-syne),
+        body: job-font($font-dm-sans, $job-font-dm-sans, Arial, sans-serif),
+        weight: 700,
         scale: 1.05,
         tracking: -0.02em
     ),
 
     // f3 – Handschriftlich und persönlich
     f3: (
-        head: $job-font-bilbo,
-        body: $job-font-source-sans,
+        head: job-font($font-bilbo, $job-font-bilbo, $job-font-syne),
+        body: job-font($font-source-sans, $job-font-source-sans, Arial, sans-serif),
         weight: 400,
         scale: 1.25,
         tracking: 0
@@ -114,8 +149,8 @@ $job-font-sets: (
 
     // f4 – Typografisch und charakterstark
     f4: (
-        head: $job-font-abril,
-        body: $job-font-fira-sans,
+        head: job-font($font-abril, $job-font-abril, $job-font-syne),
+        body: job-font($font-fira-sans, $job-font-fira-sans, Arial, sans-serif),
         weight: 400,
         scale: 1.05,
         tracking: 0
@@ -123,17 +158,17 @@ $job-font-sets: (
 
     // f5 – Magazin und klassisch
     f5: (
-        head: $job-font-barlow,
-        body: $job-font-lora,
+        head: job-font($font-barlow, $job-font-barlow, $job-font-syne),
+        body: job-font($font-lora, $job-font-lora, Arial, sans-serif),
         weight: 800,
         scale: 1.1,
         tracking: -0.02em
-    ),*/
+    ),
 
     // f6 – Experimentell und modern
     f6: (
-        head: $job-font-syne,
-        body: $job-font-space-grotesk,
+        head: job-font($font-syne, $job-font-syne, Arial, sans-serif),
+        body: job-font($font-space-grotesk, $job-font-space-grotesk, Arial, sans-serif),
         weight: 800,
         scale: 1,
         tracking: -0.03em
