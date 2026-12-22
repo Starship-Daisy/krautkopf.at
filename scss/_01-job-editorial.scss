@@ -10,7 +10,7 @@
 // ------------------------------------------
 
 // Markante Sans Serif
-// $job-font-anton: 'Comforter Brush', cursive;
+// $job-font-comforter: 'Comforter Brush', cursive;
 // $job-font-big-shoulders: 'Big Shoulders Display', sans-serif;
 // $job-font-barlow: 'Barlow Condensed', sans-serif;
 $job-font-syne: 'Syne', sans-serif;
@@ -85,7 +85,7 @@ $job-tracking-spaced: 0.12em;
 
 $job-font-sets: (
 
-    // f1 – Plakativ und direkt
+/*    // f1 – Plakativ und direkt
     f1: (
         head: $job-font-anton,
         body: $job-font-manrope,
@@ -128,7 +128,7 @@ $job-font-sets: (
         weight: 800,
         scale: 1.1,
         tracking: -0.02em
-    ),
+    ),*/
 
     // f6 – Experimentell und modern
     f6: (
