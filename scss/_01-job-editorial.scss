@@ -52,7 +52,7 @@ $font-bilbo: true;
 // 3. FONT-AUSWAHL MIT ERSATZSCHRIFT
 // ------------------------------------------
 
-@function job-font($enabled, $font, $fallback) {
+@function job-font($enabled, $font, $fallback...) {
     @if $enabled {
         @return $font;
     }
