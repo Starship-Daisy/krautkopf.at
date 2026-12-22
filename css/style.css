@@ -2444,35 +2444,35 @@ header.legal-header .back-to-home a:hover {
 }
 .brody--f2 {
   --font-head: Syne, sans-serif;
-  --font-body: DM Sans, sans-serif;
+  --font-body: Arial, sans-serif;
   --head-weight: 700;
   --head-scale: 1.05;
   --head-tracking: -0.02em;
 }
 .brody--f3 {
   --font-head: Bilbo, cursive;
-  --font-body: Source Sans 3, sans-serif;
+  --font-body: Arial, sans-serif;
   --head-weight: 400;
   --head-scale: 1.25;
   --head-tracking: 0;
 }
 .brody--f4 {
   --font-head: Abril Fatface, serif;
-  --font-body: Fira Sans, sans-serif;
+  --font-body: Arial, sans-serif;
   --head-weight: 400;
   --head-scale: 1.05;
   --head-tracking: 0;
 }
 .brody--f5 {
   --font-head: Syne, sans-serif;
-  --font-body: Lora, serif;
+  --font-body: Arial, sans-serif;
   --head-weight: 800;
   --head-scale: 1.1;
   --head-tracking: -0.02em;
 }
 .brody--f6 {
   --font-head: Arial, sans-serif;
-  --font-body: Space Grotesk, sans-serif;
+  --font-body: Arial, sans-serif;
   --head-weight: 800;
   --head-scale: 1;
   --head-tracking: -0.03em;
