@@ -2506,7 +2506,7 @@ header.legal-header .back-to-home a:hover {
 .brody .brody .brody__headline {
   line-height: var(--font-line-height, 0.5);
 }
-.brody {
+.brody .brody {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -2524,7 +2524,7 @@ header.legal-header .back-to-home a:hover {
   background-position: 0 0;
   color: var(--ink);
 }
-.brody__side {
+.brody .brody__side {
   position: absolute;
   top: 1.2rem;
   bottom: 3.5rem;
@@ -2538,35 +2538,37 @@ header.legal-header .back-to-home a:hover {
   letter-spacing: 0.2em;
   color: var(--red);
 }
-.brody__title {
+.brody .brody__title {
   grid-column: 1 / -1;
   grid-row: 1;
   display: flex;
   flex-direction: column;
+  width: 75%;
+  max-width: 700px;
   margin: 0;
   font-family: var(--font-head);
   font-weight: var(--head-weight);
-  font-size: calc(clamp(3.5rem, 11vw, 9rem) * var(--head-scale));
+  font-size: calc(clamp(3rem, 8vw, 7rem) * var(--head-scale));
   line-height: 0.8;
   letter-spacing: var(--head-tracking);
   color: var(--ink);
 }
-.brody__line {
+.brody .brody__line {
   display: block;
   width: fit-content;
 }
-.brody__line--invert {
+.brody .brody__line--invert {
   margin-left: -0.05em;
   padding: 0.04em 0.12em 0;
   background: var(--red);
   color: var(--red-ink);
   transform: rotate(-1.5deg);
 }
-.brody__line--shift {
+.brody .brody__line--shift {
   margin-top: 0.06em;
   transform: translateX(12%);
 }
-.brody__line--outline {
+.brody .brody__line--outline {
   position: relative;
   z-index: 3;
   margin-top: -0.32em;
@@ -2574,12 +2576,12 @@ header.legal-header .back-to-home a:hover {
   -webkit-text-stroke: 2px var(--paper);
   transform: translateX(22%) rotate(-2deg);
 }
-.brody__line--outline:hover {
+.brody .brody__line--outline:hover {
   color: var(--red);
   -webkit-text-stroke-color: var(--red);
 }
-.brody__block {
-  grid-column: 8 / -1;
+.brody .brody__block {
+  grid-column: 9 / -1;
   grid-row: 1;
   align-self: start;
   z-index: 2;
@@ -2591,35 +2593,35 @@ header.legal-header .back-to-home a:hover {
   transform: rotate(1deg);
 }
 @media (min-width: 761px) {
-  .brody__block--b {
+  .brody .brody__block--b {
     align-self: center;
     margin: 0 -1rem 0 0;
     transform: rotate(-2deg);
   }
-  .brody__block--c {
+  .brody .brody__block--c {
     background: var(--red);
     color: var(--red-ink);
     border-color: var(--paper);
     transform: rotate(2.5deg);
   }
-  .brody__block--c .brody__kicker {
+  .brody .brody__block--c .brody__kicker {
     color: var(--red-ink);
   }
-  .brody__block--c .brody__actions a {
+  .brody .brody__block--c .brody__actions a {
     box-shadow: 4px 4px 0 var(--paper);
   }
-  .brody__block--c .brody__actions a:hover, .brody__block--c .brody__actions a:focus-visible {
+  .brody .brody__block--c .brody__actions a:hover, .brody .brody__block--c .brody__actions a:focus-visible {
     box-shadow: 0 0 0 var(--paper);
   }
-  .brody__block--d {
-    grid-column: 7 / -1;
+  .brody .brody__block--d {
+    grid-column: 9 / -1;
     margin: 1rem 0.5rem 0 0;
     transform: none;
     border-color: var(--ink);
     box-shadow: 8px 8px 0 var(--red);
   }
 }
-.brody__kicker {
+.brody .brody__kicker {
   margin: 0 0 0.8rem;
   font-family: var(--font-head);
   font-weight: var(--head-weight);
@@ -2628,19 +2630,19 @@ header.legal-header .back-to-home a:hover {
   text-transform: uppercase;
   color: var(--red);
 }
-.brody__info {
+.brody .brody__info {
   margin: 0;
   font-family: var(--font-body);
   font-size: 0.72rem;
   line-height: 1.6;
 }
-.brody__actions {
+.brody .brody__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
   margin-top: 1.2rem;
 }
-.brody__actions a {
+.brody .brody__actions a {
   padding: 0.5rem 0.9rem;
   font-family: var(--font-body);
   font-size: 0.75rem;
@@ -2652,15 +2654,15 @@ header.legal-header .back-to-home a:hover {
   box-shadow: 4px 4px 0 var(--red);
   transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
 }
-.brody__actions a:hover, .brody__actions a:focus-visible {
+.brody .brody__actions a:hover, .brody .brody__actions a:focus-visible {
   transform: translate(4px, 4px);
   box-shadow: 0 0 0 var(--red);
 }
-.brody__actions a:focus-visible {
+.brody .brody__actions a:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
-.brody__ticker {
+.brody .brody__ticker {
   grid-column: 1 / -1;
   grid-row: 2;
   overflow: hidden;
@@ -2669,12 +2671,12 @@ header.legal-header .back-to-home a:hover {
   background: var(--red);
   color: var(--red-ink);
 }
-.brody__track {
+.brody .brody__track {
   display: flex;
   width: max-content;
   animation: brody-ticker 22s linear infinite;
 }
-.brody__track span {
+.brody .brody__track span {
   padding-right: 1rem;
   white-space: pre;
   font-family: var(--font-body);
@@ -2682,8 +2684,7 @@ header.legal-header .back-to-home a:hover {
   font-weight: 700;
   letter-spacing: 0.15em;
 }
-
-.brody__controls {
+.brody .brody__controls {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -2693,16 +2694,14 @@ header.legal-header .back-to-home a:hover {
   position: relative;
   z-index: 5;
 }
-
-.brody__palette {
+.brody .brody__palette {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: center;
   gap: 0.45rem;
 }
-
-.brody__swatch {
+.brody .brody__swatch {
   display: block;
   flex: 0 0 auto;
   width: 1.5rem;
@@ -2713,61 +2712,60 @@ header.legal-header .back-to-home a:hover {
   box-shadow: 2px 2px 0 #171717;
   transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
 }
-.brody__swatch--yellow {
+.brody .brody__swatch--yellow {
   background: #f2e500;
 }
-.brody__swatch--cobalt {
+.brody .brody__swatch--cobalt {
   background: #1746d1;
 }
-.brody__swatch--signal {
+.brody .brody__swatch--signal {
   background: #e52b38;
 }
-.brody__swatch--acid {
+.brody .brody__swatch--acid {
   background: #b7f000;
 }
-.brody__swatch--orange {
+.brody .brody__swatch--orange {
   background: #f47721;
 }
-.brody__swatch--mono {
+.brody .brody__swatch--mono {
   background: #252525;
 }
-.brody__swatch:hover, .brody__swatch:focus-visible {
+.brody .brody__swatch:hover, .brody .brody__swatch:focus-visible {
   transform: translate(-2px, -2px);
   box-shadow: 4px 4px 0 #171717;
 }
-.brody__swatch:focus-visible {
+.brody .brody__swatch:focus-visible {
   outline: 2px solid #171717;
   outline-offset: 4px;
 }
-.brody__swatch:active {
+.brody .brody__swatch:active {
   transform: translate(2px, 2px);
   box-shadow: none;
 }
-
 @keyframes brody-ticker {
   to {
     transform: translateX(-50%);
   }
 }
 @media (max-width: 760px) {
-  .brody {
+  .brody .brody {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto;
     width: calc(100% - 24px);
     margin: 2rem auto;
     padding: 1.2rem 1rem 0 2.4rem;
   }
-  .brody__side {
+  .brody .brody__side {
     left: 0.7rem;
     font-size: 0.55rem;
   }
-  .brody__title {
+  .brody .brody__title {
     grid-column: 1;
     grid-row: 1;
     min-width: 0;
     font-size: calc(clamp(2.6rem, 14vw, 4.8rem) * var(--head-scale));
   }
-  .brody__block {
+  .brody .brody__block {
     grid-column: 1;
     grid-row: 2;
     align-self: auto;
@@ -2775,56 +2773,58 @@ header.legal-header .back-to-home a:hover {
     margin: 1.5rem 0 2rem 0;
     transform: none;
   }
-  .brody__ticker {
+  .brody .brody__ticker {
     grid-column: 1;
     grid-row: 3;
     margin-left: -2.4rem;
     margin-right: -1rem;
   }
-  .brody__line--shift {
+  .brody .brody__line--shift {
     transform: none;
   }
-  .brody__line--outline {
+  .brody .brody__line--outline {
     transform: none;
     -webkit-text-stroke-width: 1.5px;
   }
-  .brody__controls {
+  .brody .brody__controls {
     width: calc(100% - 24px);
     margin: -1.5rem auto 2rem auto;
     justify-content: flex-end;
   }
-  .brody__palette {
+  .brody .brody__palette {
     gap: 0.35rem;
   }
-  .brody__swatch {
+  .brody .brody__swatch {
     width: 1.35rem;
     height: 1.35rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .brody__track {
+  .brody .brody__track {
     animation: none;
   }
 }
-/* ==========================================
-   NEUE GESTALTUNGSSTEUERUNG
-   ========================================== */
 .brody {
+  /* ==========================================
+     NEUE GESTALTUNGSSTEUERUNG
+     ========================================== */
+}
+.brody .brody {
   --red-ink: #ffffff;
 }
-.brody__line--invert {
+.brody .brody__line--invert {
   color: var(--red-ink);
 }
-.brody__block--c .brody__kicker {
+.brody .brody__block--c .brody__kicker {
   color: var(--red-ink);
 }
-.brody__shuffle {
+.brody .brody__shuffle {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-top: 1.2rem;
 }
-.brody__shuffle-button {
+.brody .brody__shuffle-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2842,48 +2842,50 @@ header.legal-header .back-to-home a:hover {
   box-shadow: 4px 4px 0 var(--red);
   transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
 }
-.brody__shuffle-button:hover, .brody__shuffle-button:focus-visible {
+.brody .brody__shuffle-button:hover, .brody .brody__shuffle-button:focus-visible {
   transform: translate(4px, 4px);
   box-shadow: 0 0 0 var(--red);
 }
-.brody__shuffle-button:focus-visible {
+.brody .brody__shuffle-button:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
-.brody__shuffle-hint {
+.brody .brody__shuffle-hint {
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.brody__ticker {
+.brody .brody__ticker {
   color: var(--red-ink);
 }
-.brody__track {
+.brody .brody__track {
   display: flex;
   width: max-content;
   animation: brody-ticker 22s linear infinite;
   will-change: transform;
 }
-.brody__track span {
+.brody .brody__track span {
   display: block;
   flex: 0 0 auto;
   white-space: pre;
 }
-
-/* ==========================================
-   MOBIL
-   ========================================== */
+.brody {
+  /* ==========================================
+     MOBIL
+     ========================================== */
+}
 @media (max-width: 760px) {
-  .brody__shuffle {
+  .brody .brody__shuffle {
     margin-top: 1rem;
   }
-  .brody__shuffle-button {
+  .brody .brody__shuffle-button {
     width: 2.3rem;
     height: 2.3rem;
   }
 }
+
 .job-hinweis {
   width: calc(100% - 48px);
   max-width: 1000px;
