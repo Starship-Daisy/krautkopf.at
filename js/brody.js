@@ -20,7 +20,7 @@
         day: '2-digit'
     }).format(new Date());
 
-    var isChristmas = today >= '2026-12-23' && today <= '2027-01-04';
+    var isChristmas = today >= '2026-12-22' && today <= '2027-01-04';
 
     var insertFile = isChristmas ? 'xmas26.html' : 'jobsuche.html';
 
