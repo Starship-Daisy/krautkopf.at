@@ -149,8 +149,11 @@ $jobad-size-xl: 1.6rem;
 // $jobad-size-heading: clamp(3rem, 8vw, 7rem);
 // $jobad-size-heading-mobile: clamp(2.8rem, 13vw, 4.5rem);
 
-$jobad-size-heading: clamp(2.4rem, 5vw, 4.5rem);
-$jobad-size-heading-mobile: clamp(2rem, 8vw, 3.2rem);
+// $jobad-size-heading: clamp(2.4rem, 5vw, 4.5rem);
+// $jobad-size-heading-mobile: clamp(2rem, 8vw, 3.2rem);
+
+$jobad-size-heading: 2rem;
+$jobad-size-heading-mobile: 1.5rem;
 
 // ------------------------------------------
 // 5. SCHRIFTGEWICHTE
