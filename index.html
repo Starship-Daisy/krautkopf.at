@@ -411,7 +411,8 @@
 
                 
         </nav>
-            <p class="copyright">&copy; 2026 Home-Werkstatt</p>
+        © <span id="current-year"></span> Home-Werkstatt
+            <p class="copyright">&copy; <span id="current-year"></span> Home-Werkstatt</p>
         </div>
         </footer>
 
@@ -419,6 +420,10 @@
 
 <!--- <script src="js/brody.js" defer></script> --->
 
+<script>
+    document.getElementById('current-year').textContent =
+        new Date().getFullYear();
+</script>
 
 </body>
 </html>
