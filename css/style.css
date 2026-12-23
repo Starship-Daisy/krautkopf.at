@@ -3072,6 +3072,14 @@ header.legal-header .back-to-home a:hover {
   border: 1px solid var(--line);
   font-family: var(--font-body);
 }
+.jobad,
+.jobad * {
+  color: var(--ink);
+}
+.jobad__line--invert {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
 .jobad__header {
   position: relative;
   padding-bottom: 1rem;
