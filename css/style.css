@@ -3112,7 +3112,7 @@ header.legal-header .back-to-home a:hover {
   margin: 0;
   font-family: var(--font-head);
   font-weight: var(--head-weight);
-  font-size: clamp(3rem, 8vw, 7rem);
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
   line-height: 0.85;
   letter-spacing: var(--head-tracking);
   text-transform: uppercase;
@@ -3287,7 +3287,7 @@ header.legal-header .back-to-home a:hover {
     padding: 2rem 0;
   }
   .jobad__title {
-    font-size: clamp(2.8rem, 13vw, 4.5rem);
+    font-size: clamp(2rem, 8vw, 3.2rem);
   }
   .jobad__content {
     grid-template-columns: 1fr;
