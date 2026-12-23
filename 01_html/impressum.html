@@ -83,9 +83,14 @@
                 <a href="credits.html">Credits</a>
             </nav>
             <p class="copyright">
-                <p class="copyright">&copy; 2026 krautkopf.at</p>
+                <p class="copyright">&copy; <span id="current-year"></span> Home-Werkstatt</p>
             </p>
         </footer>
+
+<script>
+    document.getElementById('current-year').textContent =
+        new Date().getFullYear();
+</script>
 
     </div> </body>
 </html>

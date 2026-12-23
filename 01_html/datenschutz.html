@@ -133,11 +133,16 @@
                     <a href="kontakt.html">Kontakt</a>                    
                 </nav>
                 <p class="copyright">
-                    <p class="copyright">&copy; 2026 krautkopf</p>
+                    <p class="copyright">&copy; <span id="current-year"></span> Home-Werkstatt</p>
                 </p>
             </div>
         </footer>
     </main>
+
+<script>
+    document.getElementById('current-year').textContent =
+        new Date().getFullYear();
+</script>
 
 </body>
 </html>
