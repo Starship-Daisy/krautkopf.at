@@ -1,9 +1,59 @@
 
 (function () {
+    'use strict';
 
-    function initBrody() {
+    // ==========================================
+    // EINSTELLUNGEN
+    // ==========================================
 
-        var root = document.querySelector('.brody');
+    var container = document.getElementById('jobsuche-container');
+
+    if (!container) return;
+
+    var today = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Vienna',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).format(new Date());
+
+    var isChristmas = today >= '2026-12-23' && today <= '2027-01-01';
+
+    var insertFile = isChristmas ? 'xmas26.html' : 'jobsuche.html';
+
+
+    // ==========================================
+    // INSERT LADEN
+    // ==========================================
+
+    fetch(new URL(insertFile, document.baseURI))
+        .then(function (response) {
+            if (!response.ok) {
+                throw new Error('Insert konnte nicht geladen werden: ' + response.status);
+            }
+
+            return response.text();
+        })
+        .then(function (html) {
+            container.innerHTML = html;
+
+            // Nur das Job-Insert benötigt Brody.
+            if (!isChristmas) {
+                initBrody(container);
+            }
+        })
+        .catch(function (error) {
+            console.error('KRAUTKOPF Insert:', error);
+        });
+
+
+    // ==========================================
+    // BRODY – JOB-INSERT
+    // ==========================================
+
+    function initBrody(container) {
+
+        var root = container.querySelector('.brody');
         if (!root) return;
 
         var block = root.querySelector('.brody__block');
@@ -11,28 +61,17 @@
 
         if (!block || !shuffleButton) return;
 
-        // ==========================================
-        // ZUFALLSAUSWAHL
-        // ==========================================
-
         function pickDifferent(list, current) {
-
             var pool = list.filter(function (value) {
                 return value !== current;
             });
 
-            if (pool.length === 0) pool = list;
+            if (!pool.length) pool = list;
 
             return pool[Math.floor(Math.random() * pool.length)];
         }
 
-
-        // ==========================================
-        // AKTUELLE SCHRIFTVARIANTE ERMITTELN
-        // ==========================================
-
         function getCurrentFont() {
-
             for (var i = 1; i <= 6; i++) {
                 if (root.classList.contains('brody--f' + i)) {
                     return String(i);
@@ -42,13 +81,7 @@
             return '1';
         }
 
-
-        // ==========================================
-        // AKTUELLE ZETTELVARIANTE ERMITTELN
-        // ==========================================
-
         function getCurrentBlockVariant() {
-
             var variants = ['a', 'b', 'c', 'd'];
 
             for (var i = 0; i < variants.length; i++) {
@@ -60,16 +93,9 @@
             return 'a';
         }
 
-
-        // ==========================================
-        // SCHRIFT NEU MISCHEN
-        // ==========================================
-
         function randomizeFont() {
-
             var fonts = ['1', '2', '3', '4', '5', '6'];
-            var current = getCurrentFont();
-            var next = pickDifferent(fonts, current);
+            var next = pickDifferent(fonts, getCurrentFont());
 
             fonts.forEach(function (font) {
                 root.classList.remove('brody--f' + font);
@@ -80,16 +106,9 @@
             }
         }
 
-
-        // ==========================================
-        // ZETTEL NEU MISCHEN
-        // ==========================================
-
         function randomizeBlock() {
-
             var variants = ['a', 'b', 'c', 'd'];
-            var current = getCurrentBlockVariant();
-            var next = pickDifferent(variants, current);
+            var next = pickDifferent(variants, getCurrentBlockVariant());
 
             variants.forEach(function (variant) {
                 block.classList.remove('brody__block--' + variant);
@@ -99,11 +118,6 @@
                 block.classList.add('brody__block--' + next);
             }
         }
-
-
-        // ==========================================
-        // FARBEN
-        // ==========================================
 
         var colors = [
             '#f2e500',
@@ -120,9 +134,7 @@
             '#7651a8'
         ];
 
-
         function luminance(hex) {
-
             var rgb = hex.match(/[a-f0-9]{2}/gi).map(function (value) {
                 return parseInt(value, 16) / 255;
             });
@@ -140,11 +152,8 @@
             );
         }
 
-
         function contrastColor(background) {
-
             var light = luminance(background);
-
             var blackContrast = (light + 0.05) / 0.05;
             var whiteContrast = 1.05 / (light + 0.05);
 
@@ -153,18 +162,11 @@
                 : '#ffffff';
         }
 
-
-        // ==========================================
-        // NEUE FARBKOMBINATION
-        // ==========================================
-
         function randomizeColors() {
-
             var pairs = [];
 
             colors.forEach(function (background) {
                 colors.forEach(function (accent) {
-
                     if (background === accent) return;
 
                     var difference = Math.abs(
@@ -186,9 +188,7 @@
 
             do {
                 choice = pairs[Math.floor(Math.random() * pairs.length)];
-
                 attempts++;
-
             } while (
                 choice.background + '|' + choice.accent === previous &&
                 attempts < 30
@@ -216,46 +216,16 @@
             root.dataset.brodyColors = background + '|' + accent;
         }
 
-
-        // ==========================================
-        // GESAMTES ERSCHEINUNGSBILD NEU MISCHEN
-        // ==========================================
-
         function shuffleDesign() {
-
             randomizeColors();
             randomizeFont();
             randomizeBlock();
-
         }
-
-
-        // ==========================================
-        // BUTTON
-        // ==========================================
 
         shuffleButton.addEventListener('click', shuffleDesign);
 
-
-        // Beim Laden einmal zufällig starten
-
+        // Beim Laden einmal zufällig starten.
         shuffleDesign();
-
-    }
-
-
-    // ==========================================
-    // INITIALISIERUNG
-    // ==========================================
-
-    if (document.readyState === 'loading') {
-
-        document.addEventListener('DOMContentLoaded', initBrody);
-
-    } else {
-
-        initBrody();
-
     }
 
 })();
