@@ -26,7 +26,7 @@
     // INSERT LADEN
     // ==========================================
 
-    fetch(new URL(insertFile, document.baseURI))
+    fetch('01_html/' + insertFile)
         .then(function (response) {
             if (!response.ok) {
                 throw new Error('Insert konnte nicht geladen werden: ' + response.status);

@@ -11,13 +11,14 @@
             <link rel="icon" type="image/svg+xml" href="../favicon.svg">
             <link rel="preconnect" href="https://fonts.bunny.net">
             <link href="https://fonts.bunny.net/css?family=inter:400,700|lora:400,700|comforter-brush:400|praise:400|Alice:400;|open-sans:300" rel="stylesheet">
-            <link rel="stylesheet" href="../css/style.css"> 
+            <link rel="stylesheet" href="css/style.css"> 
             <script defer src="../js/blog-search.js"></script>
             <script defer src="../js/clicksound.js"></script>
-            <script defer src="../js/brody.js?v=20261223"></script>
+            <script defer src="js/brody.js?v=20261223"></script>
 </head>
 
-<div id="jobsuche-container">
+<div id="jobsuche-container"></div>
+<div>
     <p id="brody-status"
        style="padding:10px;background:#fff3cd;color:#111;font:14px monospace;">
         Jobsuche wird geladen ...
@@ -25,109 +26,8 @@
 </div>
 
 
-<script>
-(() => {
 
-    function loadInsert() {
 
-        const container = document.getElementById('jobsuche-container');
-        const status = document.getElementById('brody-status');
-
-        // Container prüfen
-        if (!container) {
-            console.error('FEHLER: jobsuche-container nicht gefunden!');
-            return;
-        }
-
-        // Datum in österreichischer Lokalzeit ermitteln
-        const date = new Intl.DateTimeFormat('en-CA', {
-            timeZone: 'Europe/Vienna',
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit'
-        }).format(new Date());
-
-        // Weihnachtszeitraum
-        const isXmas = date >= '2026-12-23' && date <= '2027-01-01';
-        //const isXmas = true;
-        // HTML-Datei auswählen
-        const file = isXmas
-            ? '01_html/xmas26.html'
-            : '01_html/jobinserat-inhalt.html';
-
-        // HTML laden
-        fetch(file)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(file + ' konnte nicht geladen werden.');
-                }
-                return response.text();
-            })
-
-            .then(html => {
-
-                container.innerHTML = html;
-
-                // Statusanzeige wieder anhängen
-                if (status) {
-                    container.appendChild(status);
-                }
-
-                // Brody.js nur bei der Jobsuche laden
-                if (!isXmas) {
-
-                    const script = document.createElement('script');
-                    script.src = 'js/brody.js?v=3';
-
-                    script.onload = () => {
-
-                        const root = container.querySelector('.brody');
-
-                        if (status) {
-                            status.textContent = root
-                                ? 'Brody.js geladen. Klassen: ' + root.className
-                                : 'FEHLER: Kein Element mit Klasse .brody gefunden!';
-                        }
-                    };
-
-                    script.onerror = () => {
-
-                        if (status) {
-                            status.textContent =
-                                'FEHLER: brody.js konnte nicht geladen werden!';
-                        }
-                    };
-
-                    document.body.appendChild(script);
-
-                } else {
-
-                    if (status) {
-                        status.textContent =
-                            'X-MAS / NEW YEAR INSERT geladen.';
-                    }
-                }
-            })
-
-            .catch(error => {
-
-                console.error(error);
-
-                if (status) {
-                    status.textContent = 'Fehler: ' + error.message;
-                }
-            });
-    }
-
-    // Warten, bis das HTML bereit ist
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', loadInsert);
-    } else {
-        loadInsert();
-    }
-
-})();
-</script>
 
 
 
@@ -516,8 +416,7 @@
 </main>
 
 <!--- <script src="js/brody.js" defer></script> --->
-<script src="js/brody.js"></script>
-<script src="js/jobinserat.js"></script>
+
 
 </body>
 </html>
