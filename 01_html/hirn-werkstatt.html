@@ -137,10 +137,15 @@
                     <a href="kontakt.html">Kontakt</a>
 
 
-                </nav>
-                <p class="copyright">&copy; 2026 krautkopf.at</p>
-            </div>
-        </footer>
+            </nav>
+            <p class="copyright">&copy; <span id="current-year"></span>krautkopf.at</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent =
+            new Date().getFullYear();
+    </script>
 
     </div>
 </body>

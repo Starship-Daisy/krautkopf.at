@@ -86,7 +86,18 @@
         <a href="impressum.html">Impressum</a>
         <a href="kontakt.html">Kontakt</a>
     </nav>
-    <p class="copyright">&copy; 2026 krautkopf.at</p> </footer>
+
+
+            <nav>
+            <p class="copyright">&copy; <span id="current-year"></span>krautkopf.at</p>
+        </div>
+        </nav>
+    </footer>
+
+<script>
+    document.getElementById('current-year').textContent =
+        new Date().getFullYear();
+</script>
 
 <script src="../js/clicksound.js"></script>
     
