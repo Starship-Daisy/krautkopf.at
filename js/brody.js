@@ -8,7 +8,10 @@
 
     var container = document.getElementById('jobsuche-container');
 
-    if (!container) return;
+    if (!container) {
+        console.error('KRAUTKOPF: jobsuche-container nicht gefunden.');
+        return;
+    }
 
     var today = new Intl.DateTimeFormat('en-CA', {
         timeZone: 'Europe/Vienna',
@@ -21,6 +24,7 @@
 
     var insertFile = isChristmas ? 'xmas26.html' : 'jobsuche.html';
 
+    console.log('KRAUTKOPF: Lade Insert:', insertFile);
 
     // ==========================================
     // INSERT LADEN
@@ -29,7 +33,9 @@
     fetch('01_html/' + insertFile)
         .then(function (response) {
             if (!response.ok) {
-                throw new Error('Insert konnte nicht geladen werden: ' + response.status);
+                throw new Error(
+                    insertFile + ' konnte nicht geladen werden. HTTP ' + response.status
+                );
             }
 
             return response.text();
@@ -37,13 +43,19 @@
         .then(function (html) {
             container.innerHTML = html;
 
-            // Nur das Job-Insert benötigt Brody.
+            console.log('KRAUTKOPF: Insert erfolgreich geladen:', insertFile);
+
             if (!isChristmas) {
                 initBrody(container);
             }
         })
         .catch(function (error) {
             console.error('KRAUTKOPF Insert:', error);
+
+            container.innerHTML =
+                '<p style="padding:15px;color:#b00020;">' +
+                'Das Insert konnte nicht geladen werden. Bitte Konsole prüfen.' +
+                '</p>';
         });
 
 
@@ -224,7 +236,6 @@
 
         shuffleButton.addEventListener('click', shuffleDesign);
 
-        // Beim Laden einmal zufällig starten.
         shuffleDesign();
     }
 
