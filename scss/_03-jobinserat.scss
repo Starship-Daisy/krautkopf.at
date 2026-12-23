@@ -80,6 +80,20 @@
 
     font-family: var(--font-body);
 
+        // --------------------------------------
+    // 4a. FARBSICHERUNG
+    // --------------------------------------
+
+    &,
+    * {
+        color: var(--ink);
+    }
+
+    &__line--invert {
+        background: var(--accent);
+        color: var(--accent-ink);
+    }
+
 
     // --------------------------------------
     // 5. ANZEIGENKOPF
