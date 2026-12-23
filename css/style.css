@@ -3138,13 +3138,16 @@ header.legal-header .back-to-home a:hover {
 }
 .jobad__content {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-rows: auto auto;
+  column-gap: 2rem;
+  row-gap: 1.5rem;
   padding: 2rem 0;
   border-bottom: 2px solid var(--line);
 }
 .jobad__intro {
   grid-column: 1;
+  grid-row: 1 / 3;
 }
 .jobad__label {
   display: block;
@@ -3166,6 +3169,7 @@ header.legal-header .back-to-home a:hover {
 }
 .jobad__info {
   grid-column: 2;
+  grid-row: 1;
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -3177,7 +3181,8 @@ header.legal-header .back-to-home a:hover {
 }
 .jobad__search {
   grid-column: 2;
-  margin-top: 1rem;
+  grid-row: 2;
+  margin: 0;
   padding: 1.2rem;
   border: 2px solid var(--accent);
 }
