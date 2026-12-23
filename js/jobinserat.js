@@ -167,4 +167,5 @@ document.addEventListener('DOMContentLoaded', () => {
         shuffleButton.addEventListener('click', shuffleJobad);
     }
 
+
 });
